@@ -1,0 +1,10 @@
+﻿
+  - destroy
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0] will be destroyed
+Plan: 0 to add, 0 to change, 1 to destroy.
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Destroying... [id=sgr-efd8de95c2b5dcf34]
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+
+
+=== Rule removed (db_allow_backend=false)
+todo-sg-backend -> db.todo.local:5432            expected BLOCK got BLOCK (0 allowed / 4 blocked) PASS

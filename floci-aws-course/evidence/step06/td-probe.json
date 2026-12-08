@@ -1,0 +1,29 @@
+{
+    "family":  "spike-probe",
+    "networkMode":  "awsvpc",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "cpu":  "256",
+    "memory":  "512",
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "probe",
+                                     "image":  "public.ecr.aws/docker/library/alpine:3.20",
+                                     "essential":  true,
+                                     "command":  [
+                                                     "sh",
+                                                     "-c",
+                                                     "for i in 1 2 3 4; do if nc -z -w 3 db.todo.local 5432; then echo \"try $i: db.todo.local:5432 ALLOWED\"; else echo \"try $i: db.todo.local:5432 BLOCKED\"; fi; sleep 3; done; sleep 120"
+                                                 ],
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-group":  "/spike/probe",
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "spike"
+                                                                          }
+                                                          }
+                                 }
+                             ]
+}

@@ -1,0 +1,6 @@
+﻿identity: arn:aws:sts::000000000000:assumed-role/todo-ecs-task-execution/student-test
+ecr get-authorization-token (managed policy)       ALLOWED
+logs create-log-stream (managed policy)            ALLOWED
+ssm get-parameters /todo/app/bucket (inline)       ALLOWED
+s3 get todo-attachments object                     DENIED (AccessDenied)
+ecr create-repository                              DENIED (AccessDeniedException)

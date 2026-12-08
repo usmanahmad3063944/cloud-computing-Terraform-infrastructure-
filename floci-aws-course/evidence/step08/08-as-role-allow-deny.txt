@@ -1,0 +1,13 @@
+﻿identity: arn:aws:sts::000000000000:assumed-role/todo-backend-task/student-test
+s3 put  todo-attachments/u1/photo.txt              ALLOWED
+s3 get  todo-attachments/u1/photo.txt              ALLOWED
+s3 list todo-attachments                           ALLOWED
+s3 delete todo-attachments/u1/photo.txt            ALLOWED
+s3 get  floci-course-tfstate (Terraform state)     DENIED (403)
+s3 list all buckets                                DENIED (AccessDenied)
+s3 delete-bucket todo-attachments                  DENIED (AccessDenied)
+ssm get /todo/app/bucket                           ALLOWED
+ssm get /other-team/secret                         DENIED (AccessDeniedException)
+iam create-user hacker                             DENIED (AccessDenied)
+ec2 describe-vpcs                                  DENIED (UnauthorizedOperation)
+identity: arn:aws:iam::000000000000:root

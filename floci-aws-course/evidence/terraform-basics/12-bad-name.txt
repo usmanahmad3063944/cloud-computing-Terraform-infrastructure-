@@ -1,0 +1,17 @@
+﻿terraform : 
+At line:9 char:192
++ ... s" *> $null; terraform plan -no-color *> "$e\12-bad-name.txt"; "badna ...
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Invalid value for variable
+
+  on bad.tf line 3, in module "bad":
+   3:   name   = "Orders_2"
+    ├────────────────
+    │ var.name is "Orders_2"
+
+name may contain only lowercase letters, digits and dashes.
+
+This was checked by the validation rule at modules\queue\variables.tf:7,3-13.

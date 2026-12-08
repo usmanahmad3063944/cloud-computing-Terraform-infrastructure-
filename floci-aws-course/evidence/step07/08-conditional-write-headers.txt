@@ -1,0 +1,6 @@
+﻿no extra headers                         1st=0 2nd=254 -> PreconditionFailed
++ x-amz-server-side-encryption AES256    1st=0 2nd=254 -> PreconditionFailed
++ checksum CRC32                         1st=0 2nd=254 -> PreconditionFailed
++ checksum SHA256                        1st=0 2nd=254 -> PreconditionFailed
++ content-type application/json          1st=0 2nd=254 -> PreconditionFailed
+all three                                1st=0 2nd=254 -> PreconditionFailed

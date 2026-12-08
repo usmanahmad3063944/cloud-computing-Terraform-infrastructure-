@@ -1,0 +1,5 @@
+{
+    "commands":  [
+                     "if timeout 3 bash -c \"\u003c/dev/tcp/db.todo.local/5432\"; then echo \"EC2 -\u003e db.todo.local:5432 ALLOWED\"; else echo \"EC2 -\u003e db.todo.local:5432 BLOCKED\"; fi"
+                 ]
+}

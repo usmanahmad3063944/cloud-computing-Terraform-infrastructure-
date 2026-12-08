@@ -1,0 +1,104 @@
+﻿ephemeral.aws_secretsmanager_random_password.db: Opening...
+aws_ssm_parameter.secret_in_state: Refreshing state... [id=/tf-lab13/secret-in-state]
+aws_sqs_queue.jobs: Refreshing state... [id=http://floci:4566/000000000000/tf-lab13-jobs]
+ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+aws_ssm_parameter.secret_write_only: Refreshing state... [id=/tf-lab13/secret-write-only]
+ephemeral.aws_secretsmanager_random_password.db: Closing...
+ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.jobs will be destroyed
+  - resource "aws_sqs_queue" "jobs" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab13-jobs" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab13-jobs" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab13-jobs" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab" = "13-remote-state"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "13-remote-state"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab13-jobs" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.secret_in_state will be destroyed
+  - resource "aws_ssm_parameter" "secret_in_state" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab13/secret-in-state" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab13/secret-in-state" -> null
+      - key_id          = "alias/aws/ssm" -> null
+      - name            = "/tf-lab13/secret-in-state" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "13-remote-state"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "13-remote-state"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "SecureString" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.secret_write_only will be destroyed
+  - resource "aws_ssm_parameter" "secret_write_only" {
+      - arn              = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab13/secret-write-only" -> null
+      - data_type        = "text" -> null
+      - has_value_wo     = true -> null
+      - id               = "/tf-lab13/secret-write-only" -> null
+      - key_id           = "alias/aws/ssm" -> null
+      - name             = "/tf-lab13/secret-write-only" -> null
+      - region           = "us-east-1" -> null
+      - tags             = {
+          - "Lab" = "13-remote-state"
+        } -> null
+      - tags_all         = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "13-remote-state"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier             = "Standard" -> null
+      - type             = "SecureString" -> null
+      - value_wo         = (write-only attribute) -> null
+      - value_wo_version = 2 -> null
+      - version          = 2 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 3 to destroy.
+aws_ssm_parameter.secret_write_only: Destroying... [id=/tf-lab13/secret-write-only]
+aws_ssm_parameter.secret_in_state: Destroying... [id=/tf-lab13/secret-in-state]
+aws_sqs_queue.jobs: Destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs]
+aws_ssm_parameter.secret_in_state: Destruction complete after 0s
+aws_ssm_parameter.secret_write_only: Destruction complete after 0s
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m10s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m20s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m30s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m40s elapsed]
+aws_sqs_queue.jobs: Destruction complete after 43s
+
+Destroy complete! Resources: 3 destroyed.

@@ -1,0 +1,25 @@
+﻿module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+terraform : 
+At line:7 char:1
++ terraform plan -no-color "-var-file=t2.tfvars" *> "$o\11-validation.t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Invalid value for variable
+
+  on main.tf line 10, in module "network":
+  10:   subnets    = var.subnets
+    ├────────────────
+    │ var.subnets is map of object with 6 elements
+
+Each subnet's tier must be "public", "app" or "db".
+
+This was checked by the validation rule at
+..\..\modules\network\variables.tf:27,3-13.

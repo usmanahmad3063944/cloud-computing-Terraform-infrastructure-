@@ -1,0 +1,93 @@
+﻿module.security.data.aws_region.current: Reading...
+module.security.data.aws_caller_identity.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-049d68a5]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-4a24f0bb]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-7deea5d0]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-31de741c]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-4813db51]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-b53ad46796dd84eb4]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-8ec399f3]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c1343ab9]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-e224be52eb70d0958]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-db61dc02]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-482ce708]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-e1acedf0]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-8de771b3]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d1d500c]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.security.aws_iam_role_policy.backend_task will be created
+  + resource "aws_iam_role_policy" "backend_task" {
+      + id          = (known after apply)
+      + name        = "backend-least-privilege"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "s3:PutObject",
+                          + "s3:GetObject",
+                          + "s3:DeleteObject",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::todo-attachments/*"
+                      + Sid      = "AttachmentObjects"
+                    },
+                  + {
+                      + Action   = "s3:ListBucket"
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::todo-attachments"
+                      + Sid      = "AttachmentBucketList"
+                    },
+                  + {
+                      + Action   = [
+                          + "ssm:GetParametersByPath",
+                          + "ssm:GetParameters",
+                          + "ssm:GetParameter",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/*"
+                      + Sid      = "ReadAppSettings"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = "todo-backend-task"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1000" width="1280" height="1000" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238">
+  <title>Todo app architecture on AWS (Floci), guide Part 2</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#263238"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#78909c"/>
+    </marker>
+    <style>
+      .title { font-size: 20px; font-weight: 700; }
+      .h { font-weight: 700; font-size: 14px; }
+      .small { font-size: 12px; }
+      .ch { font-size: 12px; font-weight: 700; fill: #c62828; }
+      .muted { fill: #546e7a; }
+      .comp { fill: #ffffff; stroke: #37474f; stroke-width: 1.5; }
+      .flow { stroke: #263238; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .side { stroke: #78909c; stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrowGrey); }
+      .lbl { font-size: 12px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="1000" fill="#ffffff"/>
+  <text x="640" y="34" class="title" text-anchor="middle">What you build in Part 2: the todo app on AWS (emulated by Floci)</text>
+
+  <!-- Browser -->
+  <rect x="320" y="58" width="280" height="50" rx="8" fill="#eceff1" stroke="#37474f" stroke-width="1.5"/>
+  <text x="460" y="80" text-anchor="middle" class="h">Your browser</text>
+  <text x="460" y="98" text-anchor="middle" class="small">http://localhost:8080</text>
+
+  <!-- AWS cloud -->
+  <rect x="20" y="140" width="1240" height="790" rx="12" fill="#fafafa" stroke="#546e7a" stroke-width="2"/>
+  <text x="36" y="164" class="h">AWS · us-east-1 (Floci on your laptop)</text>
+  <text x="1244" y="164" text-anchor="end" class="small muted">account 000000000000</text>
+
+  <!-- VPC -->
+  <rect x="40" y="190" width="820" height="620" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="56" y="212" class="h">VPC todo-vpc · 10.0.0.0/16</text>
+  <text x="300" y="212" class="ch">ch 15</text>
+
+  <!-- AZ columns -->
+  <rect x="60" y="225" width="380" height="575" rx="8" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="250" y="243" text-anchor="middle" class="small muted">Availability Zone us-east-1a</text>
+  <rect x="460" y="225" width="380" height="575" rx="8" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="650" y="243" text-anchor="middle" class="small muted">Availability Zone us-east-1b</text>
+
+  <!-- Internet gateway -->
+  <rect x="395" y="176" width="130" height="28" rx="6" class="comp"/>
+  <text x="460" y="195" text-anchor="middle" class="small">Internet gateway</text>
+
+  <!-- Public subnets -->
+  <rect x="75" y="255" width="350" height="140" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="88" y="273" class="small"><tspan font-weight="700">public-a</tspan> 10.0.1.0/24</text>
+  <rect x="475" y="255" width="350" height="140" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="488" y="273" class="small"><tspan font-weight="700">public-b</tspan> 10.0.2.0/24</text>
+
+  <rect x="150" y="285" width="620" height="48" rx="6" class="comp"/>
+  <text x="165" y="305" class="h">Application Load Balancer todo-alb</text>
+  <text x="165" y="323" class="small">listener :80 · /api/* → backend · everything else → frontend · sg-alb</text>
+  <text x="755" y="305" text-anchor="end" class="ch">ch 22</text>
+
+  <rect x="95" y="345" width="310" height="40" rx="6" class="comp"/>
+  <text x="108" y="362" class="small" font-weight="700">NAT gateway</text>
+  <text x="108" y="378" class="small">lets the private subnets reach the internet</text>
+  <text x="395" y="362" text-anchor="end" class="ch">ch 15</text>
+
+  <!-- App subnets -->
+  <rect x="75" y="415" width="350" height="200" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="88" y="433" class="small"><tspan font-weight="700">app-a</tspan> 10.0.11.0/24 (private)</text>
+  <rect x="475" y="415" width="350" height="200" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="488" y="433" class="small"><tspan font-weight="700">app-b</tspan> 10.0.12.0/24 (private)</text>
+
+  <rect x="150" y="448" width="570" height="48" rx="6" class="comp"/>
+  <text x="165" y="468" class="h">ECS service todo-frontend</text>
+  <text x="165" y="486" class="small">React app served by nginx · port 80 · sg-frontend</text>
+  <text x="705" y="468" text-anchor="end" class="ch">ch 23</text>
+
+  <rect x="150" y="510" width="570" height="48" rx="6" class="comp"/>
+  <text x="165" y="530" class="h">ECS service todo-backend</text>
+  <text x="165" y="548" class="small">FastAPI · port 8000 · sg-backend · task role (ch 18)</text>
+  <text x="705" y="530" text-anchor="end" class="ch">ch 23</text>
+
+  <rect x="495" y="570" width="310" height="36" rx="6" fill="#ffffff" stroke="#37474f" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="508" y="593" class="small">EC2 lab instance · sg-lab (side lab, optional)</text>
+  <text x="795" y="593" text-anchor="end" class="ch">ch 24</text>
+
+  <!-- DB subnets -->
+  <rect x="75" y="635" width="350" height="155" rx="6" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+  <text x="88" y="653" class="small"><tspan font-weight="700">db-a</tspan> 10.0.21.0/24 (private)</text>
+  <rect x="475" y="635" width="350" height="155" rx="6" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+  <text x="488" y="653" class="small"><tspan font-weight="700">db-b</tspan> 10.0.22.0/24 (private, spare)</text>
+  <text x="815" y="653" text-anchor="end" class="small muted">network ACL on both <tspan class="ch">ch 16</tspan></text>
+
+  <rect x="95" y="666" width="310" height="48" rx="6" class="comp"/>
+  <text x="108" y="686" class="h">ECS service todo-db</text>
+  <text x="108" y="704" class="small">PostgreSQL 17 · port 5432 · sg-db</text>
+  <text x="395" y="686" text-anchor="end" class="ch">ch 21</text>
+  <text x="650" y="694" text-anchor="middle" class="small muted">room for a standby database</text>
+
+  <rect x="95" y="740" width="310" height="36" rx="6" class="comp"/>
+  <text x="108" y="763" class="small">EFS mount target · port 2049 · sg-efs</text>
+  <rect x="495" y="740" width="310" height="36" rx="6" class="comp"/>
+  <text x="508" y="763" class="small">EFS mount target · port 2049 · sg-efs</text>
+
+  <!-- EFS file system (regional, below the VPC) -->
+  <rect x="150" y="840" width="620" height="44" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="165" y="860" class="h">EFS file system</text>
+  <text x="165" y="876" class="small">the database files: your todos survive a database restart</text>
+  <text x="755" y="860" text-anchor="end" class="ch">ch 21</text>
+
+  <!-- Regional services column -->
+  <text x="885" y="212" class="h">Regional services (outside the VPC)</text>
+
+  <rect x="885" y="225" width="355" height="66" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="898" y="246" class="h">ECR: image registry</text>
+  <text x="1228" y="246" text-anchor="end" class="ch">ch 20</text>
+  <text x="898" y="266" class="small">todo-backend:1.0.0</text>
+  <text x="898" y="282" class="small">todo-frontend:1.0.0</text>
+
+  <rect x="885" y="301" width="355" height="66" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="898" y="322" class="h">S3: buckets</text>
+  <text x="1228" y="322" text-anchor="end" class="ch">ch 14, 17</text>
+  <text x="898" y="342" class="small">floci-course-tfstate: Terraform state</text>
+  <text x="898" y="358" class="small">todo-attachments: files users upload</text>
+
+  <rect x="885" y="377" width="355" height="66" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="898" y="398" class="h">IAM: roles</text>
+  <text x="1228" y="398" text-anchor="end" class="ch">ch 18</text>
+  <text x="898" y="418" class="small">todo-ecs-task-execution: pull, logs, secrets</text>
+  <text x="898" y="434" class="small">todo-backend-task: the app's own S3 access</text>
+
+  <rect x="885" y="453" width="355" height="66" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="898" y="474" class="h">SSM Parameter Store: secrets</text>
+  <text x="1228" y="474" text-anchor="end" class="ch">ch 21, 23</text>
+  <text x="898" y="494" class="small">/todo/db/password</text>
+  <text x="898" y="510" class="small">/todo/backend/jwt-secret</text>
+
+  <rect x="885" y="529" width="355" height="66" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="898" y="550" class="h">ECS cluster todo + Cloud Map</text>
+  <text x="1228" y="550" text-anchor="end" class="ch">ch 21</text>
+  <text x="898" y="570" class="small">runs the three services above</text>
+  <text x="898" y="586" class="small">private DNS: db.todo.local → database task</text>
+
+  <rect x="885" y="605" width="355" height="66" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="898" y="626" class="h">CloudWatch Logs</text>
+  <text x="1228" y="626" text-anchor="end" class="ch">ch 21, 23</text>
+  <text x="898" y="646" class="small">/todo/frontend · /todo/backend · /todo/db</text>
+  <text x="898" y="662" class="small">every container's output</text>
+
+  <rect x="885" y="681" width="355" height="66" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="898" y="702" class="h">Security groups</text>
+  <text x="1228" y="702" text-anchor="end" class="ch">ch 19</text>
+  <text x="898" y="722" class="small">alb → frontend :80, alb → backend :8000</text>
+  <text x="898" y="738" class="small">backend → db :5432, db → efs :2049</text>
+
+  <!-- Main request path -->
+  <path class="flow" d="M460,108 V176"/>
+  <path class="flow" d="M460,204 V285"/>
+  <text x="470" y="252" class="lbl">HTTP</text>
+  <path class="flow" d="M300,333 V448"/>
+  <text x="308" y="410" class="lbl">/*</text>
+  <path class="flow" d="M760,333 V534 H720"/>
+  <text x="704" y="410" class="lbl">/api/*</text>
+  <path class="flow" d="M250,558 V666"/>
+  <text x="258" y="600" class="lbl">5432 via db.todo.local</text>
+  <path class="flow" d="M250,714 V740"/>
+  <path class="flow" d="M250,776 V840"/>
+  <path class="flow" d="M650,776 V840"/>
+  <text x="258" y="829" class="lbl">NFS 2049</text>
+  <text x="658" y="829" class="lbl">NFS 2049</text>
+
+  <!-- Side traffic: image pulls, secrets, logs; uploads to S3 -->
+  <path class="side" d="M885,258 H845 V472 H722"/>
+  <text x="877" y="470" class="small muted" text-anchor="middle" transform="rotate(-90 877 470)">pull images · read secrets · write logs</text>
+  <path class="side" d="M720,550 H800 V334 H885"/>
+  <text x="794" y="450" text-anchor="end" class="small muted">uploads</text>
+
+  <!-- Legend -->
+  <line x1="40" y1="960" x2="90" y2="960" class="flow"/>
+  <text x="100" y="964" class="small">a request from the browser</text>
+  <line x1="300" y1="960" x2="350" y2="960" class="side"/>
+  <text x="360" y="964" class="small">AWS services the tasks use</text>
+  <text x="580" y="964" class="small"><tspan class="ch">ch 21</tspan> = the chapter that builds it</text>
+  <rect x="820" y="950" width="24" height="16" rx="3" fill="#e8f5e9" stroke="#43a047"/>
+  <text x="850" y="963" class="small">public</text>
+  <rect x="905" y="950" width="24" height="16" rx="3" fill="#e3f2fd" stroke="#1e88e5"/>
+  <text x="935" y="963" class="small">app (private)</text>
+  <rect x="1030" y="950" width="24" height="16" rx="3" fill="#f3e5f5" stroke="#8e24aa"/>
+  <text x="1060" y="963" class="small">database (private)</text>
+</svg>

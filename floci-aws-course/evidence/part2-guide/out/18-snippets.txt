@@ -1,0 +1,25 @@
+=== apply
+  # module.loadbalancer.aws_lb.this will be created
+  # module.loadbalancer.aws_lb_listener.http will be created
+  # module.loadbalancer.aws_lb_listener_rule.path["backend"] will be created
+  # module.loadbalancer.aws_lb_target_group.this["backend"] will be created
+  # module.loadbalancer.aws_lb_target_group.this["frontend"] will be created
+
+Plan: 5 to add, 0 to change, 0 to destroy.
+...
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns_name = "todo-alb-c5ad5751de364d63.elb.floci"
+app_url = "http://localhost:8080"
+...
+=== rules
+-----------------------------------------------------------------------------------------------------------------------
+|                                                    DescribeRules                                                    |
++---------+---------+-------------------------------------------------------------------------------------------------+
+|  1      |  /api/* |  arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6  |
+|  default|  None   |  arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f |
++---------+---------+-------------------------------------------------------------------------------------------------+
+=== curl
+HTTP 503

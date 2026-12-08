@@ -1,0 +1,13 @@
+{
+    "containerOverrides":  [
+                               {
+                                   "environment":  [
+                                                       {
+                                                           "value":  "select * from todos;",
+                                                           "name":  "SQL"
+                                                       }
+                                                   ],
+                                   "name":  "psql"
+                               }
+                           ]
+}

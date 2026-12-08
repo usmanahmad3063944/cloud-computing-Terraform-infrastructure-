@@ -1,0 +1,35 @@
+﻿aws_ssm_parameter.alert_email: Refreshing state... [id=/tf-lab10-dev/alert-email]
+aws_ssm_parameter.allowed_cidrs: Refreshing state... [id=/tf-lab10-dev/allowed-cidrs]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/tf-lab10-dev-orders]
+aws_ssm_parameter.api_key: Refreshing state... [id=/tf-lab10-dev/api-key]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.orders will be updated in-place
+  ~ resource "aws_sqs_queue" "orders" {
+        id                                = "http://floci:4566/000000000000/tf-lab10-dev-orders"
+      ~ message_retention_seconds         = 604800 -> 864000
+        name                              = "tf-lab10-dev-orders"
+        tags                              = {
+            "CostCenter"  = "1234"
+            "Environment" = "dev"
+            "Lab"         = "10-variables"
+            "Owner"       = "nobody"
+            "Team"        = "platform"
+        }
+        # (19 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ retention_seconds  = 604800 -> 864000
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

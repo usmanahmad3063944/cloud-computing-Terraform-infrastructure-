@@ -1,0 +1,94 @@
+=== plan
+  # module.network.aws_network_acl.db will be created
+  + resource "aws_network_acl" "db" {
+      + egress     = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.11.0/24"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 65535
+            },
+          ...
+        ]
+      + ingress    = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.11.0/24"
+              + from_port       = 5432
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 5432
+            },
+          ...
+        ]
+      + subnet_ids = [
+          + "subnet-31de741c",
+          + "subnet-7deea5d0",
+        ]
+      ...
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + db_nacl_id     = (known after apply)
+=== apply
+module.network.aws_network_acl.db: Creating...
+module.network.aws_network_acl.db: Creation complete after 0s [id=acl-b53ad46796dd84eb4]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+=== rules
+--------------------------------------------------------------
+|                     DescribeNetworkAcls                    |
++-------+--------+--------+----------------+-------+---------+
+|  False|  32767 |  deny  |  0.0.0.0/0     |  None |  None   |
+|  True |  32767 |  deny  |  0.0.0.0/0     |  None |  None   |
+|  True |  100   |  allow |  10.0.11.0/24  |  1024 |  65535  |
+|  True |  101   |  allow |  10.0.12.0/24  |  1024 |  65535  |
+|  False|  101   |  allow |  10.0.12.0/24  |  5432 |  5432   |
+|  False|  100   |  allow |  10.0.11.0/24  |  5432 |  5432   |
++-------+--------+--------+----------------+-------+---------+
+=== deny-plan
+  # module.network.aws_network_acl.db will be updated in-place
+  ~ resource "aws_network_acl" "db" {
+        id         = "acl-b53ad46796dd84eb4"
+      ~ ingress    = [
+          ...
+          + {
+              + action          = "deny"
+              + cidr_block      = "10.0.11.0/24"
+              + from_port       = 5432
+              + protocol        = "tcp"
+              + rule_no         = 50
+              + to_port         = 5432
+            },
+          + {
+              + action          = "deny"
+              + cidr_block      = "10.0.12.0/24"
+              + from_port       = 5432
+              + protocol        = "tcp"
+              + rule_no         = 51
+              + to_port         = 5432
+            },
+        ]
+        # (7 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+...
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+=== deny-rules
+--------------------------------------------------------------
+|                     DescribeNetworkAcls                    |
++-------+--------+--------+----------------+-------+---------+
+|  False|  32767 |  deny  |  0.0.0.0/0     |  None |  None   |
+|  True |  32767 |  deny  |  0.0.0.0/0     |  None |  None   |
+|  True |  100   |  allow |  10.0.11.0/24  |  1024 |  65535  |
+|  True |  101   |  allow |  10.0.12.0/24  |  1024 |  65535  |
+|  False|  101   |  allow |  10.0.12.0/24  |  5432 |  5432   |
+|  False|  100   |  allow |  10.0.11.0/24  |  5432 |  5432   |
+|  False|  51    |  deny  |  10.0.12.0/24  |  5432 |  5432   |
+|  False|  50    |  deny  |  10.0.11.0/24  |  5432 |  5432   |
++-------+--------+--------+----------------+-------+---------+

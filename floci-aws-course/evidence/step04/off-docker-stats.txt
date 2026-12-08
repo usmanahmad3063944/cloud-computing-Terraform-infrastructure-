@@ -1,0 +1,5 @@
+﻿floci-aws-ecr-registry 10.77MiB / 15.55GiB 0.00%
+floci-aws-ec2-fwd-i-2f8a263d57f73b821-80 1.145MiB / 15.55GiB 0.00%
+floci-aws-ec2-i-2f8a263d57f73b821 427.8MiB / 2GiB 0.16%
+floci 108.9MiB / 15.55GiB 0.17%
+floci-ui 59.89MiB / 15.55GiB 0.00%

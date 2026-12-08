@@ -1,0 +1,4 @@
+﻿plain bucket               1st exit=0  2nd exit=254 -> PreconditionFailed
+versioned bucket           1st exit=0  2nd exit=254 -> PreconditionFailed
+lock-like object in state bucket (existing .tflock? no) -> test on state bucket key x.tflock:
+state bucket (ver+enc)     1st exit=0  2nd exit=254 -> PreconditionFailed

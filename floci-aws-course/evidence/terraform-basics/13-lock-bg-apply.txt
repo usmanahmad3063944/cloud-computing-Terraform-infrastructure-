@@ -1,0 +1,51 @@
+﻿ephemeral.aws_secretsmanager_random_password.db: Opening...
+aws_ssm_parameter.secret_in_state: Refreshing state... [id=/tf-lab13/secret-in-state]
+aws_sqs_queue.jobs: Refreshing state... [id=http://floci:4566/000000000000/tf-lab13-jobs]
+ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+aws_ssm_parameter.secret_write_only: Refreshing state... [id=/tf-lab13/secret-write-only]
+ephemeral.aws_secretsmanager_random_password.db: Closing...
+ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.jobs will be replaced, as requested
+-/+ resource "aws_sqs_queue" "jobs" {
+      ~ arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab13-jobs" -> (known after apply)
+      + deduplication_scope               = (known after apply)
+      + fifo_throughput_limit             = (known after apply)
+      ~ id                                = "http://floci:4566/000000000000/tf-lab13-jobs" -> (known after apply)
+      ~ kms_data_key_reuse_period_seconds = 300 -> (known after apply)
+        name                              = "tf-lab13-jobs"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      ~ sqs_managed_sse_enabled           = true -> (known after apply)
+        tags                              = {
+            "Lab" = "13-remote-state"
+        }
+      ~ url                               = "http://floci:4566/000000000000/tf-lab13-jobs" -> (known after apply)
+        # (10 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+aws_sqs_queue.jobs: Destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs]
+ephemeral.aws_secretsmanager_random_password.db: Opening...
+ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+ephemeral.aws_secretsmanager_random_password.db: Closing...
+ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m10s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m20s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m30s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://floci:4566/000000000000/tf-lab13-jobs, 00m40s elapsed]
+aws_sqs_queue.jobs: Destruction complete after 43s
+aws_sqs_queue.jobs: Creating...
+aws_sqs_queue.jobs: Still creating... [00m10s elapsed]
+aws_sqs_queue.jobs: Still creating... [00m20s elapsed]
+aws_sqs_queue.jobs: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab13-jobs]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.

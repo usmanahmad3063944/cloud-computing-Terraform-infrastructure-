@@ -1,0 +1,40 @@
+﻿--- tools and addresses
+Success shell=sh /usr/bin/bash /usr/bin/timeout /usr/bin/curl /usr/bin/python3 -rwxr-xr-x 1 root root 68 Nov 26 22:43 /var/lib/user-data.sh /tmp: total 16 drwxrwxrwt 1 root root 4096 Nov 26 22:43 . 127.0.0.1 169.254.169.254 172.17.0.2 172.18.0.6
+--- container view from Docker
+container: floci-aws-ec2-i-f420894ead443c5b5
+ netmode=container:527c776c37535e816f87d2e722a4b06c1b03bf4b22efc02c35fee3f382b2eb8f
+
+floci-aws-ec2-i-f420894ead443c5b5
+floci-aws-sg-i-f420894ead443c5b5
+floci-aws-sg-0a63a2236a1e46c7ace515123e3ed44c
+--- docker logs of the instance (user data)
+--- E. positive control: rule 5432 from 0.0.0.0/0
+Success any -> ALLOWED
+--- F. rule 5432 from 172.16.0.0/12 (Docker range, as in Step 4)
+Success 172.16/12 -> ALLOWED
+--- Floci log lines about this instance / nft
+2026-11-26 22:41:52,541 INFO  [io.flo.aws.ser.ec2.Ec2ContainerManager] EC2 instance i-f420894ead443c5b5 running in 
+container efc70dc9f72f16b06bf2da68e34cdbe8cdf876e40f995d4fd50f680cd88827b5 (SSH host port 2200)
+2026-11-26 22:42:05,981 WARN  [io.flo.aws.ser.ec2.Ec2ContainerManager] Could not start link-local IMDS proxy for EC2 
+instance i-f420894ead443c5b5: curl: (22) The requested URL returned error: 404
+2026-11-26 22:42:15,591 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=e9c6810c-eb79-47af-afcf-4c8245d7bb93 document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+2026-11-26 22:42:26,540 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=b3981c64-7cd6-47ac-9f57-adb536bcd6aa document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+2026-11-26 22:42:42,394 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=2c9584e9-ca06-4314-be15-7f0011118e31 document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+2026-11-26 22:43:00,690 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=e4ef4338-8c34-48cb-b13d-359fb6f9b190 document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+2026-11-26 22:43:17,542 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=6387598a-4f29-42ee-80d0-aa272aebb18e document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+2026-11-26 22:43:47,478 INFO  [io.flo.aws.ser.ec2.Ec2ContainerManager] Started sshd in EC2 instance i-f420894ead443c5b5
+2026-11-26 22:43:47,840 INFO  [io.flo.aws.cor.com.doc.UserDataPipeline] UserData shellscript part 1/1 completed for 
+EC2 instance i-f420894ead443c5b5: (no output)
+2026-11-26 22:43:51,727 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=2c2b8f5f-5c05-4773-9b18-6d62c8585221 document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+2026-11-26 22:44:05,224 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=2c086c4e-9943-460f-b43f-aac1fdd7eeb0 document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+2026-11-26 22:44:20,021 INFO  [io.flo.aws.ser.ssm.SsmCommandService] SendCommand: 
+commandId=92631f45-9cdb-4f70-ac1a-6b03c7499d29 document=AWS-RunShellScript targets=[i-f420894ead443c5b5]
+
+

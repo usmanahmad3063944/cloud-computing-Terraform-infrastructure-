@@ -1,0 +1,67 @@
+﻿data.aws_iam_policy_document.reports: Reading...
+aws_vpc.this: Refreshing state... [id=vpc-4fedaae6]
+data.aws_iam_policy_document.reports: Read complete after 0s [id=1812126418]
+aws_ssm_parameter.policy: Refreshing state... [id=/tf-lab11/reports-policy]
+aws_route_table.app: Refreshing state... [id=rtb-a4f950f1]
+aws_security_group.web: Refreshing state... [id=sg-cccf654e1da7769cc]
+aws_subnet.this["db-a"]: Refreshing state... [id=subnet-415197b4]
+aws_subnet.this["app-a"]: Refreshing state... [id=subnet-3de6d17b]
+aws_subnet.this["public-a"]: Refreshing state... [id=subnet-e1da0d87]
+aws_subnet.this["app-b"]: Refreshing state... [id=subnet-8d10e845]
+aws_route_table_association.app["app-b"]: Refreshing state... [id=rtbassoc-ebf33199]
+aws_route_table_association.app["app-a"]: Refreshing state... [id=rtbassoc-312ff211]
+aws_vpc_security_group_ingress_rule.web["80"]: Refreshing state... [id=sgr-c18adfc79a6dcc1b3]
+aws_vpc_security_group_ingress_rule.web["443"]: Refreshing state... [id=sgr-1402f8badaddd8da0]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_internet_gateway.this[0] will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-igw"
+        }
+      + tags_all = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-igw"
+        }
+      + vpc_id   = "vpc-4fedaae6"
+    }
+
+  # aws_ssm_parameter.policy will be updated in-place
+  ~ resource "aws_ssm_parameter" "policy" {
+        id              = "/tf-lab11/reports-policy"
+        name            = "/tf-lab11/reports-policy"
+        tags            = {
+            "Lab" = "11-collections"
+        }
+      ~ value           = (sensitive value)
+      ~ version         = 1 -> (known after apply)
+        # (11 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  + internet_gateway_id = (known after apply)
+  ~ policy_statements   = [
+        # (1 unchanged element hidden)
+        "ReadBucket1",
+      + "DeleteReports",
+    ]
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

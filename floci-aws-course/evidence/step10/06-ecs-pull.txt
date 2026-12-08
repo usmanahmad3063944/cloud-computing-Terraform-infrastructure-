@@ -1,0 +1,25 @@
+﻿image (good): localhost:4566/000000000000/us-east-1/todo-frontend:0.0.0-standin
+image (bad):  localhost:4566/000000000000/us-east-1/todo-frontend:9.9.9-never-pushed
+--- task status
+[
+    {
+        "def": "arn:aws:ecs:us-east-1:000000000000:task-definition/step10-from-ecr:1",
+        "last": "RUNNING",
+        "stop": null,
+        "container": null,
+        "image": "localhost:4566/000000000000/us-east-1/todo-frontend:0.0.0-standin"
+    },
+    {
+        "def": "arn:aws:ecs:us-east-1:000000000000:task-definition/step10-missing-tag:1",
+        "last": "STOPPED",
+        "stop": "Failed to start: Status 404: {\"message\":\"failed to resolve reference \\\"localhost:4566/000000000000/us-east-1/todo-frontend:9.9.9-never-pushed\\\": localhost:4566/000000000000/us-east-1/todo-frontend:9.9.9-never-pushed: not found\"}\n",
+        "container": null,
+        "image": "localhost:4566/000000000000/us-east-1/todo-frontend:9.9.9-never-pushed"
+    }
+]
+--- nginx log lines from the ECR image (good task)
+2026/11/26 22:11:54 [notice] 1#1: start worker process 37	2026/11/26 22:11:54 [notice] 1#1: start worker process 38	2026/11/26 22:11:54 [notice] 1#1: start worker process 39	2026/11/26 22:11:54 [notice] 1#1: start worker process 40	2026/11/26 22:11:54 [notice] 1#1: start worker process 41
+--- cleanup
+STOPPED
+task containers left: 0
+INACTIVE

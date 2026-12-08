@@ -1,0 +1,7 @@
+﻿== inside an ECS task with taskRoleArn = arn:aws:iam::000000000000:role/todo-backend-task
+AWS_ACCESS_KEY_ID=test
+CREDS_URI=
+ENDPOINT=http://floci:4566
+identity: arn:aws:iam::000000000000:root
+state bucket: ALLOWED
+ec2 describe-vpcs: ALLOWED

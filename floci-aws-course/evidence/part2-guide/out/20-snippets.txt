@@ -1,0 +1,72 @@
+=== apply
+Plan: 6 to add, 0 to change, 0 to destroy.
+module.ec2_lab[0].aws_iam_role.lab: Creation complete after 0s [id=todo-ec2-lab]
+module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core: Creation complete after 0s [id=todo-ec2-lab/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.ec2_lab[0].aws_security_group.lab: Creation complete after 1s [id=sg-04bee960537be4b47]
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out: Creation complete after 1s [id=sgr-42afd3facca8fb37f]
+module.ec2_lab[0].aws_iam_instance_profile.lab: Creation complete after 5s [id=todo-ec2-lab]
+module.ec2_lab[0].aws_instance.lab: Creation complete after 11s [id=i-0d46567a258a04676]
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+ec2_lab = {
+  "ami_id" = "ami-0abcdef1234567891"
+  "instance_id" = "i-0d46567a258a04676"
+  "private_ip" = "10.0.11.15"
+  "security_group_id" = "sg-04bee960537be4b47"
+}
+(... the other outputs, unchanged)
+=== check0
+aws ssm send-command --document-name AWS-RunShellScript --instance-ids i-0d46567a258a04676 ...
+aws ssm get-command-invocation --command-id 48113f64-f58e-435d-9193-1ee95301e346 --instance-id i-0d46567a258a04676
+Status: Success
+Hello from the todo EC2 lab. User data ran at Sat Nov 28 21:47:02 UTC 2026.
+HTTPS out (443) to the internet:   ALLOWED
+HTTP  out (80)  to the internet:   BLOCKED
+Postgres to db.todo.local:5432:    BLOCKED
+=== ex1
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0]: Creation complete after 1s [id=sgr-94c652f6237ff87bf]
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+aws ssm send-command --document-name AWS-RunShellScript --instance-ids i-0d46567a258a04676 ...
+aws ssm get-command-invocation --command-id 1289c5f6-b969-4494-9b3f-0a9dcb205fb7 --instance-id i-0d46567a258a04676
+Status: Success
+Hello from the todo EC2 lab. User data ran at Sat Nov 28 21:47:02 UTC 2026.
+HTTPS out (443) to the internet:   ALLOWED
+HTTP  out (80)  to the internet:   ALLOWED
+Postgres to db.todo.local:5432:    BLOCKED
+=== ex2
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0]: Creation complete after 1s [id=sgr-db21c9698dbadef22]
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+aws ssm send-command --document-name AWS-RunShellScript --instance-ids i-0d46567a258a04676 ...
+aws ssm get-command-invocation --command-id f3dacf70-23b1-4787-8cf0-f483eedcd859 --instance-id i-0d46567a258a04676
+Status: Success
+Hello from the todo EC2 lab. User data ran at Sat Nov 28 21:47:02 UTC 2026.
+HTTPS out (443) to the internet:   ALLOWED
+HTTP  out (80)  to the internet:   ALLOWED
+Postgres to db.todo.local:5432:    BLOCKED
+=== ex3
+module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0]: Creation complete after 0s [id=sgr-7088c996cb78b998f]
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+aws ssm send-command --document-name AWS-RunShellScript --instance-ids i-0d46567a258a04676 ...
+aws ssm get-command-invocation --command-id a899fe10-1d09-48df-aa63-ab8992e5bd46 --instance-id i-0d46567a258a04676
+Status: Success
+Hello from the todo EC2 lab. User data ran at Sat Nov 28 21:47:02 UTC 2026.
+HTTPS out (443) to the internet:   ALLOWED
+HTTP  out (80)  to the internet:   ALLOWED
+Postgres to db.todo.local:5432:    BLOCKED
+=== off
+Plan: 0 to add, 0 to change, 9 to destroy.
+module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core: Destruction complete after 0s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0]: Destruction complete after 1s
+module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0]: Destruction complete after 1s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0]: Destruction complete after 2s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out: Destruction complete after 2s
+module.ec2_lab[0].aws_instance.lab: Destruction complete after 11s
+module.ec2_lab[0].aws_iam_instance_profile.lab: Destruction complete after 0s
+module.ec2_lab[0].aws_security_group.lab: Destruction complete after 0s
+module.ec2_lab[0].aws_iam_role.lab: Destruction complete after 0s
+Apply complete! Resources: 0 added, 0 changed, 9 destroyed.

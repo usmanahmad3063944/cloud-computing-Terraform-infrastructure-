@@ -1,0 +1,95 @@
+﻿module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-4813db51]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-31de741c]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-4a24f0bb]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-049d68a5]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-7deea5d0]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c1343ab9]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-8ec399f3]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-e224be52eb70d0958]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-db61dc02]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-e1acedf0]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-8de771b3]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d1d500c]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-482ce708]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.network.aws_network_acl.db will be created
+  + resource "aws_network_acl" "db" {
+      + arn        = (known after apply)
+      + egress     = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.11.0/24"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.12.0/24"
+              + from_port       = 1024
+              + protocol        = "tcp"
+              + rule_no         = 101
+              + to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id         = (known after apply)
+      + ingress    = [
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.11.0/24"
+              + from_port       = 5432
+              + protocol        = "tcp"
+              + rule_no         = 100
+              + to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action          = "allow"
+              + cidr_block      = "10.0.12.0/24"
+              + from_port       = 5432
+              + protocol        = "tcp"
+              + rule_no         = 101
+              + to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + owner_id   = (known after apply)
+      + region     = "us-east-1"
+      + subnet_ids = [
+          + "subnet-31de741c",
+          + "subnet-7deea5d0",
+        ]
+      + tags       = {
+          + "Name" = "todo-nacl-db"
+        }
+      + tags_all   = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-nacl-db"
+          + "Project"   = "floci-aws-course"
+        }
+      + vpc_id     = "vpc-d3477781"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + db_nacl_id     = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

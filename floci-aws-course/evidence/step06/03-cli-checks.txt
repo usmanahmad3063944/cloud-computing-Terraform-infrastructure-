@@ -1,0 +1,81 @@
+﻿{
+    "Name": "todo-nacl-db",
+    "Default": false,
+    "Subnets": [
+        "subnet-30d69499",
+        "subnet-6d84addf"
+    ],
+    "Entries": [
+        [
+            32767,
+            false,
+            "deny",
+            "-1",
+            "0.0.0.0/0",
+            null,
+            null
+        ],
+        [
+            32767,
+            true,
+            "deny",
+            "-1",
+            "0.0.0.0/0",
+            null,
+            null
+        ],
+        [
+            100,
+            true,
+            "allow",
+            "6",
+            "10.0.11.0/24",
+            1024,
+            65535
+        ],
+        [
+            101,
+            true,
+            "allow",
+            "6",
+            "10.0.12.0/24",
+            1024,
+            65535
+        ],
+        [
+            101,
+            false,
+            "allow",
+            "6",
+            "10.0.12.0/24",
+            5432,
+            5432
+        ],
+        [
+            100,
+            false,
+            "allow",
+            "6",
+            "10.0.11.0/24",
+            5432,
+            5432
+        ]
+    ]
+}
+subnet names:
+todo-db-b	todo-db-a
+all NACLs in VPC:
+aws : 
+At line:12 char:24
++ ... s in VPC:"; aws ec2 describe-network-acls --filters Name=vpc-id,Value ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (ParamValidation): Error parsing parameter '--filters': Expected: '=', received: 'EOF' 
+for input:
+ vpc-5c8065c9
+            ^
+all NACLs in VPC (id, default, subnets):
+acl-8b3da7146d5c3d794	False	2
+acl-5a5bc9dadb8b1a584	True	4

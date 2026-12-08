@@ -1,0 +1,439 @@
+﻿
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # module.alerts.data.aws_iam_policy_document.allow_topic will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "allow_topic" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "sqs:SendMessage",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+
+          + condition {
+              + test     = "ArnEquals"
+              + values   = [
+                  + (known after apply),
+                ]
+              + variable = "aws:SourceArn"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "sns.amazonaws.com",
+                ]
+              + type        = "Service"
+            }
+        }
+    }
+
+  # module.alerts.aws_sns_topic.this will be created
+  + resource "aws_sns_topic" "this" {
+      + arn                         = (known after apply)
+      + beginning_archive_time      = (known after apply)
+      + content_based_deduplication = false
+      + fifo_throughput_scope       = (known after apply)
+      + fifo_topic                  = false
+      + id                          = (known after apply)
+      + maximum_message_size        = (known after apply)
+      + name                        = "tf-lab12-alerts"
+      + name_prefix                 = (known after apply)
+      + owner                       = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "us-east-1"
+      + signature_version           = (known after apply)
+      + tags_all                    = {
+          + "Course"    = "terraform-basics"
+          + "ManagedBy" = "terraform"
+        }
+      + tracing_config              = (known after apply)
+    }
+
+  # module.alerts.aws_sns_topic_subscription.queue will be created
+  + resource "aws_sns_topic_subscription" "queue" {
+      + arn                             = (known after apply)
+      + confirmation_timeout_in_minutes = 1
+      + confirmation_was_authenticated  = (known after apply)
+      + endpoint                        = (known after apply)
+      + endpoint_auto_confirms          = false
+      + filter_policy_scope             = (known after apply)
+      + id                              = (known after apply)
+      + owner_id                        = (known after apply)
+      + pending_confirmation            = (known after apply)
+      + protocol                        = "sqs"
+      + raw_message_delivery            = false
+      + region                          = "us-east-1"
+      + topic_arn                       = (known after apply)
+    }
+
+  # module.alerts.aws_sqs_queue_policy.allow_topic will be created
+  + resource "aws_sqs_queue_policy" "allow_topic" {
+      + id        = (known after apply)
+      + policy    = (known after apply)
+      + queue_url = (known after apply)
+      + region    = "us-east-1"
+    }
+
+  # module.emails.aws_sqs_queue.dlq will be created
+  + resource "aws_sqs_queue" "dlq" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 1209600
+      + name                              = "tf-lab12-emails-dlq"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "dead-letter"
+          + "Team" = "marketing"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "dead-letter"
+          + "Team"      = "marketing"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # module.emails.aws_sqs_queue.main will be created
+  + resource "aws_sqs_queue" "main" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "tf-lab12-emails"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "main"
+          + "Team" = "marketing"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "main"
+          + "Team"      = "marketing"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # module.orders.aws_sqs_queue.dlq will be created
+  + resource "aws_sqs_queue" "dlq" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 1209600
+      + name                              = "tf-lab12-orders-dlq"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "dead-letter"
+          + "Team" = "shop"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "dead-letter"
+          + "Team"      = "shop"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # module.orders.aws_sqs_queue.main will be created
+  + resource "aws_sqs_queue" "main" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 604800
+      + name                              = "tf-lab12-orders"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "main"
+          + "Team" = "shop"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "main"
+          + "Team"      = "shop"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # module.workers["resize"].aws_sqs_queue.dlq will be created
+  + resource "aws_sqs_queue" "dlq" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 1209600
+      + name                              = "tf-lab12-resize-dlq"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "dead-letter"
+          + "Team" = "media"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "dead-letter"
+          + "Team"      = "media"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # module.workers["resize"].aws_sqs_queue.main will be created
+  + resource "aws_sqs_queue" "main" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "tf-lab12-resize"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "main"
+          + "Team" = "media"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "main"
+          + "Team"      = "media"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # module.workers["thumbnail"].aws_sqs_queue.dlq will be created
+  + resource "aws_sqs_queue" "dlq" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 1209600
+      + name                              = "tf-lab12-thumbnail-dlq"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "dead-letter"
+          + "Team" = "media"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "dead-letter"
+          + "Team"      = "media"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # module.workers["thumbnail"].aws_sqs_queue.main will be created
+  + resource "aws_sqs_queue" "main" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "tf-lab12-thumbnail"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab"  = "12-modules"
+          + "Role" = "main"
+          + "Team" = "media"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "12-modules"
+          + "ManagedBy" = "terraform"
+          + "Role"      = "main"
+          + "Team"      = "media"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alerts_topic_arn  = (known after apply)
+  + emails_dlq_arn    = (known after apply)
+  + orders_queue_url  = (known after apply)
+  + worker_queue_urls = {
+      + resize    = (known after apply)
+      + thumbnail = (known after apply)
+    }
+module.workers["thumbnail"].aws_sqs_queue.dlq: Creating...
+module.workers["resize"].aws_sqs_queue.dlq: Creating...
+module.orders.aws_sqs_queue.dlq: Creating...
+module.emails.aws_sqs_queue.dlq: Creating...
+module.alerts.aws_sns_topic.this: Creating...
+module.alerts.aws_sns_topic.this: Creation complete after 1s [id=arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts]
+module.emails.aws_sqs_queue.dlq: Still creating... [00m10s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Still creating... [00m10s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Still creating... [00m10s elapsed]
+module.orders.aws_sqs_queue.dlq: Still creating... [00m10s elapsed]
+module.orders.aws_sqs_queue.dlq: Still creating... [00m20s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Still creating... [00m20s elapsed]
+module.emails.aws_sqs_queue.dlq: Still creating... [00m20s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Still creating... [00m20s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Creation complete after 26s [id=http://floci:4566/000000000000/tf-lab12-resize-dlq]
+module.orders.aws_sqs_queue.dlq: Creation complete after 26s [id=http://floci:4566/000000000000/tf-lab12-orders-dlq]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Creation complete after 26s [id=http://floci:4566/000000000000/tf-lab12-thumbnail-dlq]
+module.emails.aws_sqs_queue.dlq: Creation complete after 26s [id=http://floci:4566/000000000000/tf-lab12-emails-dlq]
+module.workers["thumbnail"].aws_sqs_queue.main: Creating...
+module.workers["resize"].aws_sqs_queue.main: Creating...
+module.orders.aws_sqs_queue.main: Creating...
+module.emails.aws_sqs_queue.main: Creating...
+module.workers["thumbnail"].aws_sqs_queue.main: Still creating... [00m10s elapsed]
+module.orders.aws_sqs_queue.main: Still creating... [00m10s elapsed]
+module.workers["resize"].aws_sqs_queue.main: Still creating... [00m10s elapsed]
+module.emails.aws_sqs_queue.main: Still creating... [00m10s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.main: Still creating... [00m20s elapsed]
+module.emails.aws_sqs_queue.main: Still creating... [00m20s elapsed]
+module.workers["resize"].aws_sqs_queue.main: Still creating... [00m20s elapsed]
+module.orders.aws_sqs_queue.main: Still creating... [00m20s elapsed]
+module.workers["resize"].aws_sqs_queue.main: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab12-resize]
+module.orders.aws_sqs_queue.main: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab12-orders]
+module.workers["thumbnail"].aws_sqs_queue.main: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab12-thumbnail]
+module.emails.aws_sqs_queue.main: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab12-emails]
+module.alerts.data.aws_iam_policy_document.allow_topic: Reading...
+module.alerts.aws_sns_topic_subscription.queue: Creating...
+module.alerts.data.aws_iam_policy_document.allow_topic: Read complete after 0s [id=2547092867]
+module.alerts.aws_sqs_queue_policy.allow_topic: Creating...
+module.alerts.aws_sns_topic_subscription.queue: Creation complete after 0s [id=arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts:1b846f80-6408-43a4-8bb5-f05529069b13]
+module.alerts.aws_sqs_queue_policy.allow_topic: Still creating... [00m10s elapsed]
+module.alerts.aws_sqs_queue_policy.allow_topic: Still creating... [00m20s elapsed]
+module.alerts.aws_sqs_queue_policy.allow_topic: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab12-orders]
+
+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alerts_topic_arn = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts"
+emails_dlq_arn = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-emails-dlq"
+orders_queue_url = "http://floci:4566/000000000000/tf-lab12-orders"
+worker_queue_urls = {
+  "resize" = "http://floci:4566/000000000000/tf-lab12-resize"
+  "thumbnail" = "http://floci:4566/000000000000/tf-lab12-thumbnail"
+}

@@ -1,0 +1,136 @@
+﻿aws_ssm_parameter.api_key: Refreshing state... [id=/tf-lab10-dev/api-key]
+aws_ssm_parameter.alert_email: Refreshing state... [id=/tf-lab10-dev/alert-email]
+aws_ssm_parameter.allowed_cidrs: Refreshing state... [id=/tf-lab10-dev/allowed-cidrs]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/tf-lab10-dev-orders]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.orders must be replaced
+-/+ resource "aws_sqs_queue" "orders" {
+      ~ arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab10-dev-orders" -> (known after apply)
+      + deduplication_scope               = (known after apply)
+      + fifo_throughput_limit             = (known after apply)
+      ~ id                                = "http://floci:4566/000000000000/tf-lab10-dev-orders" -> (known after apply)
+      ~ kms_data_key_reuse_period_seconds = 300 -> (known after apply)
+      ~ message_retention_seconds         = 604800 -> 1209600
+      ~ name                              = "tf-lab10-dev-orders" -> "tf-lab10-test-orders" # forces replacement
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      ~ sqs_managed_sse_enabled           = true -> (known after apply)
+      ~ tags                              = {
+            "CostCenter"  = "1234"
+          ~ "Environment" = "dev" -> "test"
+            "Lab"         = "10-variables"
+          ~ "Owner"       = "nobody" -> "maria"
+            "Team"        = "platform"
+        }
+      ~ tags_all                          = {
+          ~ "Environment" = "dev" -> "test"
+          ~ "Owner"       = "nobody" -> "maria"
+            # (5 unchanged elements hidden)
+        }
+      ~ url                               = "http://floci:4566/000000000000/tf-lab10-dev-orders" -> (known after apply)
+      ~ visibility_timeout_seconds        = 30 -> 300
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.alert_email must be replaced
+-/+ resource "aws_ssm_parameter" "alert_email" {
+      ~ arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab10-dev/alert-email" -> (known after apply)
+      ~ data_type       = "text" -> (known after apply)
+      ~ has_value_wo    = false -> (known after apply)
+      ~ id              = "/tf-lab10-dev/alert-email" -> (known after apply)
+      + insecure_value  = (known after apply)
+      + key_id          = (known after apply)
+      ~ name            = "/tf-lab10-dev/alert-email" -> "/tf-lab10-test/alert-email" # forces replacement
+      ~ tags            = {
+            "CostCenter"  = "1234"
+          ~ "Environment" = "dev" -> "test"
+            "Lab"         = "10-variables"
+          ~ "Owner"       = "nobody" -> "maria"
+            "Team"        = "platform"
+        }
+      ~ tags_all        = {
+          ~ "Environment" = "dev" -> "test"
+          ~ "Owner"       = "nobody" -> "maria"
+            # (5 unchanged elements hidden)
+        }
+      ~ tier            = "Standard" -> (known after apply)
+      ~ version         = 1 -> (known after apply)
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.allowed_cidrs must be replaced
+-/+ resource "aws_ssm_parameter" "allowed_cidrs" {
+      ~ arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab10-dev/allowed-cidrs" -> (known after apply)
+      ~ data_type       = "text" -> (known after apply)
+      ~ has_value_wo    = false -> (known after apply)
+      ~ id              = "/tf-lab10-dev/allowed-cidrs" -> (known after apply)
+      + insecure_value  = (known after apply)
+      + key_id          = (known after apply)
+      ~ name            = "/tf-lab10-dev/allowed-cidrs" -> "/tf-lab10-test/allowed-cidrs" # forces replacement
+      ~ tags            = {
+            "CostCenter"  = "1234"
+          ~ "Environment" = "dev" -> "test"
+            "Lab"         = "10-variables"
+          ~ "Owner"       = "nobody" -> "maria"
+            "Team"        = "platform"
+        }
+      ~ tags_all        = {
+          ~ "Environment" = "dev" -> "test"
+          ~ "Owner"       = "nobody" -> "maria"
+            # (5 unchanged elements hidden)
+        }
+      ~ tier            = "Standard" -> (known after apply)
+      ~ version         = 1 -> (known after apply)
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.api_key must be replaced
+-/+ resource "aws_ssm_parameter" "api_key" {
+      ~ arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab10-dev/api-key" -> (known after apply)
+      ~ data_type       = "text" -> (known after apply)
+      ~ has_value_wo    = false -> (known after apply)
+      ~ id              = "/tf-lab10-dev/api-key" -> (known after apply)
+      + insecure_value  = (known after apply)
+      ~ key_id          = "alias/aws/ssm" -> (known after apply)
+      ~ name            = "/tf-lab10-dev/api-key" -> "/tf-lab10-test/api-key" # forces replacement
+      ~ tags            = {
+            "CostCenter"  = "1234"
+          ~ "Environment" = "dev" -> "test"
+            "Lab"         = "10-variables"
+          ~ "Owner"       = "nobody" -> "maria"
+            "Team"        = "platform"
+        }
+      ~ tags_all        = {
+          ~ "Environment" = "dev" -> "test"
+          ~ "Owner"       = "nobody" -> "maria"
+            # (5 unchanged elements hidden)
+        }
+      ~ tier            = "Standard" -> (known after apply)
+      ~ version         = 1 -> (known after apply)
+        # (6 unchanged attributes hidden)
+    }
+
+Plan: 4 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  ~ queue_name         = "tf-lab10-dev-orders" -> "tf-lab10-test-orders"
+  ~ retention_seconds  = 604800 -> 1209600
+  ~ tags               = {
+      ~ Environment = "dev" -> "test"
+      ~ Owner       = "nobody" -> "maria"
+        # (3 unchanged attributes hidden)
+    }
+  ~ visibility_timeout = 30 -> 300
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

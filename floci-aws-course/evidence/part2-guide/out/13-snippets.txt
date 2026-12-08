@@ -1,0 +1,24 @@
+=== apply
+  # module.storage.aws_s3_bucket.attachments will be created
+  # module.storage.aws_s3_bucket_ownership_controls.attachments will be created
+  # module.storage.aws_s3_bucket_public_access_block.attachments will be created
+  # module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments will be created
+  # module.storage.aws_s3_bucket_versioning.attachments will be created
+...
+module.storage.aws_s3_bucket.attachments: Creating...
+module.storage.aws_s3_bucket.attachments: Creation complete after 0s [id=todo-attachments]
+...
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+attachments_bucket = "todo-attachments"
+...
+=== signed
+upload: C:\Users\you\AppData\Local\Temp\note.txt to s3://todo-attachments/test/note.txt
+private note
+=== anon
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message><Resource>/todo-attachments/test/note.txt</Resource>...</Error>
+HTTP 403
+=== policy
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutBucketPolicy operation: Access Denied

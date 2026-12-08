@@ -1,0 +1,14 @@
+﻿--- cleanup: delete lab images, restore keep_images=10, re-push the stand-in if it expired
+{
+    "deleted": 2,
+    "failures": []
+}
+
+Apply complete! Resources: 2 added, 0 changed, 2 destroyed.
+localhost:4566/000000000000/us-east-1/todo-backend:0.0.0-standin
+
+ Info -> Not all multiplatform-content is present and only the available single-platform image was pushed
+         [31msha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89[0m -> [32msha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20[0m
+0.0.0-standin	sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20	2026-11-27T03:00:59+05:00
+
+

@@ -1,0 +1,27 @@
+﻿--- lab off (default): terraform apply
+
+  # module.ec2_lab[0].aws_iam_instance_profile.lab will be destroyed
+  # module.ec2_lab[0].aws_iam_role.lab will be destroyed
+  # module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core will be destroyed
+  # module.ec2_lab[0].aws_instance.lab will be destroyed
+  # module.ec2_lab[0].aws_security_group.lab will be destroyed
+  # module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0] will be destroyed
+  # module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out will be destroyed
+module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core: Destruction complete after 0s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out: Destruction complete after 0s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0]: Destruction complete after 1s
+module.ec2_lab[0].aws_instance.lab: Destruction complete after 10s
+module.ec2_lab[0].aws_iam_instance_profile.lab: Destruction complete after 0s
+module.ec2_lab[0].aws_security_group.lab: Destruction complete after 0s
+module.ec2_lab[0].aws_iam_role.lab: Destruction complete after 0s
+Apply complete! Resources: 0 added, 0 changed, 7 destroyed.
+
+
+instance containers left: 0
+lab SG left: 0
+sg-db ingress: 5432	sg-7f903c905771f5952	
+
+No changes. Your infrastructure matches the configuration.
+and found no differences, so no changes are needed.
+
+

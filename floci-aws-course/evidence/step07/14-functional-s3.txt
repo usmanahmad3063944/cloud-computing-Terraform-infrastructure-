@@ -1,0 +1,26 @@
+﻿== upload v1
+Completed 26 Bytes/26 Bytes (80 Bytes/s) with 1 file(s) remaining
+upload: C:\Users\ALIENW~1\AppData\Local\Temp\hello-attachment.txt to s3://todo-attachments/test/hello.txt
+== upload v2 (overwrite)
+Completed 26 Bytes/26 Bytes (89 Bytes/s) with 1 file(s) remaining
+upload: C:\Users\ALIENW~1\AppData\Local\Temp\hello-attachment.txt to s3://todo-attachments/test/hello.txt
+== versions
+e826a060-75ce-41ed-8c6a-011bac497158	True	26
+9cb4767c-1fec-4a00-bda2-6217b011b026	False	26
+== download latest
+version 2 of my attachment
+
+== download old version
+None
+version 1 of my attachment
+== anonymous GET (no credentials), as a stranger on the internet would try:
+HTTP 200
+== anonymous GET of the state bucket:
+HTTP 200
+== try to attach a public-read bucket policy (BlockPublicPolicy should refuse):
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutBucketPolicy operation: Access Denied
+exit=254
+== CLI reads the UI upload:
+uploaded from Floci UI (Step 7 test)
+

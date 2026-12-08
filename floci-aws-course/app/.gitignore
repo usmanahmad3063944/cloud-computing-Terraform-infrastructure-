@@ -1,0 +1,8 @@
+# Installed libraries, build output and caches. Never commit these.
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env*

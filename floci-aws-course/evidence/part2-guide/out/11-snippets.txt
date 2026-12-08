@@ -1,0 +1,73 @@
+=== plan
+Terraform will perform the following actions:
+
+  # module.network.aws_eip.nat will be created
+  # module.network.aws_internet_gateway.this will be created
+  # module.network.aws_nat_gateway.this will be created
+  # module.network.aws_route_table.private will be created
+  # module.network.aws_route_table.public will be created
+  # module.network.aws_route_table_association.private["app-a"] will be created
+  ...
+  # module.network.aws_subnet.this["app-a"] will be created
+  # module.network.aws_subnet.this["app-b"] will be created
+  # module.network.aws_subnet.this["db-a"] will be created
+  # module.network.aws_subnet.this["db-b"] will be created
+  # module.network.aws_subnet.this["public-a"] will be created
+  # module.network.aws_subnet.this["public-b"] will be created
+  # module.network.aws_vpc.this will be created
+
+Plan: 18 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + nat_gateway_id = (known after apply)
+  + subnet_ids     = {
+      + app-a    = (known after apply)
+      ...
+    }
+  + vpc_id         = (known after apply)
+=== apply
+module.network.aws_vpc.this: Creating...
+module.network.aws_eip.nat: Creating...
+...
+module.network.aws_route_table_association.private["app-a"]: Creation complete after 0s [id=rtbassoc-e1acedf0]
+
+Apply complete! Resources: 18 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+nat_gateway_id = "nat-e224be52eb70d0958"
+subnet_ids = {
+  "app-a" = "subnet-049d68a5"
+  "app-b" = "subnet-4813db51"
+  "db-a" = "subnet-31de741c"
+  "db-b" = "subnet-7deea5d0"
+  "public-a" = "subnet-4a24f0bb"
+  "public-b" = "subnet-7bfa7d55"
+}
+vpc_id = "vpc-d3477781"
+=== validation
+Error: Invalid value for variable
+
+  on main.tf line 10, in module "network":
+  10:   subnets    = var.subnets
+    ├────────────────
+    │ var.subnets is map of object with 6 elements
+
+Each subnet's tier must be "public", "app" or "db".
+
+This was checked by the validation rule at
+..\..\modules\network\variables.tf:27,3-13.
+=== cli
+------------------------------------------
+|           DescribeNatGateways          |
++----------+-------------+---------------+
+|  todo-nat|  available  |  203.0.113.1  |
++----------+-------------+---------------+
+----------------------------------------------
+|               DescribeSubnets              |
++------------+----------------+--------------+
+|  todo-app-a|  10.0.11.0/24  |  us-east-1a  |
+|  todo-app-b|  10.0.12.0/24  |  us-east-1b  |
++------------+----------------+--------------+
+=== state
+2026-11-29 02:13:20      32404 envs/local/terraform.tfstate

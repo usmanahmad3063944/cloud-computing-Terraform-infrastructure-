@@ -1,0 +1,13 @@
+﻿terraform : 
+At line:10 char:91
++ ... ueue`"`n}"; terraform plan -no-color *> "$e\12-missing-arg.txt"; "mis ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Missing required argument
+
+  on bad.tf line 1, in module "bad":
+   1: module "bad" {
+
+The argument "name" is required, but no definition was found.

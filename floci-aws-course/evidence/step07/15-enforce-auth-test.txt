@@ -1,0 +1,18 @@
+﻿== anonymous GET attachments:
+<?xml version="1.0" encoding="UTF-8"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message><Resource>/todo-attachments/test/hello.txt</Resource><RequestId>15903628-3c9a-4e39-8f62-fabc970e3509</RequestId></Error> -> HTTP 403
+== anonymous GET state file:
+HTTP 403
+== anonymous LIST bucket:
+HTTP 403
+== signed CLI download:
+version 2 of my attachment
+
+== terraform plan (signed, remote state + lock):
+
+No changes. Your infrastructure matches the configuration.
+and found no differences, so no changes are needed.
+exit=0
+== UI API health:
+HTTP 200
+
+

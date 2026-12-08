@@ -1,0 +1,171 @@
+﻿aws_ssm_parameter.alert_email: Refreshing state... [id=/tf-lab10-dev/alert-email]
+aws_ssm_parameter.api_key: Refreshing state... [id=/tf-lab10-dev/api-key]
+aws_ssm_parameter.allowed_cidrs: Refreshing state... [id=/tf-lab10-dev/allowed-cidrs]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/tf-lab10-dev-orders]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.orders will be destroyed
+  - resource "aws_sqs_queue" "orders" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab10-dev-orders" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab10-dev-orders" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 604800 -> null
+      - name                              = "tf-lab10-dev-orders" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "CostCenter"  = "1234"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - tags_all                          = {
+          - "CostCenter"  = "1234"
+          - "Course"      = "terraform-basics"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab10-dev-orders" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.alert_email will be destroyed
+  - resource "aws_ssm_parameter" "alert_email" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab10-dev/alert-email" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab10-dev/alert-email" -> null
+      - name            = "/tf-lab10-dev/alert-email" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "CostCenter"  = "1234"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - tags_all        = {
+          - "CostCenter"  = "1234"
+          - "Course"      = "terraform-basics"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.allowed_cidrs will be destroyed
+  - resource "aws_ssm_parameter" "allowed_cidrs" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab10-dev/allowed-cidrs" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab10-dev/allowed-cidrs" -> null
+      - name            = "/tf-lab10-dev/allowed-cidrs" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "CostCenter"  = "1234"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - tags_all        = {
+          - "CostCenter"  = "1234"
+          - "Course"      = "terraform-basics"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "StringList" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.api_key will be destroyed
+  - resource "aws_ssm_parameter" "api_key" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab10-dev/api-key" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab10-dev/api-key" -> null
+      - key_id          = "alias/aws/ssm" -> null
+      - name            = "/tf-lab10-dev/api-key" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "CostCenter"  = "1234"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - tags_all        = {
+          - "CostCenter"  = "1234"
+          - "Course"      = "terraform-basics"
+          - "Environment" = "dev"
+          - "Lab"         = "10-variables"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "nobody"
+          - "Team"        = "platform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "SecureString" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  - alert_threshold    = 100 -> null
+  - queue_name         = "tf-lab10-dev-orders" -> null
+  - retention_seconds  = 604800 -> null
+  - tags               = {
+      - CostCenter  = "1234"
+      - Environment = "dev"
+      - Lab         = "10-variables"
+      - Owner       = "nobody"
+      - Team        = "platform"
+    } -> null
+  - visibility_timeout = 30 -> null
+aws_ssm_parameter.alert_email: Destroying... [id=/tf-lab10-dev/alert-email]
+aws_ssm_parameter.allowed_cidrs: Destroying... [id=/tf-lab10-dev/allowed-cidrs]
+aws_ssm_parameter.api_key: Destroying... [id=/tf-lab10-dev/api-key]
+aws_sqs_queue.orders: Destroying... [id=http://floci:4566/000000000000/tf-lab10-dev-orders]
+aws_ssm_parameter.alert_email: Destruction complete after 0s
+aws_ssm_parameter.allowed_cidrs: Destruction complete after 0s
+aws_ssm_parameter.api_key: Destruction complete after 0s
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab10-dev-orders, 00m10s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab10-dev-orders, 00m20s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab10-dev-orders, 00m30s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab10-dev-orders, 00m40s elapsed]
+aws_sqs_queue.orders: Destruction complete after 43s
+
+Destroy complete! Resources: 4 destroyed.

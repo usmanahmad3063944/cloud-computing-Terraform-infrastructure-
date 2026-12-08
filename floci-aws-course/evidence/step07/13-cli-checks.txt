@@ -1,0 +1,5 @@
+﻿versioning: Enabled
+encryption: AES256
+ownership: BucketOwnerEnforced
+public access block: PUBLICACCESSBLOCKCONFIGURATION	True	True	True	True
+tags: Project	floci-aws-course Name	todo-attachments Purpose	todo-attachments ManagedBy	terraform

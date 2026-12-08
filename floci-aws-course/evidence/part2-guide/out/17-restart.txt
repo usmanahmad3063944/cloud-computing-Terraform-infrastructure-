@@ -1,0 +1,12 @@
+
+2026-11-28T21:29:12.791000+00:00 db/db/826baed48f5148d79f5af730747acc97 2026-11-28 21:29:12.789 UTC [42] LOG:  
+database system is ready to accept connections
+2026-11-28T21:29:14.456000+00:00 db/db/826baed48f5148d79f5af730747acc97 2026-11-28 21:29:14.453 UTC [1] LOG:  database 
+system is ready to accept connections
+2026-11-28T21:29:57.324000+00:00 db/db/84a2b0a6ac1a40199600aa9da459c311 PostgreSQL Database directory appears to 
+contain a database; Skipping initialization
+2026-11-28T21:29:57.548000+00:00 db/db/84a2b0a6ac1a40199600aa9da459c311 2026-11-28 21:29:57.546 UTC [1] LOG:  database 
+system is ready to accept connections
+
+
+

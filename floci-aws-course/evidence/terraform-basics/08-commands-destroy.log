@@ -1,0 +1,137 @@
+﻿== 08-commands  2026-11-27T05:08:00
+aws_ssm_parameter.greeting: Refreshing state... [id=/tf-lab08/greeting]
+aws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts]
+aws_sqs_queue.inbox: Refreshing state... [id=http://floci:4566/000000000000/tf-lab08-inbox]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_sns_topic.alerts will be destroyed
+  - resource "aws_sns_topic" "alerts" {
+      - application_success_feedback_sample_rate = 0 -> null
+      - arn                                      = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts" -> null
+      - content_based_deduplication              = false -> null
+      - fifo_topic                               = false -> null
+      - firehose_success_feedback_sample_rate    = 0 -> null
+      - http_success_feedback_sample_rate        = 0 -> null
+      - id                                       = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts" -> null
+      - lambda_success_feedback_sample_rate      = 0 -> null
+      - maximum_message_size                     = 0 -> null
+      - name                                     = "tf-lab08-alerts" -> null
+      - owner                                    = "000000000000" -> null
+      - policy                                   = jsonencode(
+            {
+              - Id        = "__default_policy_ID"
+              - Statement = [
+                  - {
+                      - Action    = [
+                          - "SNS:GetTopicAttributes",
+                          - "SNS:SetTopicAttributes",
+                          - "SNS:AddPermission",
+                          - "SNS:RemovePermission",
+                          - "SNS:DeleteTopic",
+                          - "SNS:Subscribe",
+                          - "SNS:ListSubscriptionsByTopic",
+                          - "SNS:Publish",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "AWS:SourceOwner" = "000000000000"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "*"
+                        }
+                      - Resource  = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts"
+                      - Sid       = "__default_statement_ID"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - region                                   = "us-east-1" -> null
+      - signature_version                        = 0 -> null
+      - sqs_success_feedback_sample_rate         = 0 -> null
+      - tags                                     = {
+          - "Lab" = "08-commands"
+        } -> null
+      - tags_all                                 = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "08-commands"
+          - "ManagedBy" = "terraform"
+        } -> null
+        # (18 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.inbox will be destroyed
+  - resource "aws_sqs_queue" "inbox" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab08-inbox" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab08-inbox" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab08-inbox" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab" = "08-commands"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "08-commands"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab08-inbox" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.greeting will be destroyed
+  - resource "aws_ssm_parameter" "greeting" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab08/greeting" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab08/greeting" -> null
+      - name            = "/tf-lab08/greeting" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "08-commands"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "08-commands"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 3 to destroy.
+
+Changes to Outputs:
+  - inbox_url = "http://floci:4566/000000000000/tf-lab08-inbox" -> null
+  - topic_arn = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts" -> null
+aws_ssm_parameter.greeting: Destroying... [id=/tf-lab08/greeting]
+aws_sqs_queue.inbox: Destroying... [id=http://floci:4566/000000000000/tf-lab08-inbox]
+aws_sns_topic.alerts: Destroying... [id=arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts]
+aws_sns_topic.alerts: Destruction complete after 0s
+aws_ssm_parameter.greeting: Destruction complete after 0s
+aws_sqs_queue.inbox: Still destroying... [id=http://floci:4566/000000000000/tf-lab08-inbox, 00m10s elapsed]
+aws_sqs_queue.inbox: Still destroying... [id=http://floci:4566/000000000000/tf-lab08-inbox, 00m20s elapsed]
+aws_sqs_queue.inbox: Still destroying... [id=http://floci:4566/000000000000/tf-lab08-inbox, 00m30s elapsed]
+aws_sqs_queue.inbox: Still destroying... [id=http://floci:4566/000000000000/tf-lab08-inbox, 00m40s elapsed]
+aws_sqs_queue.inbox: Destruction complete after 42s
+
+Destroy complete! Resources: 3 destroyed.

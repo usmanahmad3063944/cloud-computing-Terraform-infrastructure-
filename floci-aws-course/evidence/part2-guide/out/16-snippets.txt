@@ -1,0 +1,41 @@
+=== apply
+  # module.registry.aws_ecr_lifecycle_policy.this["todo-backend"] will be created
+  # module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"] will be created
+  # module.registry.aws_ecr_repository.this["todo-backend"] will be created
+  # module.registry.aws_ecr_repository.this["todo-frontend"] will be created
+...
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+...
+ecr_repository_urls = {
+  "todo-backend" = "localhost:4566/000000000000/us-east-1/todo-backend"
+  "todo-frontend" = "localhost:4566/000000000000/us-east-1/todo-frontend"
+}
+=== images
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+todo-backend:1.0.0    195e83e84b3d        369MB         90.9MB
+todo-frontend:1.0.0   a8be706354d2       99.1MB         29.5MB
+=== login
+Login Succeeded
+=== push
+The push refers to repository [localhost:4566/000000000000/us-east-1/todo-backend]
+4289ee8df414: Pushed
+80b9c2d0e69f: Pushed
+...
+1.0.0: digest: sha256:195e83e84b3dd8cf41138df398c7cb675ad0bcca50b95f14caeaaf413bf71235 size: 2191
+The push refers to repository [localhost:4566/000000000000/us-east-1/todo-frontend]
+a13b50162360: Pushed
+...
+1.0.0: digest: sha256:a8be706354d27c0a94896eb3e5675409ea13def4a78d781f5035f15460ff23ce size: 2570
+=== describe
+--------------------------------------------------------------------------------------------------
+|                                         DescribeImages                                         |
++-------+----------------------------------------------------------------------------+-----------+
+|  1.0.0|  sha256:195e83e84b3dd8cf41138df398c7cb675ad0bcca50b95f14caeaaf413bf71235   |  90927040 |
++-------+----------------------------------------------------------------------------+-----------+
+=== immutable
+The push refers to repository [localhost:4566/000000000000/us-east-1/todo-backend]
+a13b50162360: Mounted from 000000000000/us-east-1/todo-frontend
+...
+error from registry: The image tag 1.0.0 already exists in the todo-backend repository and cannot be overwritten because the tag is immutable.

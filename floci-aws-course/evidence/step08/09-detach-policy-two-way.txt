@@ -1,0 +1,10 @@
+﻿
+1. policy in place                                      upload as todo-backend-task: ALLOWED
+2. policy deleted by hand (simulated mistake)           upload as todo-backend-task: DENIED (AccessDenied)
+--- terraform plan sees the drift:
+  # module.security.aws_iam_role_policy.backend_task will be created
+Plan: 1 to add, 0 to change, 0 to destroy.
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+3. after terraform apply restored the policy            upload as todo-backend-task: ALLOWED
+
+

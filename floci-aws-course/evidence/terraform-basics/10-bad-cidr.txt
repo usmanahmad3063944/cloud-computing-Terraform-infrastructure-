@@ -1,0 +1,23 @@
+﻿aws_ssm_parameter.alert_email: Refreshing state... [id=/tf-lab10-dev/alert-email]
+aws_ssm_parameter.api_key: Refreshing state... [id=/tf-lab10-dev/api-key]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/tf-lab10-dev-orders]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+terraform : 
+At line:13 char:92
++ ... .0.0/33"]'; terraform plan -no-color "-var-file=$env:TEMP\bad-cidr.tf ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Invalid value for variable
+
+  on C:\Users\ALIENW~1\AppData\Local\Temp\bad-cidr.tfvars line 1:
+   1: allowed_cidrs = ["10.0.0.0/33"]
+    ├────────────────
+    │ var.allowed_cidrs is list of string with 1 element
+
+Every item in allowed_cidrs must be a CIDR block such as 10.0.0.0/16.
+
+This was checked by the validation rule at variables.tf:38,3-13.

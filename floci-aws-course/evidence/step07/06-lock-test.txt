@@ -1,0 +1,15 @@
+﻿=== while 'apply' (user 1) waits at its approval prompt:
+258	2026-11-26T16:03:36+00:00
+{"ID":"0b8d391e-18db-aa1e-2eb6-f04df6fddf54","Operation":"OperationTypeApply","Info":"","Who":"DESKTOP-J10T45U\\ALIENWARE@DESKTOP-J10T45U","Version":"1.17.2","Created":"2026-11-26T16:03:36.2400943Z","Path":"floci-course-tfstate/envs/local/terraform.tfstate"}
+=== user 2 runs terraform plan -lock-timeout=0:
+=== user 1's apply output:
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+Apply cancelled.
+=== after user 1 finished:
+2026-11-26 21:02:25      35371 terraform.tfstate
+No changes. Your infrastructure matches the configuration.
+and found no differences, so no changes are needed.
+exit=0
+
+

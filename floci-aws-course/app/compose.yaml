@@ -1,0 +1,130 @@
+# LOCAL USE ONLY: run the whole todo app on the laptop, without Terraform, to test the app alone.
+#   docker compose up -d --build             returns when the app is ready; open http://localhost:8090
+#   docker compose down -v                   stops everything and deletes the data
+# The passwords below are public test values. On AWS (Floci) they come from SSM Parameter Store.
+
+# A fixed project name, so container names are the same on every laptop.
+name: todo-local
+
+# The containers to start.
+services:
+  # Database tier.
+  db:
+    # The same pinned Postgres image as the ECS database task.
+    image: public.ecr.aws/docker/library/postgres:17.12-alpine
+    # Settings Postgres reads when it creates a new database.
+    environment:
+      # Database name.
+      POSTGRES_DB: todo
+      # User name.
+      POSTGRES_USER: todo
+      # Test password, local only.
+      POSTGRES_PASSWORD: local-db-password
+    # Keep the data when the container is recreated.
+    volumes:
+      # Named volume -> Postgres data folder.
+      - db-data:/var/lib/postgresql/data
+    # How Docker knows the database is ready.
+    healthcheck:
+      # pg_isready comes with Postgres. -h 127.0.0.1 skips the temporary server used during first start.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "todo", "-d", "todo"]
+      # Check every 3 seconds.
+      interval: 3s
+      # Give up after 20 failures.
+      retries: 20
+
+  # S3 for attachments: a private, empty Floci. It is separate from the course's Floci on port 4566.
+  s3:
+    # The same pinned Floci version as the course.
+    image: floci/floci:2.5.0
+
+  # Backend tier (FastAPI).
+  backend:
+    # Name of the image that is built.
+    image: todo-backend:1.0.0
+    # Build it from this folder's Dockerfile.
+    build: ./backend
+    # The same settings the ECS task definition will pass.
+    environment: &backend-env
+      # Database host: the Compose service name (on AWS: db.todo.local).
+      DB_HOST: db
+      # Test password, local only.
+      DB_PASSWORD: local-db-password
+      # Signs the login tokens. Test value, local only.
+      JWT_SECRET: local-only-secret-local-only-secret-1234
+      # Plain http on localhost, so cookies cannot require HTTPS.
+      COOKIE_SECURE: "false"
+      # Bucket for attachments.
+      S3_BUCKET: todo-attachments
+      # Floci addresses buckets as http://s3:4566/<bucket>.
+      S3_FORCE_PATH_STYLE: "true"
+      # Send S3 calls to the private Floci instead of real AWS.
+      AWS_ENDPOINT_URL: http://s3:4566
+      # Any region works; the course uses this one.
+      AWS_REGION: us-east-1
+      # Dummy key, never a real one.
+      AWS_ACCESS_KEY_ID: test
+      # Dummy secret, never a real one.
+      AWS_SECRET_ACCESS_KEY: test
+    # What must be ready first.
+    depends_on:
+      # The database must answer.
+      db:
+        # Wait for its health check.
+        condition: service_healthy
+      # S3 must answer.
+      s3:
+        # Wait for the health check built into the Floci image.
+        condition: service_healthy
+
+  # Runs once: creates the bucket (Terraform does that on AWS) and the demo users, then exits.
+  seed:
+    # The backend image already holds the code.
+    image: todo-backend:1.0.0
+    # Run the seed script instead of the API.
+    command: ["python", "-m", "app.seed", "--create-bucket"]
+    # Same settings as the backend.
+    environment: *backend-env
+    # What must be ready first.
+    depends_on:
+      # The backend creates the tables when it starts.
+      backend:
+        # Wait for its health check.
+        condition: service_healthy
+
+  # Frontend tier (nginx + React).
+  frontend:
+    # Name of the image that is built.
+    image: todo-frontend:1.0.0
+    # Build it from this folder's Dockerfile.
+    build: ./frontend
+
+  # Plays the part of the load balancer.
+  gateway:
+    # The same pinned nginx image as the frontend.
+    image: nginxinc/nginx-unprivileged:1.30.6-alpine
+    # The only port published to the laptop, and only to this laptop (IPv4 and IPv6 loopback).
+    ports:
+      # http://127.0.0.1:8090
+      - "127.0.0.1:8090:8080"
+      # http://[::1]:8090. Windows tries IPv6 first for "localhost"; without this line it waits 2 s.
+      - "[::1]:8090:8080"
+    # Files shared with the container.
+    volumes:
+      # Our two routing rules, read-only.
+      - ./local/gateway.conf:/etc/nginx/conf.d/default.conf:ro
+    # What must be ready first.
+    depends_on:
+      # Bucket and demo users must exist (seed itself waits for the backend, database and S3).
+      seed:
+        # Wait until it finished without an error.
+        condition: service_completed_successfully
+      # The frontend must answer. nginx refuses to start if it cannot find its name.
+      frontend:
+        # Wait for its health check.
+        condition: service_healthy
+
+# Named volumes managed by Docker.
+volumes:
+  # The local database files. `docker compose down -v` deletes them.
+  db-data:

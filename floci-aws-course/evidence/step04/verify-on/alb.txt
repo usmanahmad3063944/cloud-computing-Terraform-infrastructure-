@@ -1,0 +1,6 @@
+LB=arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/verify-alb/e52681848b3f4dba
+TG=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/verify-tg/4e6cc65dbb4b40b1
+TASK=arn:aws:ecs:us-east-1:000000000000:task/verify/352e6140ad4f4088af3692976b348b95
+TASK_SG=sg-99861dec7c7eb3551
+TG_IP=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/verify-tg-ip/604d839c5ed44469
+ALB_SG=sg-373d73de7074732da

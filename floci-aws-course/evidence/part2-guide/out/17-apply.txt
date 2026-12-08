@@ -1,0 +1,413 @@
+﻿module.security.data.aws_caller_identity.current: Reading...
+module.database.data.aws_region.current: Reading...
+module.security.data.aws_region.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.registry.aws_ecr_repository.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.registry.aws_ecr_repository.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.database.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.registry.aws_ecr_lifecycle_policy.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-7deea5d0]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-4813db51]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-049d68a5]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-31de741c]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-4a24f0bb]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-82d77538e7735cc5f]
+module.security.aws_security_group.frontend: Refreshing state... [id=sg-c4df031e003eec1bb]
+module.security.aws_security_group.db: Refreshing state... [id=sg-d385cfbbc18f4a18e]
+module.security.aws_security_group.backend: Refreshing state... [id=sg-010dc998d2f01b4e6]
+module.security.aws_security_group.efs: Refreshing state... [id=sg-f96582fc77072a76c]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-c3e41947cb4e6a01f]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Refreshing state... [id=sgr-971cd1a924551d144]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-b53ad46796dd84eb4]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Refreshing state... [id=sgr-46a8734ebc67c68ed]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Refreshing state... [id=sgr-7a03ffebfa00aa798]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Refreshing state... [id=sgr-ac844e739dd0e6f6a]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Refreshing state... [id=sgr-b2882fa8c49703be8]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Refreshing state... [id=sgr-076d87d85c54ee0be]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Refreshing state... [id=sgr-15adfa6e9c94f8853]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Refreshing state... [id=sgr-2fcfa9d30608ef0be]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Refreshing state... [id=sgr-41e154a929fb26bc6]
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Refreshing state... [id=sgr-75782becdfb1accb1]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-8ec399f3]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c1343ab9]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-e224be52eb70d0958]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+module.network.aws_route_table.private: Refreshing state... [id=rtb-db61dc02]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-e1acedf0]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d1d500c]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-482ce708]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-8de771b3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.cluster.aws_ecs_cluster.this will be created
+  + resource "aws_ecs_cluster" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + name     = "todo"
+      + region   = "us-east-1"
+      + tags     = {
+          + "Name" = "todo"
+        }
+      + tags_all = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo"
+          + "Project"   = "floci-aws-course"
+        }
+
+      + setting (known after apply)
+    }
+
+  # module.cluster.aws_service_discovery_private_dns_namespace.this will be created
+  + resource "aws_service_discovery_private_dns_namespace" "this" {
+      + arn         = (known after apply)
+      + description = "Service discovery for the todo app"
+      + hosted_zone = (known after apply)
+      + id          = (known after apply)
+      + name        = "todo.local"
+      + region      = "us-east-1"
+      + tags        = {
+          + "Name" = "todo.local"
+        }
+      + tags_all    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo.local"
+          + "Project"   = "floci-aws-course"
+        }
+      + vpc         = "vpc-d3477781"
+    }
+
+  # module.database.aws_cloudwatch_log_group.db will be created
+  + resource "aws_cloudwatch_log_group" "db" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/todo/db"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 7
+      + skip_destroy                = false
+      + tags                        = {
+          + "Name" = "/todo/db"
+        }
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "/todo/db"
+          + "Project"   = "floci-aws-course"
+        }
+    }
+
+  # module.database.aws_ecs_service.db will be created
+  + resource "aws_ecs_service" "db" {
+      + arn                                = (known after apply)
+      + availability_zone_rebalancing      = (known after apply)
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 100
+      + deployment_minimum_healthy_percent = 0
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "todo-db"
+      + platform_version                   = (known after apply)
+      + region                             = "us-east-1"
+      + scheduling_strategy                = "REPLICA"
+      + tags                               = {
+          + "Name" = "todo-db"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-db"
+          + "Project"   = "floci-aws-course"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = true
+
+      + deployment_configuration (known after apply)
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = [
+              + "sg-d385cfbbc18f4a18e",
+            ]
+          + subnets          = [
+              + "subnet-31de741c",
+              + "subnet-7deea5d0",
+            ]
+        }
+
+      + service_registries {
+          + registry_arn = (known after apply)
+        }
+    }
+
+  # module.database.aws_ecs_task_definition.db will be created
+  + resource "aws_ecs_task_definition" "db" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+      + family                   = "todo-db"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + region                   = "us-east-1"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags                     = {
+          + "Name" = "todo-db"
+        }
+      + tags_all                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-db"
+          + "Project"   = "floci-aws-course"
+        }
+      + track_latest             = false
+
+      + volume {
+          + configure_at_launch = (known after apply)
+          + name                = "pgdata"
+            # (1 unchanged attribute hidden)
+
+          + efs_volume_configuration {
+              + file_system_id          = (known after apply)
+              + root_directory          = "/"
+              + transit_encryption      = "ENABLED"
+              + transit_encryption_port = 0
+            }
+        }
+    }
+
+  # module.database.aws_efs_file_system.db will be created
+  + resource "aws_efs_file_system" "db" {
+      + arn                     = (known after apply)
+      + availability_zone_id    = (known after apply)
+      + availability_zone_name  = (known after apply)
+      + creation_token          = "todo-db"
+      + dns_name                = (known after apply)
+      + encrypted               = true
+      + id                      = (known after apply)
+      + kms_key_id              = (known after apply)
+      + name                    = (known after apply)
+      + number_of_mount_targets = (known after apply)
+      + owner_id                = (known after apply)
+      + performance_mode        = (known after apply)
+      + region                  = "us-east-1"
+      + size_in_bytes           = (known after apply)
+      + tags                    = {
+          + "Name" = "todo-db-data"
+        }
+      + tags_all                = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-db-data"
+          + "Project"   = "floci-aws-course"
+        }
+      + throughput_mode         = "bursting"
+
+      + protection (known after apply)
+    }
+
+  # module.database.aws_efs_mount_target.db["subnet-31de741c"] will be created
+  + resource "aws_efs_mount_target" "db" {
+      + availability_zone_id   = (known after apply)
+      + availability_zone_name = (known after apply)
+      + dns_name               = (known after apply)
+      + file_system_arn        = (known after apply)
+      + file_system_id         = (known after apply)
+      + id                     = (known after apply)
+      + ip_address             = (known after apply)
+      + ip_address_type        = (known after apply)
+      + ipv6_address           = (known after apply)
+      + mount_target_dns_name  = (known after apply)
+      + network_interface_id   = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + security_groups        = [
+          + "sg-f96582fc77072a76c",
+        ]
+      + subnet_id              = "subnet-31de741c"
+    }
+
+  # module.database.aws_efs_mount_target.db["subnet-7deea5d0"] will be created
+  + resource "aws_efs_mount_target" "db" {
+      + availability_zone_id   = (known after apply)
+      + availability_zone_name = (known after apply)
+      + dns_name               = (known after apply)
+      + file_system_arn        = (known after apply)
+      + file_system_id         = (known after apply)
+      + id                     = (known after apply)
+      + ip_address             = (known after apply)
+      + ip_address_type        = (known after apply)
+      + ipv6_address           = (known after apply)
+      + mount_target_dns_name  = (known after apply)
+      + network_interface_id   = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + security_groups        = [
+          + "sg-f96582fc77072a76c",
+        ]
+      + subnet_id              = "subnet-7deea5d0"
+    }
+
+  # module.database.aws_service_discovery_service.db will be created
+  + resource "aws_service_discovery_service" "db" {
+      + arn           = (known after apply)
+      + force_destroy = false
+      + id            = (known after apply)
+      + name          = "db"
+      + namespace_id  = (known after apply)
+      + region        = "us-east-1"
+      + tags          = {
+          + "Name" = "db"
+        }
+      + tags_all      = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "db"
+          + "Project"   = "floci-aws-course"
+        }
+      + type          = (known after apply)
+
+      + dns_config {
+          + namespace_id   = (known after apply)
+          + routing_policy = "MULTIVALUE"
+
+          + dns_records {
+              + ttl  = 10
+              + type = "A"
+            }
+        }
+    }
+
+  # module.database.aws_ssm_parameter.db_password will be created
+  + resource "aws_ssm_parameter" "db_password" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + description      = "Postgres password for the todo user"
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/todo/db/password"
+      + region           = "us-east-1"
+      + tags             = {
+          + "Name" = "/todo/db/password"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "/todo/db/password"
+          + "Project"   = "floci-aws-course"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+Plan: 10 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + db_efs_id                 = (known after apply)
+  + db_host                   = "db.todo.local"
+  + db_password_parameter_arn = (known after apply)
+  + ecs_cluster_name          = "todo"
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.database.aws_efs_file_system.db: Creating...
+module.cluster.aws_service_discovery_private_dns_namespace.this: Creating...
+module.database.aws_cloudwatch_log_group.db: Creating...
+module.cluster.aws_ecs_cluster.this: Creating...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.database.aws_ssm_parameter.db_password: Creating...
+module.database.aws_cloudwatch_log_group.db: Creation complete after 0s [id=/todo/db]
+module.cluster.aws_service_discovery_private_dns_namespace.this: Creation complete after 0s [id=ns-k4m3ig5lq81zh2fs7sm6]
+module.database.aws_service_discovery_service.db: Creating...
+module.database.aws_ssm_parameter.db_password: Creation complete after 0s [id=/todo/db/password]
+module.database.aws_service_discovery_service.db: Creation complete after 0s [id=srv-oaeoqmkzsafl6jlhsrua]
+module.database.aws_efs_file_system.db: Creation complete after 2s [id=fs-2c1ce8a6686f4b629]
+module.database.aws_efs_mount_target.db["subnet-7deea5d0"]: Creating...
+module.database.aws_efs_mount_target.db["subnet-31de741c"]: Creating...
+module.database.aws_ecs_task_definition.db: Creating...
+module.database.aws_ecs_task_definition.db: Creation complete after 0s [id=todo-db]
+module.database.aws_efs_mount_target.db["subnet-31de741c"]: Creation complete after 2s [id=fsmt-375f4091e0e04876b]
+module.database.aws_efs_mount_target.db["subnet-7deea5d0"]: Creation complete after 2s [id=fsmt-0dba3d26957949368]
+module.cluster.aws_ecs_cluster.this: Still creating... [00m10s elapsed]
+module.cluster.aws_ecs_cluster.this: Creation complete after 10s [id=arn:aws:ecs:us-east-1:000000000000:cluster/todo]
+module.database.aws_ecs_service.db: Creating...
+module.database.aws_ecs_service.db: Still creating... [00m10s elapsed]
+module.database.aws_ecs_service.db: Creation complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_efs_id = "fs-2c1ce8a6686f4b629"
+db_host = "db.todo.local"
+db_nacl_id = "acl-b53ad46796dd84eb4"
+db_password_parameter_arn = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+ecr_repository_urls = {
+  "todo-backend" = "localhost:4566/000000000000/us-east-1/todo-backend"
+  "todo-frontend" = "localhost:4566/000000000000/us-east-1/todo-frontend"
+}
+ecs_cluster_name = "todo"
+nat_gateway_id = "nat-e224be52eb70d0958"
+security_group_ids = {
+  "alb" = "sg-82d77538e7735cc5f"
+  "backend" = "sg-010dc998d2f01b4e6"
+  "db" = "sg-d385cfbbc18f4a18e"
+  "efs" = "sg-f96582fc77072a76c"
+  "frontend" = "sg-c4df031e003eec1bb"
+}
+subnet_ids = {
+  "app-a" = "subnet-049d68a5"
+  "app-b" = "subnet-4813db51"
+  "db-a" = "subnet-31de741c"
+  "db-b" = "subnet-7deea5d0"
+  "public-a" = "subnet-4a24f0bb"
+  "public-b" = "subnet-7bfa7d55"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-d3477781"

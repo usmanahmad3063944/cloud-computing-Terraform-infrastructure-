@@ -1,0 +1,437 @@
+﻿module.security.data.aws_caller_identity.current: Reading...
+module.security.data.aws_region.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-7deea5d0]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-4813db51]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-049d68a5]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-31de741c]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-4a24f0bb]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-b53ad46796dd84eb4]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-8ec399f3]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c1343ab9]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-e224be52eb70d0958]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-db61dc02]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-482ce708]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d1d500c]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-8de771b3]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-e1acedf0]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.security.aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "Application Load Balancer: HTTP from anywhere"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "todo-sg-alb"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "todo-sg-alb"
+          + "Tier" = "alb"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-sg-alb"
+          + "Project"   = "floci-aws-course"
+          + "Tier"      = "alb"
+        }
+      + vpc_id                 = "vpc-d3477781"
+    }
+
+  # module.security.aws_security_group.backend will be created
+  + resource "aws_security_group" "backend" {
+      + arn                    = (known after apply)
+      + description            = "Backend tasks (FastAPI): port 8000 from the ALB only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "todo-sg-backend"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "todo-sg-backend"
+          + "Tier" = "backend"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-sg-backend"
+          + "Project"   = "floci-aws-course"
+          + "Tier"      = "backend"
+        }
+      + vpc_id                 = "vpc-d3477781"
+    }
+
+  # module.security.aws_security_group.db will be created
+  + resource "aws_security_group" "db" {
+      + arn                    = (known after apply)
+      + description            = "Database task (Postgres): port 5432 from the backend only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "todo-sg-db"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "todo-sg-db"
+          + "Tier" = "db"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-sg-db"
+          + "Project"   = "floci-aws-course"
+          + "Tier"      = "db"
+        }
+      + vpc_id                 = "vpc-d3477781"
+    }
+
+  # module.security.aws_security_group.efs will be created
+  + resource "aws_security_group" "efs" {
+      + arn                    = (known after apply)
+      + description            = "EFS mount targets: NFS from the database task only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "todo-sg-efs"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "todo-sg-efs"
+          + "Tier" = "db"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-sg-efs"
+          + "Project"   = "floci-aws-course"
+          + "Tier"      = "db"
+        }
+      + vpc_id                 = "vpc-d3477781"
+    }
+
+  # module.security.aws_security_group.frontend will be created
+  + resource "aws_security_group" "frontend" {
+      + arn                    = (known after apply)
+      + description            = "Frontend tasks (nginx + React): HTTP from the ALB only"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "todo-sg-frontend"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "todo-sg-frontend"
+          + "Tier" = "frontend"
+        }
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-sg-frontend"
+          + "Project"   = "floci-aws-course"
+          + "Tier"      = "frontend"
+        }
+      + vpc_id                 = "vpc-d3477781"
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["alb"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all_out" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "All outbound"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["backend"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all_out" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "All outbound"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["db"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all_out" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "All outbound"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["frontend"] will be created
+  + resource "aws_vpc_security_group_egress_rule" "all_out" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "All outbound"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_http will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "HTTP from anywhere"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+      + to_port                = 80
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.backend_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "backend_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "API from the ALB"
+      + from_port                    = 8000
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+      + to_port                      = 8000
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db_from_backend" {
+      + arn                          = (known after apply)
+      + description                  = "Postgres from the backend"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+      + to_port                      = 5432
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.efs_from_db will be created
+  + resource "aws_vpc_security_group_ingress_rule" "efs_from_db" {
+      + arn                          = (known after apply)
+      + description                  = "NFS from the database task"
+      + from_port                    = 2049
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+      + to_port                      = 2049
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "floci_alb_to_tier" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "172.30.0.10/32"
+      + description            = "FLOCI ONLY: load balancer inside the Floci container"
+      + from_port              = 8000
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags                   = {
+          + "FlociOnly" = "true"
+        }
+      + tags_all               = {
+          + "FlociOnly" = "true"
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+      + to_port                = 8000
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "floci_alb_to_tier" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "172.30.0.10/32"
+      + description            = "FLOCI ONLY: load balancer inside the Floci container"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags                   = {
+          + "FlociOnly" = "true"
+        }
+      + tags_all               = {
+          + "FlociOnly" = "true"
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+      + to_port                = 80
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "frontend_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP from the ALB"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "us-east-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "floci-aws-course"
+        }
+      + to_port                      = 80
+    }
+
+Plan: 16 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + security_group_ids      = {
+      + alb      = (known after apply)
+      + backend  = (known after apply)
+      + db       = (known after apply)
+      + efs      = (known after apply)
+      + frontend = (known after apply)
+    }
+module.security.aws_security_group.db: Creating...
+module.security.aws_security_group.backend: Creating...
+module.security.aws_security_group.efs: Creating...
+module.security.aws_security_group.frontend: Creating...
+module.security.aws_security_group.alb: Creating...
+module.security.aws_security_group.alb: Creation complete after 0s [id=sg-82d77538e7735cc5f]
+module.security.aws_security_group.frontend: Creation complete after 0s [id=sg-c4df031e003eec1bb]
+module.security.aws_security_group.efs: Creation complete after 0s [id=sg-f96582fc77072a76c]
+module.security.aws_security_group.backend: Creation complete after 0s [id=sg-010dc998d2f01b4e6]
+module.security.aws_security_group.db: Creation complete after 0s [id=sg-d385cfbbc18f4a18e]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Creating...
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Creating...
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Creating...
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Creating...
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Creating...
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Creating...
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Creation complete after 0s [id=sgr-75782becdfb1accb1]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Creation complete after 0s [id=sgr-971cd1a924551d144]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Creation complete after 0s [id=sgr-41e154a929fb26bc6]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Creation complete after 0s [id=sgr-b2882fa8c49703be8]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Creation complete after 0s [id=sgr-46a8734ebc67c68ed]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Creation complete after 0s [id=sgr-c3e41947cb4e6a01f]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Creation complete after 0s [id=sgr-ac844e739dd0e6f6a]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Creation complete after 0s [id=sgr-15adfa6e9c94f8853]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Creation complete after 0s [id=sgr-7a03ffebfa00aa798]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Creation complete after 0s [id=sgr-2fcfa9d30608ef0be]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Creation complete after 0s [id=sgr-076d87d85c54ee0be]
+
+Apply complete! Resources: 16 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_nacl_id = "acl-b53ad46796dd84eb4"
+nat_gateway_id = "nat-e224be52eb70d0958"
+security_group_ids = {
+  "alb" = "sg-82d77538e7735cc5f"
+  "backend" = "sg-010dc998d2f01b4e6"
+  "db" = "sg-d385cfbbc18f4a18e"
+  "efs" = "sg-f96582fc77072a76c"
+  "frontend" = "sg-c4df031e003eec1bb"
+}
+subnet_ids = {
+  "app-a" = "subnet-049d68a5"
+  "app-b" = "subnet-4813db51"
+  "db-a" = "subnet-31de741c"
+  "db-b" = "subnet-7deea5d0"
+  "public-a" = "subnet-4a24f0bb"
+  "public-b" = "subnet-7bfa7d55"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-d3477781"

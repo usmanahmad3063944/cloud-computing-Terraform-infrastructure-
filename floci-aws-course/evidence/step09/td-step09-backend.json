@@ -1,0 +1,36 @@
+{
+    "memory":  "512",
+    "family":  "step09-backend",
+    "networkMode":  "awsvpc",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "image":  "public.ecr.aws/docker/library/python:3.12-alpine",
+                                     "portMappings":  [
+                                                          {
+                                                              "protocol":  "tcp",
+                                                              "containerPort":  8000
+                                                          }
+                                                      ],
+                                     "essential":  true,
+                                     "name":  "backend",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "t",
+                                                                              "awslogs-group":  "/step09/tasks"
+                                                                          }
+                                                          },
+                                     "command":  [
+                                                     "python",
+                                                     "-m",
+                                                     "http.server",
+                                                     "8000"
+                                                 ]
+                                 }
+                             ],
+    "cpu":  "256"
+}

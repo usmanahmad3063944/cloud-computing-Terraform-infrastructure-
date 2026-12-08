@@ -1,0 +1,30 @@
+{
+    "family":  "spike-psql",
+    "networkMode":  "awsvpc",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "cpu":  "256",
+    "memory":  "512",
+    "taskRoleArn":  "arn:aws:iam::000000000000:role/spike-task-role",
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "psql",
+                                     "image":  "public.ecr.aws/docker/library/postgres:16-alpine",
+                                     "essential":  true,
+                                     "command":  [
+                                                     "sh",
+                                                     "-c",
+                                                     "sleep 3; PGPASSWORD=spike-only psql -h db.todo.local -U postgres -c \"$SQL\"; sleep 120"
+                                                 ],
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-group":  "/spike/psql",
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "spike"
+                                                                          }
+                                                          }
+                                 }
+                             ]
+}

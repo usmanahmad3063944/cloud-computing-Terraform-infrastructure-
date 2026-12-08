@@ -1,0 +1,83 @@
+﻿Login Succeeded
+The push refers to repository [localhost:4566/000000000000/us-east-1/todo-backend]
+4289ee8df414: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+40748add9f4f: Waiting
+40748add9f4f: Waiting
+4289ee8df414: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+4289ee8df414: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+40748add9f4f: Waiting
+40748add9f4f: Waiting
+4289ee8df414: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+4289ee8df414: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+40748add9f4f: Waiting
+4289ee8df414: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+40748add9f4f: Waiting
+40748add9f4f: Layer already exists
+7d9064aef151: Waiting
+9bf98de6e4d3: Waiting
+a28690eca925: Waiting
+4289ee8df414: Layer already exists
+d8ff2d157126: Layer already exists
+80b9c2d0e69f: Layer already exists
+fb32131c636b: Waiting
+7d9064aef151: Pushed
+e16986259e5f: Pushed
+a28690eca925: Pushed
+1348683ed78b: Waiting
+1348683ed78b: Pushed
+fb32131c636b: Pushed
+9bf98de6e4d3: Pushed
+1.0.0-ghcr: digest: sha256:c99916eae7b25d90095bb47f0787cabfd7c8afc0633f00dc341b30b61b6c1026 size: 2191
+The push refers to repository [localhost:4566/000000000000/us-east-1/todo-frontend]
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13df183ba7f: Layer already exists
+0513567031b1: Layer already exists
+511976c6ab3d: Layer already exists
+ff3fbed5e913: Layer already exists
+ff218e53389b: Waiting
+e2de96513ba9: Layer already exists
+618365c07317: Layer already exists
+3cbf0502908f: Layer already exists
+911bd3a49d26: Layer already exists
+31f12a23fd40: Waiting
+8bc52dfb18d3: Waiting
+a13b50162360: Layer already exists
+31f12a23fd40: Pushed
+8bc52dfb18d3: Pushed
+ff218e53389b: Pushed
+1.0.0-ghcr: digest: sha256:69e5d5511ab3a6146b86754f7cb8bf3587632c1765018967f0f4b4ff0c30216c size: 2570

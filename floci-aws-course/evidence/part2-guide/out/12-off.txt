@@ -1,0 +1,116 @@
+﻿module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-4813db51]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-7deea5d0]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-4a24f0bb]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-31de741c]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-049d68a5]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-b53ad46796dd84eb4]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c1343ab9]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-8ec399f3]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-e224be52eb70d0958]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-db61dc02]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-8de771b3]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-e1acedf0]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d1d500c]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-482ce708]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.network.aws_network_acl.db will be updated in-place
+  ~ resource "aws_network_acl" "db" {
+        id         = "acl-b53ad46796dd84eb4"
+      ~ ingress    = [
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.0.11.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 100
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.0.12.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 101
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "deny"
+              - cidr_block      = "10.0.11.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 50
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "deny"
+              - cidr_block      = "10.0.12.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 51
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          + {
+              + action     = "allow"
+              + cidr_block = "10.0.11.0/24"
+              + from_port  = 5432
+              + protocol   = "tcp"
+              + rule_no    = 100
+              + to_port    = 5432
+            },
+          + {
+              + action     = "allow"
+              + cidr_block = "10.0.12.0/24"
+              + from_port  = 5432
+              + protocol   = "tcp"
+              + rule_no    = 101
+              + to_port    = 5432
+            },
+        ]
+        tags       = {
+            "Name" = "todo-nacl-db"
+        }
+        # (7 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+module.network.aws_network_acl.db: Modifying... [id=acl-b53ad46796dd84eb4]
+module.network.aws_network_acl.db: Modifications complete after 0s [id=acl-b53ad46796dd84eb4]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+db_nacl_id = "acl-b53ad46796dd84eb4"
+nat_gateway_id = "nat-e224be52eb70d0958"
+subnet_ids = {
+  "app-a" = "subnet-049d68a5"
+  "app-b" = "subnet-4813db51"
+  "db-a" = "subnet-31de741c"
+  "db-b" = "subnet-7deea5d0"
+  "public-a" = "subnet-4a24f0bb"
+  "public-b" = "subnet-7bfa7d55"
+}
+vpc_id = "vpc-d3477781"

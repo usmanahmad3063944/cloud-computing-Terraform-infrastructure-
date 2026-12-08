@@ -1,0 +1,11 @@
+﻿instance i-f420894ead443c5b5 running, reported private IP 10.0.11.24
+--- inside the instance
+Success 172.18.0.4 db.todo.local cat: /tmp/user-data-ran.txt: No such file or directory sh: line 1: hostname: command not found
+--- A. no rule for the instance
+Success EC2 -> db.todo.local:5432 BLOCKED
+--- B. rule: 5432 from the app-a subnet CIDR 10.0.11.0/24
+Success EC2 -> db.todo.local:5432 BLOCKED
+--- C. rule: 5432 from the instance's own IP 10.0.11.24/32
+Success EC2 -> db.todo.local:5432 BLOCKED
+--- D. after revoking again (expect BLOCKED)
+Success EC2 -> db.todo.local:5432 BLOCKED

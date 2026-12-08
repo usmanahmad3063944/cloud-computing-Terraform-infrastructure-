@@ -1,0 +1,88 @@
+﻿data.aws_iam_policy_document.reports: Reading...
+aws_vpc.this: Refreshing state... [id=vpc-4fedaae6]
+data.aws_iam_policy_document.reports: Read complete after 0s [id=2762371697]
+aws_ssm_parameter.policy: Refreshing state... [id=/tf-lab11/reports-policy]
+aws_route_table.app: Refreshing state... [id=rtb-a4f950f1]
+aws_security_group.web: Refreshing state... [id=sg-cccf654e1da7769cc]
+aws_subnet.this["app-b"]: Refreshing state... [id=subnet-8d10e845]
+aws_subnet.this["app-a"]: Refreshing state... [id=subnet-3de6d17b]
+aws_subnet.this["db-a"]: Refreshing state... [id=subnet-415197b4]
+aws_subnet.this["public-a"]: Refreshing state... [id=subnet-e1da0d87]
+aws_route_table_association.app["app-b"]: Refreshing state... [id=rtbassoc-ebf33199]
+aws_route_table_association.app["app-a"]: Refreshing state... [id=rtbassoc-312ff211]
+aws_vpc_security_group_ingress_rule.web["443"]: Refreshing state... [id=sgr-1402f8badaddd8da0]
+aws_vpc_security_group_ingress_rule.web["80"]: Refreshing state... [id=sgr-c18adfc79a6dcc1b3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_route_table_association.app["app-b"] will be destroyed
+  # (because key ["app-b"] is not in for_each map)
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-ebf33199" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-a4f950f1" -> null
+      - subnet_id      = "subnet-8d10e845" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.this["app-b"] will be destroyed
+  # (because key ["app-b"] is not in for_each map)
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-8d10e845" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.11.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-8d10e845" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-app-b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-app-b"
+          - "Tier"      = "app"
+        } -> null
+      - vpc_id                                         = "vpc-4fedaae6" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 2 to destroy.
+
+Changes to Outputs:
+  ~ app_subnet_ids      = [
+        "subnet-3de6d17b",
+      - "subnet-8d10e845",
+    ]
+  ~ cidrs_by_tier       = {
+      ~ app    = [
+            "10.11.11.0/24",
+          - "10.11.12.0/24",
+        ]
+        # (2 unchanged attributes hidden)
+    }
+  ~ subnet_ids          = {
+      - app-b    = "subnet-8d10e845"
+        # (3 unchanged attributes hidden)
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

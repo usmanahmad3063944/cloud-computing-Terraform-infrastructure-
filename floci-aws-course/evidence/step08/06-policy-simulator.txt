@@ -1,0 +1,9 @@
+﻿== IAM Policy Simulator as todo-backend-task
+s3:PutObject           arn:aws:s3:::todo-attachments/u1/photo.png                     -> allowed
+s3:GetObject           arn:aws:s3:::todo-attachments/u1/photo.png                     -> allowed
+s3:ListBucket          arn:aws:s3:::todo-attachments                                  -> allowed
+s3:GetObject           arn:aws:s3:::floci-course-tfstate/envs/local/terraform.tfstate -> implicitDeny
+s3:DeleteBucket        arn:aws:s3:::todo-attachments                                  -> implicitDeny
+ssm:GetParameter       arn:aws:ssm:us-east-1:000000000000:parameter/todo/app/bucket   -> allowed
+ssm:GetParameter       arn:aws:ssm:us-east-1:000000000000:parameter/other-team/secret -> implicitDeny
+iam:CreateUser         *                                                              -> implicitDeny

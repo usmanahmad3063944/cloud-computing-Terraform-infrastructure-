@@ -1,0 +1,8 @@
+# Chapter 11.7: rename this file to pitfall.tf, run terraform plan on an EMPTY state, then rename it back.
+# for_each over a set of IDs: the IDs don't exist until apply, so the KEYS are unknown at plan time.
+resource "aws_route_table_association" "by_id" {
+  for_each = toset([for k, s in aws_subnet.this : s.id if startswith(k, "app-")])
+
+  subnet_id      = each.value
+  route_table_id = aws_route_table.app.id
+}

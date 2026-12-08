@@ -1,0 +1,20 @@
+﻿
+Planning failed. Terraform encountered an error while generating this plan.
+
+terraform : 
+At line:9 char:1
++ terraform plan -no-color "-var=environment=qa" *> "$e\10-bad-env.txt" ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Invalid value for variable
+
+  on variables.tf line 4:
+   4: variable "environment" {
+    ├────────────────
+    │ var.environment is "qa"
+
+environment must be "dev", "test" or "prod".
+
+This was checked by the validation rule at variables.tf:8,3-13.

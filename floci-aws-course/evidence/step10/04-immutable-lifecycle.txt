@@ -1,0 +1,51 @@
+﻿--- build two throwaway images
+sha256:55da30430f4b09c8041b3e73e03e310abfc13dd37b1e749a68ef3d9c21aefcf4
+sha256:9a438bb0ae9bee40174df19f4d648f8d267340671b7f79ce0248adde764c74c4
+--- A1. IMMUTABLE: push a DIFFERENT image over the existing tag 0.0.0-standin (expect REJECTED)
+docker : error from registry: The image tag 0.0.0-standin already exists in the todo-backend repository and cannot be 
+overwritten because the tag is immutable.
+At D:\Learning AWS using floci\floci-aws-course\evidence\step10\test-immutable-lifecycle.ps1:27 char:1
++ docker push -q "${repo}:0.0.0-standin" 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error from regi...g is immutable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit code: 1
+--- A2. same check through the ECR API (PutImage)
+(tag still points at: sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20)
+--- A3. IMMUTABLE: push lab-1 under a NEW tag (expect ALLOWED)
+localhost:4566/000000000000/us-east-1/todo-backend:lab-1
+exit code: 0
+--- B1. lifecycle with keep_images=10: push lab-2 -> 3 images, nothing should expire
+localhost:4566/000000000000/us-east-1/todo-backend:lab-2
+0.0.0-standin	sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20	2026-11-27T03:00:59+05:00
+lab-1	sha256:55da30430f4b09c8041b3e73e03e310abfc13dd37b1e749a68ef3d9c21aefcf4	2026-11-27T03:03:13+05:00
+lab-2	sha256:9a438bb0ae9bee40174df19f4d648f8d267340671b7f79ce0248adde764c74c4	2026-11-27T03:03:13+05:00
+--- B2. terraform apply -var=ecr_keep_images=2: the OLDEST image (0.0.0-standin) should expire within ~60 s
+
+Apply complete! Resources: 2 added, 0 changed, 2 destroyed.
+{"rules":[{"action":{"type":"expire"},"description":"Keep only the 2 newest images","rulePriority":1,"selection":{"countNumber":2,"countType":"imageCountMoreThan","tagStatus":"any"}}]}
+after 180 s:
+0.0.0-standin	sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20	2026-11-27T03:00:59+05:00
+lab-1	sha256:55da30430f4b09c8041b3e73e03e310abfc13dd37b1e749a68ef3d9c21aefcf4	2026-11-27T03:03:13+05:00
+lab-2	sha256:9a438bb0ae9bee40174df19f4d648f8d267340671b7f79ce0248adde764c74c4	2026-11-27T03:03:13+05:00
+--- C. image scanning (stored on Floci, not performed)
+{
+    "scanOnPush": true,
+    "frequency": "SCAN_ON_PUSH"
+}
+aws : 
+At D:\Learning AWS using floci\floci-aws-course\evidence\step10\test-immutable-lifecycle.ps1:53 char:1
++ aws ecr start-image-scan --repository-name todo-backend --image-id im ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (UnsupportedOperation) when calling the StartImageScan operation: Operation 
+StartImageScan is not supported.
+
+
+--- after Floci restart (no tasks/instances running) + 80 s
+lastEvaluatedAt: None
+images: lab-1	lab-2	0.0.0-standin
+Floci log: no registry reads by the sweep between restart (22:08:46Z) and the next manual API call (22:10:05Z).

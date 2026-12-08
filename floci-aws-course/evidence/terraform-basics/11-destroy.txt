@@ -1,0 +1,395 @@
+﻿data.aws_iam_policy_document.reports: Reading...
+aws_vpc.this: Refreshing state... [id=vpc-4fedaae6]
+data.aws_iam_policy_document.reports: Read complete after 0s [id=2762371697]
+aws_ssm_parameter.policy: Refreshing state... [id=/tf-lab11/reports-policy]
+aws_security_group.web: Refreshing state... [id=sg-cccf654e1da7769cc]
+aws_route_table.app: Refreshing state... [id=rtb-a4f950f1]
+aws_subnet.this["app-a"]: Refreshing state... [id=subnet-3de6d17b]
+aws_subnet.this["db-a"]: Refreshing state... [id=subnet-415197b4]
+aws_subnet.this["app-b"]: Refreshing state... [id=subnet-8d10e845]
+aws_subnet.this["public-a"]: Refreshing state... [id=subnet-e1da0d87]
+aws_route_table_association.app["app-b"]: Refreshing state... [id=rtbassoc-ebf33199]
+aws_route_table_association.app["app-a"]: Refreshing state... [id=rtbassoc-312ff211]
+aws_vpc_security_group_ingress_rule.web["443"]: Refreshing state... [id=sgr-1402f8badaddd8da0]
+aws_vpc_security_group_ingress_rule.web["80"]: Refreshing state... [id=sgr-c18adfc79a6dcc1b3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_route_table.app will be destroyed
+  - resource "aws_route_table" "app" {
+      - arn              = "arn:aws:ec2:us-east-1:000000000000:route-table/rtb-a4f950f1" -> null
+      - id               = "rtb-a4f950f1" -> null
+      - owner_id         = "000000000000" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-app"
+        } -> null
+      - tags_all         = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-app"
+        } -> null
+      - vpc_id           = "vpc-4fedaae6" -> null
+    }
+
+  # aws_route_table_association.app["app-a"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-312ff211" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-a4f950f1" -> null
+      - subnet_id      = "subnet-3de6d17b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.app["app-b"] will be destroyed
+  - resource "aws_route_table_association" "app" {
+      - id             = "rtbassoc-ebf33199" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-a4f950f1" -> null
+      - subnet_id      = "subnet-8d10e845" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.web will be destroyed
+  - resource "aws_security_group" "web" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-cccf654e1da7769cc" -> null
+      - description            = "Web servers: ports from var.ingress_rules" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-cccf654e1da7769cc" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "10.11.0.0/16",
+                ]
+              - description      = "HTTP"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "10.11.0.0/16",
+                ]
+              - description      = "HTTPS"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+        ] -> null
+      - name                   = "tf-lab11-web" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-web"
+        } -> null
+      - tags_all               = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-web"
+        } -> null
+      - vpc_id                 = "vpc-4fedaae6" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_ssm_parameter.policy will be destroyed
+  - resource "aws_ssm_parameter" "policy" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab11/reports-policy" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab11/reports-policy" -> null
+      - name            = "/tf-lab11/reports-policy" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "11-collections"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_subnet.this["app-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-3de6d17b" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.11.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-3de6d17b" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-app-a"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-app-a"
+          - "Tier"      = "app"
+        } -> null
+      - vpc_id                                         = "vpc-4fedaae6" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_subnet.this["app-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-8d10e845" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.11.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-8d10e845" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-app-b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-app-b"
+          - "Tier"      = "app"
+        } -> null
+      - vpc_id                                         = "vpc-4fedaae6" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_subnet.this["db-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-415197b4" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.11.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-415197b4" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-db-a"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-db-a"
+          - "Tier"      = "db"
+        } -> null
+      - vpc_id                                         = "vpc-4fedaae6" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_subnet.this["public-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-e1da0d87" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.11.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-e1da0d87" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-public-a"
+          - "Tier"      = "public"
+        } -> null
+      - vpc_id                                         = "vpc-4fedaae6" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-4fedaae6" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.11.0.0/16" -> null
+      - default_network_acl_id               = "acl-c14a24af2903b7fee" -> null
+      - default_route_table_id               = "rtb-3b7bae492be00b200" -> null
+      - default_security_group_id            = "sg-71bd4c429eafd9362" -> null
+      - dhcp_options_id                      = "dopt-default" -> null
+      - enable_dns_hostnames                 = false -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-4fedaae6" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-3b7bae492be00b200" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "000000000000" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Lab"  = "11-collections"
+          - "Name" = "tf-lab11-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "11-collections"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "tf-lab11-vpc"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc_security_group_ingress_rule.web["443"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "web" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-1402f8badaddd8da0" -> null
+      - cidr_ipv4              = "10.11.0.0/16" -> null
+      - description            = "HTTPS" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-1402f8badaddd8da0" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-cccf654e1da7769cc" -> null
+      - security_group_rule_id = "sgr-1402f8badaddd8da0" -> null
+      - tags_all               = {
+          - "Course"    = "terraform-basics"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.web["80"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "web" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-c18adfc79a6dcc1b3" -> null
+      - cidr_ipv4              = "10.11.0.0/16" -> null
+      - description            = "HTTP" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-c18adfc79a6dcc1b3" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-cccf654e1da7769cc" -> null
+      - security_group_rule_id = "sgr-c18adfc79a6dcc1b3" -> null
+      - tags_all               = {
+          - "Course"    = "terraform-basics"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+Plan: 0 to add, 0 to change, 12 to destroy.
+
+Changes to Outputs:
+  - app_subnet_ids    = [
+      - "subnet-3de6d17b",
+      - "subnet-8d10e845",
+    ] -> null
+  - cidrs_by_tier     = {
+      - app    = [
+          - "10.11.11.0/24",
+          - "10.11.12.0/24",
+        ]
+      - db     = [
+          - "10.11.21.0/24",
+        ]
+      - public = [
+          - "10.11.1.0/24",
+        ]
+    } -> null
+  - open_ports        = [
+      - "443",
+      - "80",
+    ] -> null
+  - policy_statements = [
+      - "ReadBucket0",
+      - "ReadBucket1",
+    ] -> null
+  - subnet_ids        = {
+      - app-a    = "subnet-3de6d17b"
+      - app-b    = "subnet-8d10e845"
+      - db-a     = "subnet-415197b4"
+      - public-a = "subnet-e1da0d87"
+    } -> null
+aws_route_table_association.app["app-a"]: Destroying... [id=rtbassoc-312ff211]
+aws_route_table_association.app["app-b"]: Destroying... [id=rtbassoc-ebf33199]
+aws_ssm_parameter.policy: Destroying... [id=/tf-lab11/reports-policy]
+aws_vpc_security_group_ingress_rule.web["443"]: Destroying... [id=sgr-1402f8badaddd8da0]
+aws_vpc_security_group_ingress_rule.web["80"]: Destroying... [id=sgr-c18adfc79a6dcc1b3]
+aws_ssm_parameter.policy: Destruction complete after 0s
+aws_route_table_association.app["app-a"]: Destruction complete after 0s
+aws_route_table_association.app["app-b"]: Destruction complete after 0s
+aws_subnet.this["db-a"]: Destroying... [id=subnet-415197b4]
+aws_subnet.this["app-a"]: Destroying... [id=subnet-3de6d17b]
+aws_route_table.app: Destroying... [id=rtb-a4f950f1]
+aws_subnet.this["app-b"]: Destroying... [id=subnet-8d10e845]
+aws_subnet.this["public-a"]: Destroying... [id=subnet-e1da0d87]
+aws_subnet.this["public-a"]: Destruction complete after 0s
+aws_subnet.this["app-b"]: Destruction complete after 0s
+aws_subnet.this["app-a"]: Destruction complete after 0s
+aws_subnet.this["db-a"]: Destruction complete after 0s
+aws_route_table.app: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.web["443"]: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.web["80"]: Destruction complete after 1s
+aws_security_group.web: Destroying... [id=sg-cccf654e1da7769cc]
+aws_security_group.web: Destruction complete after 0s
+aws_vpc.this: Destroying... [id=vpc-4fedaae6]
+aws_vpc.this: Destruction complete after 0s
+
+Destroy complete! Resources: 12 destroyed.

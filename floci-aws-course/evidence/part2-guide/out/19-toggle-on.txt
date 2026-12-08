@@ -1,0 +1,3 @@
+﻿aws ecs run-task ... wearing todo-sg-backend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-backend -> db (db.todo.local):5432 ALLOWED
+(log stream: /todo/backend -> backend/backend/3a3f35fc4bc548568eeddd465f57c8d7)

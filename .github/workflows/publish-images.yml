@@ -1,0 +1,70 @@
+# Publish the todo app's images to GitHub Container Registry (GHCR) for the students (guide chapter 20, way A).
+#
+# Trigger: push a version tag, e.g.
+#   git tag v1.0.0
+#   git push origin v1.0.0
+# This builds floci-aws-course/app/backend and app/frontend and pushes
+#   ghcr.io/<owner>/todo-backend:<version>   and   ghcr.io/<owner>/todo-frontend:<version>
+# (<version> = the tag without the "v"; <owner> = the repository owner in lowercase).
+#
+# Visibility: a package first published by a workflow takes the visibility of its repository. This repo
+# is public, so the images are public too: on 2026-11-29 an anonymous `docker pull` worked right after
+# the first run. If a package ever shows Private, change it under Packages -> Package settings.
+#
+# Authentication: the workflow's own GITHUB_TOKEN with `packages: write`. No secrets to set up.
+# Actions are pinned to the commit of a release (tag in the comment). Checked 2026-11-29.
+
+name: Publish app images
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        app: [backend, frontend]
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Work out the image name and version
+        id: meta
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"   # GHCR names must be lowercase
+          version="${GITHUB_REF_NAME#v}"         # v1.0.0 -> 1.0.0
+          echo "image=ghcr.io/${owner}/todo-${{ matrix.app }}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push todo-${{ matrix.app }}:${{ steps.meta.outputs.version }}
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: floci-aws-course/app/${{ matrix.app }}
+          # Students run Windows on x86-64, and Floci runs the image as-is.
+          platforms: linux/amd64
+          push: true
+          # Same as the guide's local build (chapter 20, way B): one plain image per tag, no attestation entries.
+          provenance: false
+          sbom: false
+          tags: ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.title=todo-${{ matrix.app }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+            org.opencontainers.image.description=Todo app ${{ matrix.app }} for the Floci AWS course

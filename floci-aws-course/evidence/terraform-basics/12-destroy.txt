@@ -1,0 +1,479 @@
+﻿module.alerts.aws_sns_topic.this: Refreshing state... [id=arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts]
+module.emails.aws_sqs_queue.dlq: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-emails-dlq]
+module.workers["resize"].aws_sqs_queue.dlq: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-resize-dlq]
+module.orders.aws_sqs_queue.dlq: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-orders-dlq]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-thumbnail-dlq]
+module.workers["resize"].aws_sqs_queue.main: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-resize]
+module.workers["thumbnail"].aws_sqs_queue.main: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-thumbnail]
+module.emails.aws_sqs_queue.main: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-emails]
+module.orders.aws_sqs_queue.main: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-orders]
+module.alerts.aws_sns_topic_subscription.queue: Refreshing state... [id=arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts:1b846f80-6408-43a4-8bb5-f05529069b13]
+module.alerts.data.aws_iam_policy_document.allow_topic: Reading...
+module.alerts.data.aws_iam_policy_document.allow_topic: Read complete after 0s [id=2547092867]
+module.alerts.aws_sqs_queue_policy.allow_topic: Refreshing state... [id=http://floci:4566/000000000000/tf-lab12-orders]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.alerts.aws_sns_topic.this will be destroyed
+  - resource "aws_sns_topic" "this" {
+      - application_success_feedback_sample_rate = 0 -> null
+      - arn                                      = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts" -> null
+      - content_based_deduplication              = false -> null
+      - fifo_topic                               = false -> null
+      - firehose_success_feedback_sample_rate    = 0 -> null
+      - http_success_feedback_sample_rate        = 0 -> null
+      - id                                       = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts" -> null
+      - lambda_success_feedback_sample_rate      = 0 -> null
+      - maximum_message_size                     = 0 -> null
+      - name                                     = "tf-lab12-alerts" -> null
+      - owner                                    = "000000000000" -> null
+      - policy                                   = jsonencode(
+            {
+              - Id        = "__default_policy_ID"
+              - Statement = [
+                  - {
+                      - Action    = [
+                          - "SNS:GetTopicAttributes",
+                          - "SNS:SetTopicAttributes",
+                          - "SNS:AddPermission",
+                          - "SNS:RemovePermission",
+                          - "SNS:DeleteTopic",
+                          - "SNS:Subscribe",
+                          - "SNS:ListSubscriptionsByTopic",
+                          - "SNS:Publish",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "AWS:SourceOwner" = "000000000000"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "*"
+                        }
+                      - Resource  = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts"
+                      - Sid       = "__default_statement_ID"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - region                                   = "us-east-1" -> null
+      - signature_version                        = 0 -> null
+      - sqs_success_feedback_sample_rate         = 0 -> null
+      - tags                                     = {} -> null
+      - tags_all                                 = {
+          - "Course"    = "terraform-basics"
+          - "ManagedBy" = "terraform"
+        } -> null
+        # (18 unchanged attributes hidden)
+    }
+
+  # module.alerts.aws_sns_topic_subscription.queue will be destroyed
+  - resource "aws_sns_topic_subscription" "queue" {
+      - arn                             = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts:1b846f80-6408-43a4-8bb5-f05529069b13" -> null
+      - confirmation_timeout_in_minutes = 1 -> null
+      - confirmation_was_authenticated  = false -> null
+      - endpoint                        = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-orders" -> null
+      - endpoint_auto_confirms          = false -> null
+      - id                              = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts:1b846f80-6408-43a4-8bb5-f05529069b13" -> null
+      - owner_id                        = "000000000000" -> null
+      - pending_confirmation            = false -> null
+      - protocol                        = "sqs" -> null
+      - raw_message_delivery            = false -> null
+      - region                          = "us-east-1" -> null
+      - topic_arn                       = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.alerts.aws_sqs_queue_policy.allow_topic will be destroyed
+  - resource "aws_sqs_queue_policy" "allow_topic" {
+      - id        = "http://floci:4566/000000000000/tf-lab12-orders" -> null
+      - policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sqs:SendMessage"
+                      - Condition = {
+                          - ArnEquals = {
+                              - "aws:SourceArn" = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "sns.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-orders"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - queue_url = "http://floci:4566/000000000000/tf-lab12-orders" -> null
+      - region    = "us-east-1" -> null
+    }
+
+  # module.emails.aws_sqs_queue.dlq will be destroyed
+  - resource "aws_sqs_queue" "dlq" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-emails-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-emails-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 1209600 -> null
+      - name                              = "tf-lab12-emails-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "dead-letter"
+          - "Team" = "marketing"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "dead-letter"
+          - "Team"      = "marketing"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-emails-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.emails.aws_sqs_queue.main will be destroyed
+  - resource "aws_sqs_queue" "main" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-emails" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-emails" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab12-emails" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-emails-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "main"
+          - "Team" = "marketing"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "main"
+          - "Team"      = "marketing"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-emails" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.orders.aws_sqs_queue.dlq will be destroyed
+  - resource "aws_sqs_queue" "dlq" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-orders-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-orders-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 1209600 -> null
+      - name                              = "tf-lab12-orders-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "dead-letter"
+          - "Team" = "shop"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "dead-letter"
+          - "Team"      = "shop"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-orders-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.orders.aws_sqs_queue.main will be destroyed
+  - resource "aws_sqs_queue" "main" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-orders" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-orders" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 604800 -> null
+      - name                              = "tf-lab12-orders" -> null
+      - policy                            = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sqs:SendMessage"
+                      - Condition = {
+                          - ArnEquals = {
+                              - "aws:SourceArn" = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "sns.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-orders"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-orders-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "main"
+          - "Team" = "shop"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "main"
+          - "Team"      = "shop"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-orders" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.workers["resize"].aws_sqs_queue.dlq will be destroyed
+  - resource "aws_sqs_queue" "dlq" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-resize-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-resize-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 1209600 -> null
+      - name                              = "tf-lab12-resize-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "dead-letter"
+          - "Team" = "media"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "dead-letter"
+          - "Team"      = "media"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-resize-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.workers["resize"].aws_sqs_queue.main will be destroyed
+  - resource "aws_sqs_queue" "main" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-resize" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-resize" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab12-resize" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-resize-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "main"
+          - "Team" = "media"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "main"
+          - "Team"      = "media"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-resize" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.workers["thumbnail"].aws_sqs_queue.dlq will be destroyed
+  - resource "aws_sqs_queue" "dlq" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-thumbnail-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-thumbnail-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 1209600 -> null
+      - name                              = "tf-lab12-thumbnail-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "dead-letter"
+          - "Team" = "media"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "dead-letter"
+          - "Team"      = "media"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-thumbnail-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.workers["thumbnail"].aws_sqs_queue.main will be destroyed
+  - resource "aws_sqs_queue" "main" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-thumbnail" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab12-thumbnail" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab12-thumbnail" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-thumbnail-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab"  = "12-modules"
+          - "Role" = "main"
+          - "Team" = "media"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "12-modules"
+          - "ManagedBy" = "terraform"
+          - "Role"      = "main"
+          - "Team"      = "media"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab12-thumbnail" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 11 to destroy.
+
+Changes to Outputs:
+  - alerts_topic_arn  = "arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts" -> null
+  - emails_dlq_arn    = "arn:aws:sqs:us-east-1:000000000000:tf-lab12-emails-dlq" -> null
+  - orders_queue_url  = "http://floci:4566/000000000000/tf-lab12-orders" -> null
+  - worker_queue_urls = {
+      - resize    = "http://floci:4566/000000000000/tf-lab12-resize"
+      - thumbnail = "http://floci:4566/000000000000/tf-lab12-thumbnail"
+    } -> null
+module.alerts.aws_sqs_queue_policy.allow_topic: Destroying... [id=http://floci:4566/000000000000/tf-lab12-orders]
+module.alerts.aws_sns_topic_subscription.queue: Destroying... [id=arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts:1b846f80-6408-43a4-8bb5-f05529069b13]
+module.emails.aws_sqs_queue.main: Destroying... [id=http://floci:4566/000000000000/tf-lab12-emails]
+module.workers["thumbnail"].aws_sqs_queue.main: Destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail]
+module.workers["resize"].aws_sqs_queue.main: Destroying... [id=http://floci:4566/000000000000/tf-lab12-resize]
+module.alerts.aws_sns_topic_subscription.queue: Destruction complete after 0s
+module.emails.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails, 00m10s elapsed]
+module.workers["resize"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize, 00m10s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail, 00m10s elapsed]
+module.alerts.aws_sqs_queue_policy.allow_topic: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders, 00m10s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail, 00m20s elapsed]
+module.emails.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails, 00m20s elapsed]
+module.alerts.aws_sqs_queue_policy.allow_topic: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders, 00m20s elapsed]
+module.workers["resize"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize, 00m20s elapsed]
+module.alerts.aws_sqs_queue_policy.allow_topic: Destruction complete after 26s
+module.alerts.aws_sns_topic.this: Destroying... [id=arn:aws:sns:us-east-1:000000000000:tf-lab12-alerts]
+module.orders.aws_sqs_queue.main: Destroying... [id=http://floci:4566/000000000000/tf-lab12-orders]
+module.alerts.aws_sns_topic.this: Destruction complete after 0s
+module.workers["resize"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize, 00m30s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail, 00m30s elapsed]
+module.emails.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails, 00m30s elapsed]
+module.orders.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders, 00m10s elapsed]
+module.workers["resize"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize, 00m40s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail, 00m40s elapsed]
+module.emails.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails, 00m40s elapsed]
+module.emails.aws_sqs_queue.main: Destruction complete after 43s
+module.workers["resize"].aws_sqs_queue.main: Destruction complete after 43s
+module.workers["thumbnail"].aws_sqs_queue.main: Destruction complete after 43s
+module.emails.aws_sqs_queue.dlq: Destroying... [id=http://floci:4566/000000000000/tf-lab12-emails-dlq]
+module.workers["resize"].aws_sqs_queue.dlq: Destroying... [id=http://floci:4566/000000000000/tf-lab12-resize-dlq]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail-dlq]
+module.orders.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders, 00m20s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize-dlq, 00m10s elapsed]
+module.emails.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails-dlq, 00m10s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail-dlq, 00m10s elapsed]
+module.orders.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders, 00m30s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize-dlq, 00m20s elapsed]
+module.emails.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails-dlq, 00m20s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail-dlq, 00m20s elapsed]
+module.orders.aws_sqs_queue.main: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders, 00m40s elapsed]
+module.orders.aws_sqs_queue.main: Destruction complete after 42s
+module.orders.aws_sqs_queue.dlq: Destroying... [id=http://floci:4566/000000000000/tf-lab12-orders-dlq]
+module.emails.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails-dlq, 00m30s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize-dlq, 00m30s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail-dlq, 00m30s elapsed]
+module.orders.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders-dlq, 00m10s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-resize-dlq, 00m40s elapsed]
+module.emails.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-emails-dlq, 00m40s elapsed]
+module.workers["thumbnail"].aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-thumbnail-dlq, 00m40s elapsed]
+module.workers["resize"].aws_sqs_queue.dlq: Destruction complete after 43s
+module.emails.aws_sqs_queue.dlq: Destruction complete after 43s
+module.workers["thumbnail"].aws_sqs_queue.dlq: Destruction complete after 43s
+module.orders.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders-dlq, 00m20s elapsed]
+module.orders.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders-dlq, 00m30s elapsed]
+module.orders.aws_sqs_queue.dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab12-orders-dlq, 00m40s elapsed]
+module.orders.aws_sqs_queue.dlq: Destruction complete after 43s
+
+Destroy complete! Resources: 11 destroyed.

@@ -1,0 +1,36 @@
+{
+    "memory":  "512",
+    "family":  "step09-db",
+    "networkMode":  "awsvpc",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "image":  "public.ecr.aws/docker/library/postgres:16-alpine",
+                                     "environment":  [
+                                                         {
+                                                             "value":  "step09-only",
+                                                             "name":  "POSTGRES_PASSWORD"
+                                                         }
+                                                     ],
+                                     "portMappings":  [
+                                                          {
+                                                              "protocol":  "tcp",
+                                                              "containerPort":  5432
+                                                          }
+                                                      ],
+                                     "essential":  true,
+                                     "name":  "db",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "t",
+                                                                              "awslogs-group":  "/step09/tasks"
+                                                                          }
+                                                          }
+                                 }
+                             ],
+    "cpu":  "256"
+}

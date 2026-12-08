@@ -1,0 +1,32 @@
+﻿> [for k, s in var.subnets : k if s.tier == "app"]
+[
+  "app-a",
+  "app-b",
+]
+> { for k, s in var.subnets : k => s.az }
+{
+  "app-a" = "us-east-1a"
+  "app-b" = "us-east-1b"
+  "db-a" = "us-east-1a"
+  "public-a" = "us-east-1a"
+}
+> local.cidrs_by_tier
+{
+  "app" = [
+    "10.11.11.0/24",
+    "10.11.12.0/24",
+  ]
+  "db" = [
+    "10.11.21.0/24",
+  ]
+  "public" = [
+    "10.11.1.0/24",
+  ]
+}
+> [for r in var.ingress_rules : r.port]
+[
+  80,
+  443,
+]
+> var.public_access ? "gateway" : "no gateway"
+"no gateway"

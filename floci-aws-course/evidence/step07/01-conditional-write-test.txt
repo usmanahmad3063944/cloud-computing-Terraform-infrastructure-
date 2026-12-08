@@ -1,0 +1,17 @@
+﻿make_bucket: step07-cond-test
+1st put If-None-Match *:
+"22bb63ea2cf75f4496738aff9cb578ed"
+exit=0
+2nd put If-None-Match * (must fail 412):
+aws : 
+At line:5 char:45
++ ... ail 412):"; aws s3api put-object --bucket step07-cond-test --key t.tf ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (PreconditionFailed) when calling the PutObject operation: At least one of the 
+pre-conditions you specified did not hold
+exit=254
+delete: s3://step07-cond-test/t.tflock
+remove_bucket: step07-cond-test

@@ -1,0 +1,29 @@
+﻿module.security.aws_iam_role.backend_task: Creating...
+module.security.aws_iam_role.task_execution: Creating...
+module.security.aws_iam_role.backend_task: Creation complete after 0s [id=todo-backend-task]
+module.security.aws_iam_role_policy.backend_task: Creating...
+module.security.aws_iam_role.task_execution: Creation complete after 0s [id=todo-ecs-task-execution]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Creating...
+module.security.aws_iam_role_policy.task_execution_secrets: Creating...
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Creation complete after 0s [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.security.aws_iam_role_policy.task_execution_secrets: Creation complete after 0s [id=todo-ecs-task-execution:read-app-secrets]
+module.security.aws_iam_role_policy.backend_task: Creation complete after 0s [id=todo-backend-task:backend-least-privilege]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_nacl_id = "acl-8b3da7146d5c3d794"
+nat_gateway_id = "nat-276299547d3d469be"
+subnet_ids = {
+  "app-a" = "subnet-24b29ac1"
+  "app-b" = "subnet-6df7e4b9"
+  "db-a" = "subnet-6d84addf"
+  "db-b" = "subnet-30d69499"
+  "public-a" = "subnet-048c4c85"
+  "public-b" = "subnet-0e9bce4d"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-5c8065c9"

@@ -1,0 +1,1 @@
+﻿ACTIVE	1	1	arn:aws:ecs:us-east-1:000000000000:task-definition/todo-db:1

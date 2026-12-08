@@ -1,0 +1,49 @@
+﻿module.security.aws_security_group.db: Creating...
+module.security.aws_security_group.alb: Creating...
+module.security.aws_security_group.frontend: Creating...
+module.security.aws_security_group.backend: Creating...
+module.security.aws_security_group.frontend: Creation complete after 1s [id=sg-d4b77cff61d14b662]
+module.security.aws_security_group.db: Creation complete after 1s [id=sg-4f070021de69a8ab7]
+module.security.aws_security_group.alb: Creation complete after 1s [id=sg-17182f3e0d7e6dcbf]
+module.security.aws_security_group.backend: Creation complete after 1s [id=sg-7f903c905771f5952]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Creating...
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Creating...
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Creating...
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Creating...
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Creating...
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Creation complete after 0s [id=sgr-efd8de95c2b5dcf34]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Creation complete after 0s [id=sgr-c4b03769f2bbc7c96]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Creation complete after 0s [id=sgr-a7f64d5bed90efbdc]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Creation complete after 0s [id=sgr-6e5dddf8ca8849808]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Creation complete after 0s [id=sgr-e1b2acddc8bc73227]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Creation complete after 0s [id=sgr-0459073e2e7c42cca]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Creation complete after 0s [id=sgr-82d8975345746b623]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Creation complete after 0s [id=sgr-e1f013a9269f67114]
+
+Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_nacl_id = "acl-8b3da7146d5c3d794"
+nat_gateway_id = "nat-276299547d3d469be"
+security_group_ids = {
+  "alb" = "sg-17182f3e0d7e6dcbf"
+  "backend" = "sg-7f903c905771f5952"
+  "db" = "sg-4f070021de69a8ab7"
+  "frontend" = "sg-d4b77cff61d14b662"
+}
+subnet_ids = {
+  "app-a" = "subnet-24b29ac1"
+  "app-b" = "subnet-6df7e4b9"
+  "db-a" = "subnet-6d84addf"
+  "db-b" = "subnet-30d69499"
+  "public-a" = "subnet-048c4c85"
+  "public-b" = "subnet-0e9bce4d"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-5c8065c9"

@@ -1,0 +1,6 @@
+SG_DB=sg-5d430f8a44729f6ed
+SG_BE=sg-636c06ba373211d1c
+SG_FE=sg-6f745d4ed70e13f99
+NS=ns-c0aqh9q6su6wzw1vc5mk
+SD=arn:aws:servicediscovery:us-east-1:000000000000:service/srv-la2r5xe58m1v82u3j2kt
+APP_A=subnet-ec1e339b

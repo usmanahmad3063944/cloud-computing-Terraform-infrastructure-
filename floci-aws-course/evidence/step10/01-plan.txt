@@ -1,0 +1,170 @@
+﻿module.security.data.aws_region.current: Reading...
+module.security.data.aws_caller_identity.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-5c8065c9]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-7a74d9e4]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-6d84addf]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-24b29ac1]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-6df7e4b9]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-30d69499]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-048c4c85]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-0e9bce4d]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-17182f3e0d7e6dcbf]
+module.security.aws_security_group.frontend: Refreshing state... [id=sg-d4b77cff61d14b662]
+module.security.aws_security_group.db: Refreshing state... [id=sg-4f070021de69a8ab7]
+module.security.aws_security_group.backend: Refreshing state... [id=sg-7f903c905771f5952]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-82d8975345746b623]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Refreshing state... [id=sgr-c4b03769f2bbc7c96]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-5ace1040]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-4a2d03b8df377c2d1]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-8b3da7146d5c3d794]
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Refreshing state... [id=sgr-be0574828ed5c20e4]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Refreshing state... [id=sgr-e1f013a9269f67114]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Refreshing state... [id=sgr-a7f64d5bed90efbdc]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Refreshing state... [id=sgr-e1b2acddc8bc73227]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Refreshing state... [id=sgr-0459073e2e7c42cca]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Refreshing state... [id=sgr-6e5dddf8ca8849808]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-d15af467]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-8450e2ad]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-276299547d3d469be]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-39e96859]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-9edde473]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-8035f4e0]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-ca440e01]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-9ee25537]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.registry.aws_ecr_lifecycle_policy.this["todo-backend"] will be created
+  + resource "aws_ecr_lifecycle_policy" "this" {
+      + id          = (known after apply)
+      + policy      = jsonencode(
+            {
+              + rules = [
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Keep only the 10 newest images"
+                      + rulePriority = 1
+                      + selection    = {
+                          + countNumber = 10
+                          + countType   = "imageCountMoreThan"
+                          + tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        )
+      + region      = "us-east-1"
+      + registry_id = (known after apply)
+      + repository  = "todo-backend"
+    }
+
+  # module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"] will be created
+  + resource "aws_ecr_lifecycle_policy" "this" {
+      + id          = (known after apply)
+      + policy      = jsonencode(
+            {
+              + rules = [
+                  + {
+                      + action       = {
+                          + type = "expire"
+                        }
+                      + description  = "Keep only the 10 newest images"
+                      + rulePriority = 1
+                      + selection    = {
+                          + countNumber = 10
+                          + countType   = "imageCountMoreThan"
+                          + tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        )
+      + region      = "us-east-1"
+      + registry_id = (known after apply)
+      + repository  = "todo-frontend"
+    }
+
+  # module.registry.aws_ecr_repository.this["todo-backend"] will be created
+  + resource "aws_ecr_repository" "this" {
+      + arn                  = (known after apply)
+      + force_delete         = true
+      + id                   = (known after apply)
+      + image_tag_mutability = "IMMUTABLE"
+      + name                 = "todo-backend"
+      + region               = "us-east-1"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags                 = {
+          + "Name" = "todo-backend"
+        }
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-backend"
+          + "Project"   = "floci-aws-course"
+        }
+
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+
+  # module.registry.aws_ecr_repository.this["todo-frontend"] will be created
+  + resource "aws_ecr_repository" "this" {
+      + arn                  = (known after apply)
+      + force_delete         = true
+      + id                   = (known after apply)
+      + image_tag_mutability = "IMMUTABLE"
+      + name                 = "todo-frontend"
+      + region               = "us-east-1"
+      + registry_id          = (known after apply)
+      + repository_url       = (known after apply)
+      + tags                 = {
+          + "Name" = "todo-frontend"
+        }
+      + tags_all             = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-frontend"
+          + "Project"   = "floci-aws-course"
+        }
+
+      + image_scanning_configuration {
+          + scan_on_push = true
+        }
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + ecr_repository_urls     = {
+      + todo-backend  = (known after apply)
+      + todo-frontend = (known after apply)
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

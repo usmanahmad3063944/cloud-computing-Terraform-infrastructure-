@@ -1,0 +1,186 @@
+﻿
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.orders will be created
+  + resource "aws_sqs_queue" "orders" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 604800
+      + name                              = "tf-lab10-dev-orders"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "CostCenter"  = "1234"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + tags_all                          = {
+          + "CostCenter"  = "1234"
+          + "Course"      = "terraform-basics"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # aws_ssm_parameter.alert_email will be created
+  + resource "aws_ssm_parameter" "alert_email" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab10-dev/alert-email"
+      + region         = "us-east-1"
+      + tags           = {
+          + "CostCenter"  = "1234"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + tags_all       = {
+          + "CostCenter"  = "1234"
+          + "Course"      = "terraform-basics"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_ssm_parameter.allowed_cidrs will be created
+  + resource "aws_ssm_parameter" "allowed_cidrs" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab10-dev/allowed-cidrs"
+      + region         = "us-east-1"
+      + tags           = {
+          + "CostCenter"  = "1234"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + tags_all       = {
+          + "CostCenter"  = "1234"
+          + "Course"      = "terraform-basics"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + tier           = (known after apply)
+      + type           = "StringList"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_ssm_parameter.api_key will be created
+  + resource "aws_ssm_parameter" "api_key" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab10-dev/api-key"
+      + region         = "us-east-1"
+      + tags           = {
+          + "CostCenter"  = "1234"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + tags_all       = {
+          + "CostCenter"  = "1234"
+          + "Course"      = "terraform-basics"
+          + "Environment" = "dev"
+          + "Lab"         = "10-variables"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "nobody"
+          + "Team"        = "platform"
+        }
+      + tier           = (known after apply)
+      + type           = "SecureString"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alert_threshold    = 100
+  + queue_name         = "tf-lab10-dev-orders"
+  + retention_seconds  = 604800
+  + tags               = {
+      + CostCenter  = "1234"
+      + Environment = "dev"
+      + Lab         = "10-variables"
+      + Owner       = "nobody"
+      + Team        = "platform"
+    }
+  + visibility_timeout = 30
+aws_ssm_parameter.api_key: Creating...
+aws_ssm_parameter.allowed_cidrs: Creating...
+aws_sqs_queue.orders: Creating...
+aws_ssm_parameter.alert_email: Creating...
+aws_ssm_parameter.allowed_cidrs: Creation complete after 0s [id=/tf-lab10-dev/allowed-cidrs]
+aws_ssm_parameter.api_key: Creation complete after 0s [id=/tf-lab10-dev/api-key]
+aws_ssm_parameter.alert_email: Creation complete after 0s [id=/tf-lab10-dev/alert-email]
+aws_sqs_queue.orders: Still creating... [00m10s elapsed]
+aws_sqs_queue.orders: Still creating... [00m20s elapsed]
+aws_sqs_queue.orders: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab10-dev-orders]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alert_threshold = 100
+queue_name = "tf-lab10-dev-orders"
+retention_seconds = 604800
+tags = {
+  "CostCenter" = "1234"
+  "Environment" = "dev"
+  "Lab" = "10-variables"
+  "Owner" = "nobody"
+  "Team" = "platform"
+}
+visibility_timeout = 30

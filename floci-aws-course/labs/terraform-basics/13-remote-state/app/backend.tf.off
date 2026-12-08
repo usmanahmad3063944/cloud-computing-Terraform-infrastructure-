@@ -1,0 +1,23 @@
+# Lab 13.4: rename this file to backend.tf, then run: terraform init -migrate-state
+# A backend block can't use variables or locals (Terraform reads it before anything else),
+# so every value is written out in full.
+
+terraform {
+  backend "s3" {
+    bucket  = "tf-lab13-state"        # made by ../bootstrap
+    key     = "app/terraform.tfstate" # path of the state file in the bucket: one per project
+    region  = "us-east-1"
+    profile = "floci"
+
+    encrypt      = true # encrypt the state file at rest
+    use_lockfile = true # lock with an "<key>.tflock" object while a command runs
+
+    # The backend has its own connection settings, separate from the provider's.
+    endpoints = {
+      s3  = "http://localhost:4566"
+      sts = "http://localhost:4566"
+    }
+    use_path_style          = true
+    skip_metadata_api_check = true
+  }
+}

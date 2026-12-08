@@ -1,0 +1,75 @@
+﻿Login Succeeded
+The push refers to repository [localhost:4566/000000000000/us-east-1/todo-backend]
+4289ee8df414: Waiting
+40748add9f4f: Waiting
+80b9c2d0e69f: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+d8ff2d157126: Waiting
+4289ee8df414: Waiting
+40748add9f4f: Waiting
+4289ee8df414: Waiting
+40748add9f4f: Waiting
+80b9c2d0e69f: Waiting
+d8ff2d157126: Waiting
+4289ee8df414: Waiting
+40748add9f4f: Waiting
+80b9c2d0e69f: Waiting
+d8ff2d157126: Waiting
+80b9c2d0e69f: Waiting
+d8ff2d157126: Waiting
+4289ee8df414: Waiting
+40748add9f4f: Waiting
+d8ff2d157126: Waiting
+4289ee8df414: Waiting
+40748add9f4f: Waiting
+80b9c2d0e69f: Waiting
+b178bba313c3: Layer already exists
+4289ee8df414: Layer already exists
+d8ff2d157126: Layer already exists
+ca6fc794c11d: Layer already exists
+f7681b2adede: Layer already exists
+75185441e033: Layer already exists
+c7fb1ad0065f: Layer already exists
+40748add9f4f: Layer already exists
+80b9c2d0e69f: Layer already exists
+b9a6686907b1: Layer already exists
+1.0.0: digest: sha256:195e83e84b3dd8cf41138df398c7cb675ad0bcca50b95f14caeaaf413bf71235 size: 2191
+The push refers to repository [localhost:4566/000000000000/us-east-1/todo-frontend]
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+efbbbb3a0b5c: Layer already exists
+a13b50162360: Layer already exists
+618365c07317: Layer already exists
+a13df183ba7f: Layer already exists
+41a949c7b9ce: Layer already exists
+3f042e1bd9a0: Layer already exists
+e2de96513ba9: Layer already exists
+0513567031b1: Layer already exists
+3cbf0502908f: Layer already exists
+511976c6ab3d: Layer already exists
+911bd3a49d26: Layer already exists
+ff3fbed5e913: Layer already exists
+1.0.0: digest: sha256:a8be706354d27c0a94896eb3e5675409ea13def4a78d781f5035f15460ff23ce size: 2570

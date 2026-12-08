@@ -1,0 +1,4 @@
+﻿floci-aws-ec2-i-be21b8a735e39b2a5 187.1MiB / 2GiB
+floci-aws-sg-i-be21b8a735e39b2a5 648KiB / 15.55GiB
+floci-ui 60.83MiB / 15.55GiB
+floci 108.2MiB / 15.55GiB

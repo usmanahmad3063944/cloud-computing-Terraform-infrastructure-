@@ -1,0 +1,119 @@
+﻿
+########## fmt: badly formatted file
+System.Management.Automation.RemoteException
+Error: Failed to generate diff for scratch.tf: exec: "diff": executable file not found in %PATH%
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+(exit 2)
+scratch.tf
+(exit 0)
+resource "aws_sqs_queue" "tmp" {
+  name = "x"
+  tags = { A = "1" }
+}
+
+########## validate: deliberate typo
+System.Management.Automation.RemoteException
+Error: Missing required provider
+System.Management.Automation.RemoteException
+This configuration requires provider registry.terraform.io/hashicorp/aws, but
+that provider isn't available. You may be able to install it automatically by
+running:
+  terraform init
+(exit 1)
+System.Management.Automation.RemoteException
+Error: Missing required provider
+System.Management.Automation.RemoteException
+This configuration requires provider registry.terraform.io/hashicorp/aws, but
+that provider isn't available. You may be able to install it automatically by
+running:
+  terraform init
+(exit 1)
+
+########## init
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+########## plan -out, show, apply saved plan
+
+  # aws_sns_topic.alerts will be created
+  # aws_sqs_queue.inbox will be created
+  # aws_ssm_parameter.greeting will be created
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+inbox_url = "http://floci:4566/000000000000/tf-lab08-inbox"
+topic_arn = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts"
+(exit 0)
+
+########## state list / state show / output / console
+aws_sns_topic.alerts
+aws_sqs_queue.inbox
+aws_ssm_parameter.greeting
+(exit 0)
+    has_value_wo    = false
+    name            = "/tf-lab08/greeting"
+    value           = (sensitive value)
+    value_wo        = (write-only attribute)
+    version         = 1
+inbox_url = "http://floci:4566/000000000000/tf-lab08-inbox"
+topic_arn = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts"
+(exit 0)
+arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts
+(exit 0)
+
+14
+
+########## change a variable: in-place update (~)
+  ~ update in-place
+  ~ resource "aws_ssm_parameter" "greeting" {
+      ~ value           = (sensitive value)
+      ~ version         = 1 -> (known after apply)
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+########## drift: change the parameter and tag the queue OUTSIDE Terraform
+2
+  ~ update in-place
+  ~ resource "aws_sqs_queue" "inbox" {
+      ~ tags                              = {
+          - "Owner" = "someone" -> null
+      ~ tags_all                          = {
+          - "Owner"     = "someone" -> null
+  ~ resource "aws_ssm_parameter" "greeting" {
+      ~ value           = (sensitive value)
+      ~ version         = 2 -> (known after apply)
+Plan: 0 to add, 2 to change, 0 to destroy.
+
+########## plan -refresh-only (accept drift into state, change nothing in AWS)
+Note: Objects have changed outside of Terraform
+      ~ version         = 1 -> 2
+
+########## apply: put things back the way the code says
+inbox_url = "http://floci:4566/000000000000/tf-lab08-inbox"
+topic_arn = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts"
+(exit 0)
+"hello"
+{
+    "ManagedBy": "terraform",
+    "Course": "terraform-basics",
+    "Lab": "08-commands"
+}
+
+########## -replace: force a new object
+
+########## plan -destroy (preview only)
+  # aws_sns_topic.alerts will be destroyed
+  # aws_sqs_queue.inbox will be destroyed
+  # aws_ssm_parameter.greeting will be destroyed
+Plan: 0 to add, 0 to change, 3 to destroy.
+
+

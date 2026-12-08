@@ -1,0 +1,143 @@
+﻿== 07-locals-outputs  2026-11-27T05:09:04
+aws_ssm_parameter.api_token: Refreshing state... [id=/tf-lab07/api-token]
+aws_sqs_queue.orders_dlq: Refreshing state... [id=http://floci:4566/000000000000/tf-lab07-dev-orders-dlq]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/tf-lab07-dev-orders]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.orders will be destroyed
+  - resource "aws_sqs_queue" "orders" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab07-dev-orders" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab07-dev-orders" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab07-dev-orders" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:000000000000:tf-lab07-dev-orders-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Environment" = "dev"
+          - "Lab"         = "07-locals-outputs"
+          - "Project"     = "tf-lab07"
+          - "Role"        = "main"
+        } -> null
+      - tags_all                          = {
+          - "Course"      = "terraform-basics"
+          - "Environment" = "dev"
+          - "Lab"         = "07-locals-outputs"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "tf-lab07"
+          - "Role"        = "main"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab07-dev-orders" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.orders_dlq will be destroyed
+  - resource "aws_sqs_queue" "orders_dlq" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab07-dev-orders-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab07-dev-orders-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 1209600 -> null
+      - name                              = "tf-lab07-dev-orders-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Environment" = "dev"
+          - "Lab"         = "07-locals-outputs"
+          - "Project"     = "tf-lab07"
+          - "Role"        = "dead-letter"
+        } -> null
+      - tags_all                          = {
+          - "Course"      = "terraform-basics"
+          - "Environment" = "dev"
+          - "Lab"         = "07-locals-outputs"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "tf-lab07"
+          - "Role"        = "dead-letter"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab07-dev-orders-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.api_token will be destroyed
+  - resource "aws_ssm_parameter" "api_token" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab07/api-token" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab07/api-token" -> null
+      - key_id          = "alias/aws/ssm" -> null
+      - name            = "/tf-lab07/api-token" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Environment" = "dev"
+          - "Lab"         = "07-locals-outputs"
+          - "Project"     = "tf-lab07"
+        } -> null
+      - tags_all        = {
+          - "Course"      = "terraform-basics"
+          - "Environment" = "dev"
+          - "Lab"         = "07-locals-outputs"
+          - "ManagedBy"   = "terraform"
+          - "Project"     = "tf-lab07"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "SecureString" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 3 to destroy.
+
+Changes to Outputs:
+  - api_token          = (sensitive value) -> null
+  - dlq_retention_days = 14 -> null
+  - orders_queue_url   = "http://floci:4566/000000000000/tf-lab07-dev-orders" -> null
+  - queues             = {
+      - tf-lab07-dev-orders     = "arn:aws:sqs:us-east-1:000000000000:tf-lab07-dev-orders"
+      - tf-lab07-dev-orders-dlq = "arn:aws:sqs:us-east-1:000000000000:tf-lab07-dev-orders-dlq"
+    } -> null
+  - tags_used          = {
+      - Environment = "dev"
+      - Lab         = "07-locals-outputs"
+      - Project     = "tf-lab07"
+    } -> null
+aws_ssm_parameter.api_token: Destroying... [id=/tf-lab07/api-token]
+aws_sqs_queue.orders: Destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders]
+aws_ssm_parameter.api_token: Destruction complete after 0s
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders, 00m10s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders, 00m20s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders, 00m30s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders, 00m40s elapsed]
+aws_sqs_queue.orders: Destruction complete after 43s
+aws_sqs_queue.orders_dlq: Destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders-dlq]
+aws_sqs_queue.orders_dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders-dlq, 00m10s elapsed]
+aws_sqs_queue.orders_dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders-dlq, 00m20s elapsed]
+aws_sqs_queue.orders_dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders-dlq, 00m30s elapsed]
+aws_sqs_queue.orders_dlq: Still destroying... [id=http://floci:4566/000000000000/tf-lab07-dev-orders-dlq, 00m40s elapsed]
+aws_sqs_queue.orders_dlq: Destruction complete after 42s
+
+Destroy complete! Resources: 3 destroyed.

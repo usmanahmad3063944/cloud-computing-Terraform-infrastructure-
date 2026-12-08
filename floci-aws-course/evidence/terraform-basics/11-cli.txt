@@ -1,0 +1,21 @@
+﻿tf-lab11-app-a	10.11.11.0/24	us-east-1a
+tf-lab11-app-b	10.11.12.0/24	us-east-1b
+tf-lab11-public-a	10.11.1.0/24	us-east-1a
+tf-lab11-db-a	10.11.21.0/24	us-east-1a
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadBucket0",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::tf-lab11-reports/*"
+    },
+    {
+      "Sid": "ReadBucket1",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::tf-lab11-exports/*"
+    }
+  ]
+}

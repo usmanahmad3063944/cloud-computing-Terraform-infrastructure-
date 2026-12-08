@@ -1,0 +1,18 @@
+﻿module.network.aws_network_acl.db: Creating...
+module.network.aws_network_acl.db: Creation complete after 0s [id=acl-8b3da7146d5c3d794]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+db_nacl_id = "acl-8b3da7146d5c3d794"
+nat_gateway_id = "nat-276299547d3d469be"
+subnet_ids = {
+  "app-a" = "subnet-24b29ac1"
+  "app-b" = "subnet-6df7e4b9"
+  "db-a" = "subnet-6d84addf"
+  "db-b" = "subnet-30d69499"
+  "public-a" = "subnet-048c4c85"
+  "public-b" = "subnet-0e9bce4d"
+}
+vpc_id = "vpc-5c8065c9"

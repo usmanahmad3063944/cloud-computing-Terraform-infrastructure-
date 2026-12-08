@@ -1,0 +1,8 @@
+﻿aws ssm send-command --document-name AWS-RunShellScript --instance-ids i-0d46567a258a04676 ...
+aws ssm get-command-invocation --command-id 1289c5f6-b969-4494-9b3f-0a9dcb205fb7 --instance-id i-0d46567a258a04676
+Status: Success
+Hello from the todo EC2 lab. User data ran at Sat Nov 28 21:47:02 UTC 2026.
+HTTPS out (443) to the internet:   ALLOWED
+HTTP  out (80)  to the internet:   ALLOWED
+Postgres to db.todo.local:5432:    BLOCKED
+

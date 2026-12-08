@@ -1,0 +1,20 @@
+
+Error: Error acquiring the state lock
+
+Error message: operation error S3: PutObject, https response error
+StatusCode: 412, RequestID: 8b0b70b1-e35c-4b9b-8102-388a92fd67db, HostID:
+8b0b70b1-e35c-4b9b-8102-388a92fd67db, api error PreconditionFailed: At least
+one of the pre-conditions you specified did not hold
+Lock Info:
+  ID:        11111111-2222-3333-4444-555555555555
+  Path:      floci-course-tfstate/envs/local/terraform.tfstate
+  Operation: OperationTypeApply
+  Who:       teammate@other-laptop
+  Version:   1.17.2
+  Created:   2026-11-26 16:30:00 +0000 UTC
+  Info:      
+
+
+Terraform acquires a state lock to protect the state from being written
+by multiple users at the same time. Please resolve the issue above and try
+again. For most commands, you can disable locking with the "-lock=false"

@@ -1,0 +1,1 @@
+{"commands":["curl -s -m 5 -o /dev/null -w 'web via bridge IP http=%{http_code}\n' http://172.17.0.2/ || echo 'BLOCKED: no answer within 5s'"]}

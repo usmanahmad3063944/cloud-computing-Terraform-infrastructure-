@@ -1,0 +1,26 @@
+﻿aws_s3_bucket.smoke_test: Refreshing state... [id=step03-terraform-smoke-test]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # aws_s3_bucket.smoke_test has changed
+  ~ resource "aws_s3_bucket" "smoke_test" {
+        id                          = "step03-terraform-smoke-test"
+      + tags                        = {}
+        # (15 unchanged attributes hidden)
+
+        # (3 unchanged blocks hidden)
+    }
+
+
+This is a refresh-only plan, so Terraform will not take any actions to undo
+these. If you were expecting these changes then you can apply this plan to
+record the updated values in the Terraform state without changing any remote
+objects.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

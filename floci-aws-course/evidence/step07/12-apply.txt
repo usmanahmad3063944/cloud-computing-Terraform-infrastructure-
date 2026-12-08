@@ -1,0 +1,27 @@
+﻿module.storage.aws_s3_bucket.attachments: Creating...
+module.storage.aws_s3_bucket.attachments: Creation complete after 0s [id=todo-attachments]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Creating...
+module.storage.aws_s3_bucket_public_access_block.attachments: Creating...
+module.storage.aws_s3_bucket_versioning.attachments: Creating...
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Creating...
+module.storage.aws_s3_bucket_public_access_block.attachments: Creation complete after 0s [id=todo-attachments]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Creation complete after 0s [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Creation complete after 0s [id=todo-attachments]
+module.storage.aws_s3_bucket_versioning.attachments: Creation complete after 1s [id=todo-attachments]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+attachments_bucket = "todo-attachments"
+db_nacl_id = "acl-8b3da7146d5c3d794"
+nat_gateway_id = "nat-276299547d3d469be"
+subnet_ids = {
+  "app-a" = "subnet-24b29ac1"
+  "app-b" = "subnet-6df7e4b9"
+  "db-a" = "subnet-6d84addf"
+  "db-b" = "subnet-30d69499"
+  "public-a" = "subnet-048c4c85"
+  "public-b" = "subnet-0e9bce4d"
+}
+vpc_id = "vpc-5c8065c9"

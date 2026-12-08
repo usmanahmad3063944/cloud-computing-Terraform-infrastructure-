@@ -1,0 +1,6 @@
+﻿
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+
+=== Rule restored (default)
+todo-sg-backend -> db.todo.local:5432            expected ALLOW got ALLOW (4 allowed / 0 blocked) PASS

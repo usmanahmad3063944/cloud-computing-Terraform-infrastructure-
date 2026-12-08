@@ -1,0 +1,2565 @@
+﻿module.frontend.aws_cloudwatch_log_group.frontend: Refreshing state... [id=/todo/frontend]
+module.frontend.data.aws_region.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.cluster.aws_ecs_cluster.this: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:cluster/todo]
+module.backend.aws_cloudwatch_log_group.backend: Refreshing state... [id=/todo/backend]
+module.registry.aws_ecr_repository.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.registry.aws_ecr_repository.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.database.data.aws_region.current: Reading...
+module.security.data.aws_region.current: Reading...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.database.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.frontend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.database.aws_cloudwatch_log_group.db: Refreshing state... [id=/todo/db]
+module.database.aws_efs_file_system.db: Refreshing state... [id=fs-2c1ce8a6686f4b629]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.security.data.aws_caller_identity.current: Reading...
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.backend.data.aws_region.current: Reading...
+module.backend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.database.aws_ssm_parameter.db_password: Refreshing state... [id=/todo/db/password]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.backend.aws_ssm_parameter.jwt_secret: Refreshing state... [id=/todo/backend/jwt-secret]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.registry.aws_ecr_lifecycle_policy.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-4a24f0bb]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-4813db51]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-7deea5d0]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-31de741c]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-049d68a5]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.cluster.aws_service_discovery_private_dns_namespace.this: Refreshing state... [id=ns-k4m3ig5lq81zh2fs7sm6]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-82d77538e7735cc5f]
+module.security.aws_security_group.backend: Refreshing state... [id=sg-010dc998d2f01b4e6]
+module.security.aws_security_group.db: Refreshing state... [id=sg-d385cfbbc18f4a18e]
+module.loadbalancer.aws_lb_target_group.this["frontend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f]
+module.loadbalancer.aws_lb_target_group.this["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6]
+module.security.aws_security_group.frontend: Refreshing state... [id=sg-c4df031e003eec1bb]
+module.security.aws_security_group.efs: Refreshing state... [id=sg-f96582fc77072a76c]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+module.frontend.aws_ecs_task_definition.frontend: Refreshing state... [id=todo-frontend]
+module.database.aws_ecs_task_definition.db: Refreshing state... [id=todo-db]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-c3e41947cb4e6a01f]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-b53ad46796dd84eb4]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Refreshing state... [id=sgr-7a03ffebfa00aa798]
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Refreshing state... [id=sgr-421ac6aaec6ea888c]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Refreshing state... [id=sgr-46a8734ebc67c68ed]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Refreshing state... [id=sgr-971cd1a924551d144]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Refreshing state... [id=sgr-41e154a929fb26bc6]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Refreshing state... [id=sgr-2fcfa9d30608ef0be]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Refreshing state... [id=sgr-ac844e739dd0e6f6a]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Refreshing state... [id=sgr-b2882fa8c49703be8]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Refreshing state... [id=sgr-076d87d85c54ee0be]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Refreshing state... [id=sgr-15adfa6e9c94f8853]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-8ec399f3]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c1343ab9]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-e224be52eb70d0958]
+module.database.aws_efs_mount_target.db["subnet-7deea5d0"]: Refreshing state... [id=fsmt-0dba3d26957949368]
+module.database.aws_efs_mount_target.db["subnet-31de741c"]: Refreshing state... [id=fsmt-375f4091e0e04876b]
+module.loadbalancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63]
+module.database.aws_service_discovery_service.db: Refreshing state... [id=srv-oaeoqmkzsafl6jlhsrua]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-db61dc02]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-8de771b3]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-e1acedf0]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-482ce708]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d1d500c]
+module.backend.aws_ecs_task_definition.backend: Refreshing state... [id=todo-backend]
+module.database.aws_ecs_service.db: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.loadbalancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f]
+module.loadbalancer.aws_lb_listener_rule.path["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener-rule/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f/9769d3c4f2c74041]
+module.frontend.aws_ecs_service.frontend: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.backend.aws_ecs_service.backend: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.backend.aws_cloudwatch_log_group.backend will be destroyed
+  - resource "aws_cloudwatch_log_group" "backend" {
+      - arn                         = "arn:aws:logs:us-east-1:000000000000:log-group:/todo/backend" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/todo/backend" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/todo/backend" -> null
+      - region                      = "us-east-1" -> null
+      - retention_in_days           = 7 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {
+          - "Name" = "/todo/backend"
+        } -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "/todo/backend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.backend.aws_ecs_service.backend will be destroyed
+  - resource "aws_ecs_service" "backend" {
+      - arn                                = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-1:000000000000:cluster/todo" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 60 -> null
+      - id                                 = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "todo-backend" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "us-east-1" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {
+          - "Name" = "todo-backend"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-backend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-backend:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = true -> null
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "backend" -> null
+          - container_port   = 8000 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-010dc998d2f01b4e6",
+            ] -> null
+          - subnets          = [
+              - "subnet-049d68a5",
+              - "subnet-4813db51",
+            ] -> null
+        }
+    }
+
+  # module.backend.aws_ecs_task_definition.backend will be destroyed
+  - resource "aws_ecs_task_definition" "backend" {
+      - arn                      = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-backend:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-backend" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment      = [
+                      - {
+                          - name  = "AWS_ENDPOINT_URL"
+                          - value = "http://floci:4566"
+                        },
+                      - {
+                          - name  = "AWS_REGION"
+                          - value = "us-east-1"
+                        },
+                      - {
+                          - name  = "COOKIE_SECURE"
+                          - value = "false"
+                        },
+                      - {
+                          - name  = "DB_HOST"
+                          - value = "db.todo.local"
+                        },
+                      - {
+                          - name  = "DB_NAME"
+                          - value = "todo"
+                        },
+                      - {
+                          - name  = "DB_USER"
+                          - value = "todo"
+                        },
+                      - {
+                          - name  = "S3_BUCKET"
+                          - value = "todo-attachments"
+                        },
+                      - {
+                          - name  = "S3_FORCE_PATH_STYLE"
+                          - value = "true"
+                        },
+                    ]
+                  - essential        = true
+                  - image            = "localhost:4566/000000000000/us-east-1/todo-backend:1.0.0"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/todo/backend"
+                          - awslogs-region        = "us-east-1"
+                          - awslogs-stream-prefix = "backend"
+                        }
+                    }
+                  - name             = "backend"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 8000
+                          - hostPort      = 0
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - secrets          = [
+                      - {
+                          - name      = "DB_PASSWORD"
+                          - valueFrom = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+                        },
+                      - {
+                          - name      = "JWT_SECRET"
+                          - valueFrom = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/backend/jwt-secret"
+                        },
+                    ]
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::000000000000:role/todo-ecs-task-execution" -> null
+      - family                   = "todo-backend" -> null
+      - id                       = "todo-backend" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "us-east-1" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {
+          - "Name" = "todo-backend"
+        } -> null
+      - tags_all                 = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-backend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::000000000000:role/todo-backend-task" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.backend.aws_ssm_parameter.jwt_secret will be destroyed
+  - resource "aws_ssm_parameter" "jwt_secret" {
+      - arn              = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/backend/jwt-secret" -> null
+      - data_type        = "text" -> null
+      - description      = "Signs the login tokens of the todo backend" -> null
+      - has_value_wo     = true -> null
+      - id               = "/todo/backend/jwt-secret" -> null
+      - key_id           = "alias/aws/ssm" -> null
+      - name             = "/todo/backend/jwt-secret" -> null
+      - region           = "us-east-1" -> null
+      - tags             = {
+          - "Name" = "/todo/backend/jwt-secret"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "/todo/backend/jwt-secret"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - tier             = "Standard" -> null
+      - type             = "SecureString" -> null
+      - value_wo         = (write-only attribute) -> null
+      - value_wo_version = 1 -> null
+      - version          = 1 -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.cluster.aws_ecs_cluster.this will be destroyed
+  - resource "aws_ecs_cluster" "this" {
+      - arn      = "arn:aws:ecs:us-east-1:000000000000:cluster/todo" -> null
+      - id       = "arn:aws:ecs:us-east-1:000000000000:cluster/todo" -> null
+      - name     = "todo" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "todo"
+        } -> null
+      - tags_all = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo"
+          - "Project"   = "floci-aws-course"
+        } -> null
+    }
+
+  # module.cluster.aws_service_discovery_private_dns_namespace.this will be destroyed
+  - resource "aws_service_discovery_private_dns_namespace" "this" {
+      - arn         = "arn:aws:servicediscovery:us-east-1:000000000000:namespace/ns-k4m3ig5lq81zh2fs7sm6" -> null
+      - description = "Service discovery for the todo app" -> null
+      - hosted_zone = "ZEUN2IJ991OYD0U" -> null
+      - id          = "ns-k4m3ig5lq81zh2fs7sm6" -> null
+      - name        = "todo.local" -> null
+      - region      = "us-east-1" -> null
+      - tags        = {
+          - "Name" = "todo.local"
+        } -> null
+      - tags_all    = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo.local"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc         = "vpc-d3477781" -> null
+    }
+
+  # module.database.aws_cloudwatch_log_group.db will be destroyed
+  - resource "aws_cloudwatch_log_group" "db" {
+      - arn                         = "arn:aws:logs:us-east-1:000000000000:log-group:/todo/db" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/todo/db" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/todo/db" -> null
+      - region                      = "us-east-1" -> null
+      - retention_in_days           = 7 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {
+          - "Name" = "/todo/db"
+        } -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "/todo/db"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.database.aws_ecs_service.db will be destroyed
+  - resource "aws_ecs_service" "db" {
+      - arn                                = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-1:000000000000:cluster/todo" -> null
+      - deployment_maximum_percent         = 100 -> null
+      - deployment_minimum_healthy_percent = 0 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - id                                 = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "todo-db" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "us-east-1" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {
+          - "Name" = "todo-db"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-db"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-db:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = true -> null
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-d385cfbbc18f4a18e",
+            ] -> null
+          - subnets          = [
+              - "subnet-31de741c",
+              - "subnet-7deea5d0",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:us-east-1:000000000000:service/srv-oaeoqmkzsafl6jlhsrua" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.database.aws_ecs_task_definition.db will be destroyed
+  - resource "aws_ecs_task_definition" "db" {
+      - arn                      = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-db:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-db" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment      = [
+                      - {
+                          - name  = "PGDATA"
+                          - value = "/var/lib/postgresql/data/pgdata"
+                        },
+                      - {
+                          - name  = "POSTGRES_DB"
+                          - value = "todo"
+                        },
+                      - {
+                          - name  = "POSTGRES_USER"
+                          - value = "todo"
+                        },
+                    ]
+                  - essential        = true
+                  - healthCheck      = {
+                      - command     = [
+                          - "CMD-SHELL",
+                          - "pg_isready -U todo -d todo",
+                        ]
+                      - interval    = 10
+                      - retries     = 5
+                      - startPeriod = 20
+                      - timeout     = 5
+                    }
+                  - image            = "public.ecr.aws/docker/library/postgres:17.12-alpine"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/todo/db"
+                          - awslogs-region        = "us-east-1"
+                          - awslogs-stream-prefix = "db"
+                        }
+                    }
+                  - mountPoints      = [
+                      - {
+                          - containerPath = "/var/lib/postgresql/data"
+                          - sourceVolume  = "pgdata"
+                        },
+                    ]
+                  - name             = "db"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 5432
+                          - hostPort      = 0
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - secrets          = [
+                      - {
+                          - name      = "POSTGRES_PASSWORD"
+                          - valueFrom = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+                        },
+                    ]
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::000000000000:role/todo-ecs-task-execution" -> null
+      - family                   = "todo-db" -> null
+      - id                       = "todo-db" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "us-east-1" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {
+          - "Name" = "todo-db"
+        } -> null
+      - tags_all                 = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-db"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - track_latest             = false -> null
+        # (3 unchanged attributes hidden)
+
+      - volume {
+          - configure_at_launch = false -> null
+          - name                = "pgdata" -> null
+            # (1 unchanged attribute hidden)
+
+          - efs_volume_configuration {
+              - file_system_id          = "fs-2c1ce8a6686f4b629" -> null
+              - root_directory          = "/" -> null
+              - transit_encryption      = "ENABLED" -> null
+              - transit_encryption_port = 0 -> null
+            }
+        }
+    }
+
+  # module.database.aws_efs_file_system.db will be destroyed
+  - resource "aws_efs_file_system" "db" {
+      - arn                             = "arn:aws:elasticfilesystem:us-east-1:000000000000:file-system/fs-2c1ce8a6686f4b629" -> null
+      - creation_token                  = "todo-db" -> null
+      - dns_name                        = "fs-2c1ce8a6686f4b629.efs.us-east-1.amazonaws.com" -> null
+      - encrypted                       = true -> null
+      - id                              = "fs-2c1ce8a6686f4b629" -> null
+      - name                            = "todo-db-data" -> null
+      - number_of_mount_targets         = 2 -> null
+      - owner_id                        = "000000000000" -> null
+      - performance_mode                = "generalPurpose" -> null
+      - provisioned_throughput_in_mibps = 0 -> null
+      - region                          = "us-east-1" -> null
+      - size_in_bytes                   = [
+          - {
+              - value             = 0
+              - value_in_ia       = 0
+              - value_in_standard = 0
+            },
+        ] -> null
+      - tags                            = {
+          - "Name" = "todo-db-data"
+        } -> null
+      - tags_all                        = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-db-data"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - throughput_mode                 = "bursting" -> null
+        # (3 unchanged attributes hidden)
+
+      - protection {
+          - replication_overwrite = "ENABLED" -> null
+        }
+    }
+
+  # module.database.aws_efs_mount_target.db["subnet-31de741c"] will be destroyed
+  - resource "aws_efs_mount_target" "db" {
+      - availability_zone_id   = "use1-az1" -> null
+      - availability_zone_name = "us-east-1a" -> null
+      - dns_name               = "fs-2c1ce8a6686f4b629.efs.us-east-1.amazonaws.com" -> null
+      - file_system_arn        = "arn:aws:elasticfilesystem:us-east-1:000000000000:file-system/fs-2c1ce8a6686f4b629" -> null
+      - file_system_id         = "fs-2c1ce8a6686f4b629" -> null
+      - id                     = "fsmt-375f4091e0e04876b" -> null
+      - ip_address             = "10.0.0.10" -> null
+      - ip_address_type        = "IPV4_ONLY" -> null
+      - mount_target_dns_name  = "us-east-1a.fs-2c1ce8a6686f4b629.efs.us-east-1.amazonaws.com" -> null
+      - network_interface_id   = "eni-46f1b98fb6084d7a8" -> null
+      - region                 = "us-east-1" -> null
+      - security_groups        = [
+          - "sg-f96582fc77072a76c",
+        ] -> null
+      - subnet_id              = "subnet-31de741c" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.database.aws_efs_mount_target.db["subnet-7deea5d0"] will be destroyed
+  - resource "aws_efs_mount_target" "db" {
+      - availability_zone_id   = "use1-az1" -> null
+      - availability_zone_name = "us-east-1a" -> null
+      - dns_name               = "fs-2c1ce8a6686f4b629.efs.us-east-1.amazonaws.com" -> null
+      - file_system_arn        = "arn:aws:elasticfilesystem:us-east-1:000000000000:file-system/fs-2c1ce8a6686f4b629" -> null
+      - file_system_id         = "fs-2c1ce8a6686f4b629" -> null
+      - id                     = "fsmt-0dba3d26957949368" -> null
+      - ip_address             = "10.0.0.10" -> null
+      - ip_address_type        = "IPV4_ONLY" -> null
+      - mount_target_dns_name  = "us-east-1a.fs-2c1ce8a6686f4b629.efs.us-east-1.amazonaws.com" -> null
+      - network_interface_id   = "eni-2e599015c99b4ef49" -> null
+      - region                 = "us-east-1" -> null
+      - security_groups        = [
+          - "sg-f96582fc77072a76c",
+        ] -> null
+      - subnet_id              = "subnet-7deea5d0" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.database.aws_service_discovery_service.db will be destroyed
+  - resource "aws_service_discovery_service" "db" {
+      - arn           = "arn:aws:servicediscovery:us-east-1:000000000000:service/srv-oaeoqmkzsafl6jlhsrua" -> null
+      - force_destroy = false -> null
+      - id            = "srv-oaeoqmkzsafl6jlhsrua" -> null
+      - name          = "db" -> null
+      - namespace_id  = "ns-k4m3ig5lq81zh2fs7sm6" -> null
+      - region        = "us-east-1" -> null
+      - tags          = {
+          - "Name" = "db"
+        } -> null
+      - tags_all      = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "db"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-k4m3ig5lq81zh2fs7sm6" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # module.database.aws_ssm_parameter.db_password will be destroyed
+  - resource "aws_ssm_parameter" "db_password" {
+      - arn              = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password" -> null
+      - data_type        = "text" -> null
+      - description      = "Postgres password for the todo user" -> null
+      - has_value_wo     = true -> null
+      - id               = "/todo/db/password" -> null
+      - key_id           = "alias/aws/ssm" -> null
+      - name             = "/todo/db/password" -> null
+      - region           = "us-east-1" -> null
+      - tags             = {
+          - "Name" = "/todo/db/password"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "/todo/db/password"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - tier             = "Standard" -> null
+      - type             = "SecureString" -> null
+      - value_wo         = (write-only attribute) -> null
+      - value_wo_version = 1 -> null
+      - version          = 1 -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.frontend.aws_cloudwatch_log_group.frontend will be destroyed
+  - resource "aws_cloudwatch_log_group" "frontend" {
+      - arn                         = "arn:aws:logs:us-east-1:000000000000:log-group:/todo/frontend" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/todo/frontend" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/todo/frontend" -> null
+      - region                      = "us-east-1" -> null
+      - retention_in_days           = 7 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {
+          - "Name" = "/todo/frontend"
+        } -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "/todo/frontend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.frontend.aws_ecs_service.frontend will be destroyed
+  - resource "aws_ecs_service" "frontend" {
+      - arn                                = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:us-east-1:000000000000:cluster/todo" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - id                                 = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "todo-frontend" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "us-east-1" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {
+          - "Name" = "todo-frontend"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-frontend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-frontend:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = true -> null
+
+      - deployment_circuit_breaker {
+          - enable   = true -> null
+          - rollback = true -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "frontend" -> null
+          - container_port   = 80 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-c4df031e003eec1bb",
+            ] -> null
+          - subnets          = [
+              - "subnet-049d68a5",
+              - "subnet-4813db51",
+            ] -> null
+        }
+    }
+
+  # module.frontend.aws_ecs_task_definition.frontend will be destroyed
+  - resource "aws_ecs_task_definition" "frontend" {
+      - arn                      = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-frontend:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-frontend" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - essential        = true
+                  - image            = "localhost:4566/000000000000/us-east-1/todo-frontend:1.0.0"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/todo/frontend"
+                          - awslogs-region        = "us-east-1"
+                          - awslogs-stream-prefix = "frontend"
+                        }
+                    }
+                  - name             = "frontend"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 80
+                          - hostPort      = 0
+                          - protocol      = "tcp"
+                        },
+                    ]
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::000000000000:role/todo-ecs-task-execution" -> null
+      - family                   = "todo-frontend" -> null
+      - id                       = "todo-frontend" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "us-east-1" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {
+          - "Name" = "todo-frontend"
+        } -> null
+      - tags_all                 = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-frontend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - track_latest             = false -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.loadbalancer.aws_lb.this will be destroyed
+  - resource "aws_lb" "this" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63" -> null
+      - arn_suffix                                                   = "app/todo-alb/c5ad5751de364d63" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "todo-alb-c5ad5751de364d63.elb.floci" -> null
+      - drop_invalid_header_fields                                   = true -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "todo-alb" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "us-east-1" -> null
+      - security_groups                                              = [
+          - "sg-82d77538e7735cc5f",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-4a24f0bb",
+          - "subnet-7bfa7d55",
+        ] -> null
+      - tags                                                         = {
+          - "Name" = "todo-alb"
+        } -> null
+      - tags_all                                                     = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-alb"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id                                                       = "vpc-d3477781" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
+        # (4 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-4a24f0bb" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-7bfa7d55" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # module.loadbalancer.aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn               = "arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f" -> null
+      - id                = "arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f" -> null
+      - load_balancer_arn = "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63" -> null
+      - port              = 80 -> null
+      - protocol          = "HTTP" -> null
+      - region            = "us-east-1" -> null
+      - tags              = {
+          - "Name" = "todo-http"
+        } -> null
+      - tags_all          = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-http"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # module.loadbalancer.aws_lb_listener_rule.path["backend"] will be destroyed
+  - resource "aws_lb_listener_rule" "path" {
+      - arn          = "arn:aws:elasticloadbalancing:us-east-1:000000000000:listener-rule/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f/9769d3c4f2c74041" -> null
+      - id           = "arn:aws:elasticloadbalancing:us-east-1:000000000000:listener-rule/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f/9769d3c4f2c74041" -> null
+      - listener_arn = "arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f" -> null
+      - priority     = 1 -> null
+      - region       = "us-east-1" -> null
+      - tags         = {
+          - "Name" = "todo-rule-backend"
+        } -> null
+      - tags_all     = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-rule-backend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+
+      - action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6" -> null
+          - type             = "forward" -> null
+        }
+
+      - condition {
+          - path_pattern {
+              - regex_values = [] -> null
+              - values       = [
+                  - "/api/*",
+                ] -> null
+            }
+        }
+    }
+
+  # module.loadbalancer.aws_lb_target_group.this["backend"] will be destroyed
+  - resource "aws_lb_target_group" "this" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6" -> null
+      - arn_suffix                         = "targetgroup/todo-tg-backend/1cbc9bb4391f40b6" -> null
+      - deregistration_delay               = "10" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "todo-tg-backend" -> null
+      - port                               = 8000 -> null
+      - protocol                           = "HTTP" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "us-east-1" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Name" = "todo-tg-backend"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-tg-backend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-d3477781" -> null
+        # (2 unchanged attributes hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 10 -> null
+          - matcher             = "200" -> null
+          - path                = "/api/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {}
+          - unhealthy_state_routing {}
+        }
+
+      - target_health_state {}
+    }
+
+  # module.loadbalancer.aws_lb_target_group.this["frontend"] will be destroyed
+  - resource "aws_lb_target_group" "this" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f" -> null
+      - arn_suffix                         = "targetgroup/todo-tg-frontend/c15920b133a7483f" -> null
+      - deregistration_delay               = "10" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "todo-tg-frontend" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "us-east-1" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {
+          - "Name" = "todo-tg-frontend"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-tg-frontend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-d3477781" -> null
+        # (2 unchanged attributes hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 10 -> null
+          - matcher             = "200" -> null
+          - path                = "/healthz" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 3 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {}
+          - unhealthy_state_routing {}
+        }
+
+      - target_health_state {}
+    }
+
+  # module.network.aws_eip.nat will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-258f58920325148e4" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:000000000000:elastic-ip/eipalloc-258f58920325148e4" -> null
+      - association_id           = "eipassoc-f39ccd8b3085a67f1" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-258f58920325148e4" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-b92a5724ffcb34aa9" -> null
+      - private_dns              = "ip-10-0-1-10.ec2.internal" -> null
+      - private_ip               = "10.0.1.10" -> null
+      - public_dns               = "ec2-203-0-113-1.compute-1.amazonaws.com" -> null
+      - public_ip                = "203.0.113.1" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "us-east-1" -> null
+      - tags                     = {
+          - "Name" = "todo-nat-eip"
+        } -> null
+      - tags_all                 = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-nat-eip"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:000000000000:internet-gateway/igw-30e2c85f" -> null
+      - id       = "igw-30e2c85f" -> null
+      - owner_id = "000000000000" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "todo-igw"
+        } -> null
+      - tags_all = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-igw"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id   = "vpc-d3477781" -> null
+    }
+
+  # module.network.aws_nat_gateway.this will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-258f58920325148e4" -> null
+      - association_id                     = "eipassoc-f39ccd8b3085a67f1" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-e224be52eb70d0958" -> null
+      - network_interface_id               = "eni-b92a5724ffcb34aa9" -> null
+      - private_ip                         = "10.0.1.10" -> null
+      - public_ip                          = "203.0.113.1" -> null
+      - region                             = "us-east-1" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-4a24f0bb" -> null
+      - tags                               = {
+          - "Name" = "todo-nat"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-nat"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id                             = "vpc-d3477781" -> null
+    }
+
+  # module.network.aws_network_acl.db will be destroyed
+  - resource "aws_network_acl" "db" {
+      - arn        = "arn:aws:ec2:us-east-1:000000000000:network-acl/acl-b53ad46796dd84eb4" -> null
+      - egress     = [
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.0.11.0/24"
+              - from_port       = 1024
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 100
+              - to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.0.12.0/24"
+              - from_port       = 1024
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 101
+              - to_port         = 65535
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id         = "acl-b53ad46796dd84eb4" -> null
+      - ingress    = [
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.0.11.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 100
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - action          = "allow"
+              - cidr_block      = "10.0.12.0/24"
+              - from_port       = 5432
+              - icmp_code       = 0
+              - icmp_type       = 0
+              - protocol        = "6"
+              - rule_no         = 101
+              - to_port         = 5432
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - owner_id   = "000000000000" -> null
+      - region     = "us-east-1" -> null
+      - subnet_ids = [
+          - "subnet-31de741c",
+          - "subnet-7deea5d0",
+        ] -> null
+      - tags       = {
+          - "Name" = "todo-nacl-db"
+        } -> null
+      - tags_all   = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-nacl-db"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id     = "vpc-d3477781" -> null
+    }
+
+  # module.network.aws_route_table.private will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:000000000000:route-table/rtb-db61dc02" -> null
+      - id               = "rtb-db61dc02" -> null
+      - owner_id         = "000000000000" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-e224be52eb70d0958"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "todo-rt-private"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-rt-private"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id           = "vpc-d3477781" -> null
+    }
+
+  # module.network.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:000000000000:route-table/rtb-ab1e19ce" -> null
+      - id               = "rtb-ab1e19ce" -> null
+      - owner_id         = "000000000000" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-30e2c85f"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "todo-rt-public"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-rt-public"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id           = "vpc-d3477781" -> null
+    }
+
+  # module.network.aws_route_table_association.private["app-a"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-e1acedf0" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-db61dc02" -> null
+      - subnet_id      = "subnet-049d68a5" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.private["app-b"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-8de771b3" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-db61dc02" -> null
+      - subnet_id      = "subnet-4813db51" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.private["db-a"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-7d1d500c" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-db61dc02" -> null
+      - subnet_id      = "subnet-31de741c" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.private["db-b"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-482ce708" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-db61dc02" -> null
+      - subnet_id      = "subnet-7deea5d0" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["public-a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-c1343ab9" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-ab1e19ce" -> null
+      - subnet_id      = "subnet-4a24f0bb" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["public-b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-8ec399f3" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-ab1e19ce" -> null
+      - subnet_id      = "subnet-7bfa7d55" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_subnet.this["app-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-049d68a5" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-049d68a5" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-app-a"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-app-a"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "app"
+        } -> null
+      - vpc_id                                         = "vpc-d3477781" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["app-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-4813db51" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-4813db51" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-app-b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-app-b"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "app"
+        } -> null
+      - vpc_id                                         = "vpc-d3477781" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["db-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-31de741c" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-31de741c" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-db-a"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-db-a"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "db"
+        } -> null
+      - vpc_id                                         = "vpc-d3477781" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["db-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-7deea5d0" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.22.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-7deea5d0" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-db-b"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-db-b"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "db"
+        } -> null
+      - vpc_id                                         = "vpc-d3477781" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["public-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-4a24f0bb" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-4a24f0bb" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-public-a"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "public"
+        } -> null
+      - vpc_id                                         = "vpc-d3477781" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["public-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-7bfa7d55" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-7bfa7d55" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-public-b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-public-b"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "public"
+        } -> null
+      - vpc_id                                         = "vpc-d3477781" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-d3477781" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-a5b3431a3e4353d82" -> null
+      - default_route_table_id               = "rtb-c5fadf7364ef2c76f" -> null
+      - default_security_group_id            = "sg-3b0d1870cae7abf0f" -> null
+      - dhcp_options_id                      = "dopt-default" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-d3477781" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-c5fadf7364ef2c76f" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "000000000000" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "todo-vpc"
+        } -> null
+      - tags_all                             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-vpc"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.registry.aws_ecr_lifecycle_policy.this["todo-backend"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "this" {
+      - id          = "todo-backend" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Keep only the 10 newest images"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 10
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - region      = "us-east-1" -> null
+      - registry_id = "000000000000" -> null
+      - repository  = "todo-backend" -> null
+    }
+
+  # module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"] will be destroyed
+  - resource "aws_ecr_lifecycle_policy" "this" {
+      - id          = "todo-frontend" -> null
+      - policy      = jsonencode(
+            {
+              - rules = [
+                  - {
+                      - action       = {
+                          - type = "expire"
+                        }
+                      - description  = "Keep only the 10 newest images"
+                      - rulePriority = 1
+                      - selection    = {
+                          - countNumber = 10
+                          - countType   = "imageCountMoreThan"
+                          - tagStatus   = "any"
+                        }
+                    },
+                ]
+            }
+        ) -> null
+      - region      = "us-east-1" -> null
+      - registry_id = "000000000000" -> null
+      - repository  = "todo-frontend" -> null
+    }
+
+  # module.registry.aws_ecr_repository.this["todo-backend"] will be destroyed
+  - resource "aws_ecr_repository" "this" {
+      - arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/todo-backend" -> null
+      - force_delete         = true -> null
+      - id                   = "todo-backend" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "todo-backend" -> null
+      - region               = "us-east-1" -> null
+      - registry_id          = "000000000000" -> null
+      - repository_url       = "localhost:4566/000000000000/us-east-1/todo-backend" -> null
+      - tags                 = {
+          - "Name" = "todo-backend"
+        } -> null
+      - tags_all             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-backend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # module.registry.aws_ecr_repository.this["todo-frontend"] will be destroyed
+  - resource "aws_ecr_repository" "this" {
+      - arn                  = "arn:aws:ecr:us-east-1:000000000000:repository/todo-frontend" -> null
+      - force_delete         = true -> null
+      - id                   = "todo-frontend" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "todo-frontend" -> null
+      - region               = "us-east-1" -> null
+      - registry_id          = "000000000000" -> null
+      - repository_url       = "localhost:4566/000000000000/us-east-1/todo-frontend" -> null
+      - tags                 = {
+          - "Name" = "todo-frontend"
+        } -> null
+      - tags_all             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-frontend"
+          - "Project"   = "floci-aws-course"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # module.security.aws_iam_role.backend_task will be destroyed
+  - resource "aws_iam_role" "backend_task" {
+      - arn                   = "arn:aws:iam::000000000000:role/todo-backend-task" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::000000000000:root"
+                        }
+                      - Sid       = "LabRoleTesting"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-28T21:20:15Z" -> null
+      - description           = "Used by the todo backend code: attachments in S3, settings in SSM" -> null
+      - force_detach_policies = false -> null
+      - id                    = "todo-backend-task" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "todo-backend-task" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - unique_id             = "AROAAG29Z5PD2QLB8VGQ" -> null
+        # (2 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "backend-least-privilege" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:PutObject",
+                              - "s3:GetObject",
+                              - "s3:DeleteObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::todo-attachments/*"
+                          - Sid      = "AttachmentObjects"
+                        },
+                      - {
+                          - Action   = "s3:ListBucket"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::todo-attachments"
+                          - Sid      = "AttachmentBucketList"
+                        },
+                      - {
+                          - Action   = [
+                              - "ssm:GetParametersByPath",
+                              - "ssm:GetParameters",
+                              - "ssm:GetParameter",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/*"
+                          - Sid      = "ReadAppSettings"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.security.aws_iam_role.task_execution will be destroyed
+  - resource "aws_iam_role" "task_execution" {
+      - arn                   = "arn:aws:iam::000000000000:role/todo-ecs-task-execution" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::000000000000:root"
+                        }
+                      - Sid       = "LabRoleTesting"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-28T21:20:15Z" -> null
+      - description           = "Used by ECS to pull images, write logs and read secrets for todo tasks" -> null
+      - force_detach_policies = false -> null
+      - id                    = "todo-ecs-task-execution" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "todo-ecs-task-execution" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - unique_id             = "AROAHE4RZUPFM3KOWQME" -> null
+        # (2 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "read-app-secrets" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "ssm:GetParameters"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/*"
+                          - Sid      = "ReadAppSecrets"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # module.security.aws_iam_role_policy.backend_task will be destroyed
+  - resource "aws_iam_role_policy" "backend_task" {
+      - id          = "todo-backend-task:backend-least-privilege" -> null
+      - name        = "backend-least-privilege" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:PutObject",
+                          - "s3:GetObject",
+                          - "s3:DeleteObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::todo-attachments/*"
+                      - Sid      = "AttachmentObjects"
+                    },
+                  - {
+                      - Action   = "s3:ListBucket"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::todo-attachments"
+                      - Sid      = "AttachmentBucketList"
+                    },
+                  - {
+                      - Action   = [
+                          - "ssm:GetParametersByPath",
+                          - "ssm:GetParameters",
+                          - "ssm:GetParameter",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/*"
+                      - Sid      = "ReadAppSettings"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "todo-backend-task" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_iam_role_policy.task_execution_secrets will be destroyed
+  - resource "aws_iam_role_policy" "task_execution_secrets" {
+      - id          = "todo-ecs-task-execution:read-app-secrets" -> null
+      - name        = "read-app-secrets" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "ssm:GetParameters"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/*"
+                      - Sid      = "ReadAppSecrets"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "todo-ecs-task-execution" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_iam_role_policy_attachment.task_execution_managed will be destroyed
+  - resource "aws_iam_role_policy_attachment" "task_execution_managed" {
+      - id         = "todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy" -> null
+      - role       = "todo-ecs-task-execution" -> null
+    }
+
+  # module.security.aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-82d77538e7735cc5f" -> null
+      - description            = "Application Load Balancer: HTTP from anywhere" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "All outbound"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-82d77538e7735cc5f" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from anywhere"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "todo-sg-alb" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "todo-sg-alb"
+          - "Tier" = "alb"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-sg-alb"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "alb"
+        } -> null
+      - vpc_id                 = "vpc-d3477781" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.backend will be destroyed
+  - resource "aws_security_group" "backend" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-010dc998d2f01b4e6" -> null
+      - description            = "Backend tasks (FastAPI): port 8000 from the ALB only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "All outbound"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-010dc998d2f01b4e6" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "172.30.0.10/32",
+                ]
+              - description      = "FLOCI ONLY: load balancer inside the Floci container"
+              - from_port        = 8000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 8000
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "API from the ALB"
+              - from_port        = 8000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-82d77538e7735cc5f",
+                ]
+              - self             = false
+              - to_port          = 8000
+            },
+        ] -> null
+      - name                   = "todo-sg-backend" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "todo-sg-backend"
+          - "Tier" = "backend"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-sg-backend"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "backend"
+        } -> null
+      - vpc_id                 = "vpc-d3477781" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-d385cfbbc18f4a18e" -> null
+      - description            = "Database task (Postgres): port 5432 from the backend only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "All outbound"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-d385cfbbc18f4a18e" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Postgres from the backend"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-010dc998d2f01b4e6",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "todo-sg-db" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "todo-sg-db"
+          - "Tier" = "db"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-sg-db"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "db"
+        } -> null
+      - vpc_id                 = "vpc-d3477781" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.efs will be destroyed
+  - resource "aws_security_group" "efs" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-f96582fc77072a76c" -> null
+      - description            = "EFS mount targets: NFS from the database task only" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-f96582fc77072a76c" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "NFS from the database task"
+              - from_port        = 2049
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-d385cfbbc18f4a18e",
+                ]
+              - self             = false
+              - to_port          = 2049
+            },
+        ] -> null
+      - name                   = "todo-sg-efs" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "todo-sg-efs"
+          - "Tier" = "db"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-sg-efs"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "db"
+        } -> null
+      - vpc_id                 = "vpc-d3477781" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_security_group.frontend will be destroyed
+  - resource "aws_security_group" "frontend" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-c4df031e003eec1bb" -> null
+      - description            = "Frontend tasks (nginx + React): HTTP from the ALB only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "All outbound"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-c4df031e003eec1bb" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "172.30.0.10/32",
+                ]
+              - description      = "FLOCI ONLY: load balancer inside the Floci container"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "HTTP from the ALB"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-82d77538e7735cc5f",
+                ]
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "todo-sg-frontend" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "todo-sg-frontend"
+          - "Tier" = "frontend"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-sg-frontend"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "frontend"
+        } -> null
+      - vpc_id                 = "vpc-d3477781" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["alb"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all_out" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-15adfa6e9c94f8853" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "All outbound" -> null
+      - id                     = "sgr-15adfa6e9c94f8853" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-82d77538e7735cc5f" -> null
+      - security_group_rule_id = "sgr-15adfa6e9c94f8853" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["backend"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all_out" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-ac844e739dd0e6f6a" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "All outbound" -> null
+      - id                     = "sgr-ac844e739dd0e6f6a" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-010dc998d2f01b4e6" -> null
+      - security_group_rule_id = "sgr-ac844e739dd0e6f6a" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["db"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all_out" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-b2882fa8c49703be8" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "All outbound" -> null
+      - id                     = "sgr-b2882fa8c49703be8" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-d385cfbbc18f4a18e" -> null
+      - security_group_rule_id = "sgr-b2882fa8c49703be8" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+    }
+
+  # module.security.aws_vpc_security_group_egress_rule.all_out["frontend"] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "all_out" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-076d87d85c54ee0be" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "All outbound" -> null
+      - id                     = "sgr-076d87d85c54ee0be" -> null
+      - ip_protocol            = "-1" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-c4df031e003eec1bb" -> null
+      - security_group_rule_id = "sgr-076d87d85c54ee0be" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.alb_http will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-c3e41947cb4e6a01f" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP from anywhere" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-c3e41947cb4e6a01f" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-82d77538e7735cc5f" -> null
+      - security_group_rule_id = "sgr-c3e41947cb4e6a01f" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.backend_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "backend_from_alb" {
+      - arn                          = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-7a03ffebfa00aa798" -> null
+      - description                  = "API from the ALB" -> null
+      - from_port                    = 8000 -> null
+      - id                           = "sgr-7a03ffebfa00aa798" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-82d77538e7735cc5f" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-010dc998d2f01b4e6" -> null
+      - security_group_rule_id       = "sgr-7a03ffebfa00aa798" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                      = 8000 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_backend" {
+      - arn                          = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-421ac6aaec6ea888c" -> null
+      - description                  = "Postgres from the backend" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-421ac6aaec6ea888c" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-010dc998d2f01b4e6" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-d385cfbbc18f4a18e" -> null
+      - security_group_rule_id       = "sgr-421ac6aaec6ea888c" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.efs_from_db will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "efs_from_db" {
+      - arn                          = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-46a8734ebc67c68ed" -> null
+      - description                  = "NFS from the database task" -> null
+      - from_port                    = 2049 -> null
+      - id                           = "sgr-46a8734ebc67c68ed" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-d385cfbbc18f4a18e" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-f96582fc77072a76c" -> null
+      - security_group_rule_id       = "sgr-46a8734ebc67c68ed" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                      = 2049 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "floci_alb_to_tier" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-2fcfa9d30608ef0be" -> null
+      - cidr_ipv4              = "172.30.0.10/32" -> null
+      - description            = "FLOCI ONLY: load balancer inside the Floci container" -> null
+      - from_port              = 8000 -> null
+      - id                     = "sgr-2fcfa9d30608ef0be" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-010dc998d2f01b4e6" -> null
+      - security_group_rule_id = "sgr-2fcfa9d30608ef0be" -> null
+      - tags                   = {
+          - "FlociOnly" = "true"
+        } -> null
+      - tags_all               = {
+          - "FlociOnly" = "true"
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                = 8000 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "floci_alb_to_tier" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-41e154a929fb26bc6" -> null
+      - cidr_ipv4              = "172.30.0.10/32" -> null
+      - description            = "FLOCI ONLY: load balancer inside the Floci container" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-41e154a929fb26bc6" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-c4df031e003eec1bb" -> null
+      - security_group_rule_id = "sgr-41e154a929fb26bc6" -> null
+      - tags                   = {
+          - "FlociOnly" = "true"
+        } -> null
+      - tags_all               = {
+          - "FlociOnly" = "true"
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "frontend_from_alb" {
+      - arn                          = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-971cd1a924551d144" -> null
+      - description                  = "HTTP from the ALB" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-971cd1a924551d144" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-82d77538e7735cc5f" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-c4df031e003eec1bb" -> null
+      - security_group_rule_id       = "sgr-971cd1a924551d144" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # module.storage.aws_s3_bucket.attachments will be destroyed
+  - resource "aws_s3_bucket" "attachments" {
+      - arn                         = "arn:aws:s3:::todo-attachments" -> null
+      - bucket                      = "todo-attachments" -> null
+      - bucket_domain_name          = "todo-attachments.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "us-east-1" -> null
+      - bucket_regional_domain_name = "todo-attachments.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "todo-attachments" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {
+          - "Name"    = "todo-attachments"
+          - "Purpose" = "todo-attachments"
+        } -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-attachments"
+          - "Project"   = "floci-aws-course"
+          - "Purpose"   = "todo-attachments"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "f7b11509f4d675c3c44f0dd37ca830bb02e8cfa58f04c46283c4bfcbdce1ff45" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # module.storage.aws_s3_bucket_ownership_controls.attachments will be destroyed
+  - resource "aws_s3_bucket_ownership_controls" "attachments" {
+      - bucket = "todo-attachments" -> null
+      - id     = "todo-attachments" -> null
+      - region = "us-east-1" -> null
+
+      - rule {
+          - object_ownership = "BucketOwnerEnforced" -> null
+        }
+    }
+
+  # module.storage.aws_s3_bucket_public_access_block.attachments will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "attachments" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "todo-attachments" -> null
+      - id                      = "todo-attachments" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "attachments" {
+      - bucket                = "todo-attachments" -> null
+      - id                    = "todo-attachments" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [] -> null
+          - bucket_key_enabled       = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.storage.aws_s3_bucket_versioning.attachments will be destroyed
+  - resource "aws_s3_bucket_versioning" "attachments" {
+      - bucket                = "todo-attachments" -> null
+      - id                    = "todo-attachments" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+Plan: 0 to add, 0 to change, 71 to destroy.
+
+Changes to Outputs:
+  - alb_dns_name              = "todo-alb-c5ad5751de364d63.elb.floci" -> null
+  - app_url                   = "http://localhost:8080" -> null
+  - attachments_bucket        = "todo-attachments" -> null
+  - backend_task_role_arn     = "arn:aws:iam::000000000000:role/todo-backend-task" -> null
+  - db_efs_id                 = "fs-2c1ce8a6686f4b629" -> null
+  - db_host                   = "db.todo.local" -> null
+  - db_nacl_id                = "acl-b53ad46796dd84eb4" -> null
+  - db_password_parameter_arn = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password" -> null
+  - ecr_repository_urls       = {
+      - todo-backend  = "localhost:4566/000000000000/us-east-1/todo-backend"
+      - todo-frontend = "localhost:4566/000000000000/us-east-1/todo-frontend"
+    } -> null
+  - ecs_cluster_name          = "todo" -> null
+  - nat_gateway_id            = "nat-e224be52eb70d0958" -> null
+  - security_group_ids        = {
+      - alb      = "sg-82d77538e7735cc5f"
+      - backend  = "sg-010dc998d2f01b4e6"
+      - db       = "sg-d385cfbbc18f4a18e"
+      - efs      = "sg-f96582fc77072a76c"
+      - frontend = "sg-c4df031e003eec1bb"
+    } -> null
+  - subnet_ids                = {
+      - app-a    = "subnet-049d68a5"
+      - app-b    = "subnet-4813db51"
+      - db-a     = "subnet-31de741c"
+      - db-b     = "subnet-7deea5d0"
+      - public-a = "subnet-4a24f0bb"
+      - public-b = "subnet-7bfa7d55"
+    } -> null
+  - task_execution_role_arn   = "arn:aws:iam::000000000000:role/todo-ecs-task-execution" -> null
+  - vpc_id                    = "vpc-d3477781" -> null
+module.network.aws_route_table_association.private["db-b"]: Destroying... [id=rtbassoc-482ce708]
+module.network.aws_route_table_association.private["app-a"]: Destroying... [id=rtbassoc-e1acedf0]
+module.network.aws_route_table_association.public["public-b"]: Destroying... [id=rtbassoc-8ec399f3]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Destroying... [id=todo-attachments]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Destroying... [id=sgr-46a8734ebc67c68ed]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Destroying... [id=sgr-15adfa6e9c94f8853]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Destroying... [id=sgr-b2882fa8c49703be8]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Destroying... [id=todo-attachments]
+module.network.aws_network_acl.db: Destroying... [id=acl-b53ad46796dd84eb4]
+module.database.aws_ecs_service.db: Destroying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Destruction complete after 0s
+module.storage.aws_s3_bucket_ownership_controls.attachments: Destruction complete after 0s
+module.storage.aws_s3_bucket_versioning.attachments: Destroying... [id=todo-attachments]
+module.network.aws_route_table_association.private["db-a"]: Destroying... [id=rtbassoc-7d1d500c]
+module.network.aws_route_table_association.private["app-a"]: Destruction complete after 0s
+module.network.aws_route_table_association.public["public-b"]: Destruction complete after 0s
+module.security.aws_iam_role_policy.task_execution_secrets: Destroying... [id=todo-ecs-task-execution:read-app-secrets]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Destroying... [id=sgr-7a03ffebfa00aa798]
+module.storage.aws_s3_bucket_versioning.attachments: Destruction complete after 0s
+module.storage.aws_s3_bucket_public_access_block.attachments: Destroying... [id=todo-attachments]
+module.storage.aws_s3_bucket_public_access_block.attachments: Destruction complete after 0s
+module.network.aws_route_table_association.public["public-a"]: Destroying... [id=rtbassoc-c1343ab9]
+module.network.aws_route_table_association.private["db-b"]: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Destroying... [id=sgr-ac844e739dd0e6f6a]
+module.security.aws_iam_role_policy.task_execution_secrets: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Destroying... [id=sgr-421ac6aaec6ea888c]
+module.network.aws_route_table_association.private["db-a"]: Destruction complete after 0s
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Destroying... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Destruction complete after 0s
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Destroying... [id=sgr-076d87d85c54ee0be]
+module.network.aws_route_table_association.public["public-a"]: Destruction complete after 0s
+module.registry.aws_ecr_lifecycle_policy.this["todo-backend"]: Destroying... [id=todo-backend]
+module.registry.aws_ecr_lifecycle_policy.this["todo-backend"]: Destruction complete after 0s
+module.security.aws_iam_role_policy.backend_task: Destroying... [id=todo-backend-task:backend-least-privilege]
+module.security.aws_iam_role_policy.backend_task: Destruction complete after 0s
+module.network.aws_route_table_association.private["app-b"]: Destroying... [id=rtbassoc-8de771b3]
+module.network.aws_network_acl.db: Destruction complete after 0s
+module.frontend.aws_ecs_service.frontend: Destroying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.network.aws_route_table_association.private["app-b"]: Destruction complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Destroying... [id=sgr-2fcfa9d30608ef0be]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Destruction complete after 1s
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Destroying... [id=sgr-c3e41947cb4e6a01f]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Destruction complete after 1s
+module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"]: Destroying... [id=todo-frontend]
+module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"]: Destruction complete after 0s
+module.backend.aws_ecs_service.backend: Destroying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Destruction complete after 2s
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Destroying... [id=sgr-971cd1a924551d144]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Destruction complete after 2s
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Destroying... [id=sgr-41e154a929fb26bc6]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Destruction complete after 3s
+module.network.aws_route_table.public: Destroying... [id=rtb-ab1e19ce]
+module.network.aws_route_table.public: Destruction complete after 0s
+module.network.aws_route_table.private: Destroying... [id=rtb-db61dc02]
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Destruction complete after 3s
+module.network.aws_route_table.private: Destruction complete after 0s
+module.network.aws_nat_gateway.this: Destroying... [id=nat-e224be52eb70d0958]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Destruction complete after 4s
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Destruction complete after 4s
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Destruction complete after 4s
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Destruction complete after 4s
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Destruction complete after 4s
+module.database.aws_ecs_service.db: Destruction complete after 6s
+module.frontend.aws_ecs_service.frontend: Destruction complete after 6s
+module.database.aws_efs_mount_target.db["subnet-7deea5d0"]: Destroying... [id=fsmt-0dba3d26957949368]
+module.database.aws_efs_mount_target.db["subnet-31de741c"]: Destroying... [id=fsmt-375f4091e0e04876b]
+module.database.aws_ecs_task_definition.db: Destroying... [id=todo-db]
+module.frontend.aws_ecs_task_definition.frontend: Destroying... [id=todo-frontend]
+module.database.aws_ecs_task_definition.db: Destruction complete after 0s
+module.database.aws_cloudwatch_log_group.db: Destroying... [id=/todo/db]
+module.frontend.aws_ecs_task_definition.frontend: Destruction complete after 0s
+module.frontend.aws_cloudwatch_log_group.frontend: Destroying... [id=/todo/frontend]
+module.database.aws_cloudwatch_log_group.db: Destruction complete after 0s
+module.frontend.aws_cloudwatch_log_group.frontend: Destruction complete after 0s
+module.backend.aws_ecs_service.backend: Destruction complete after 5s
+module.cluster.aws_ecs_cluster.this: Destroying... [id=arn:aws:ecs:us-east-1:000000000000:cluster/todo]
+module.backend.aws_ecs_task_definition.backend: Destroying... [id=todo-backend]
+module.loadbalancer.aws_lb_listener_rule.path["backend"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener-rule/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f/9769d3c4f2c74041]
+module.backend.aws_ecs_task_definition.backend: Destruction complete after 1s
+module.backend.aws_cloudwatch_log_group.backend: Destroying... [id=/todo/backend]
+module.security.aws_iam_role.backend_task: Destroying... [id=todo-backend-task]
+module.backend.aws_ssm_parameter.jwt_secret: Destroying... [id=/todo/backend/jwt-secret]
+module.security.aws_iam_role.task_execution: Destroying... [id=todo-ecs-task-execution]
+module.storage.aws_s3_bucket.attachments: Destroying... [id=todo-attachments]
+module.loadbalancer.aws_lb_listener_rule.path["backend"]: Destruction complete after 1s
+module.database.aws_service_discovery_service.db: Destroying... [id=srv-oaeoqmkzsafl6jlhsrua]
+module.database.aws_service_discovery_service.db: Destruction complete after 0s
+module.registry.aws_ecr_repository.this["todo-backend"]: Destroying... [id=todo-backend]
+module.cluster.aws_ecs_cluster.this: Destruction complete after 1s
+module.database.aws_ssm_parameter.db_password: Destroying... [id=/todo/db/password]
+module.backend.aws_ssm_parameter.jwt_secret: Destruction complete after 0s
+module.backend.aws_cloudwatch_log_group.backend: Destruction complete after 0s
+module.registry.aws_ecr_repository.this["todo-frontend"]: Destroying... [id=todo-frontend]
+module.loadbalancer.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f]
+module.database.aws_ssm_parameter.db_password: Destruction complete after 0s
+module.cluster.aws_service_discovery_private_dns_namespace.this: Destroying... [id=ns-k4m3ig5lq81zh2fs7sm6]
+module.loadbalancer.aws_lb_listener.http: Destruction complete after 0s
+module.loadbalancer.aws_lb_target_group.this["frontend"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f]
+module.security.aws_iam_role.backend_task: Destruction complete after 0s
+module.loadbalancer.aws_lb_target_group.this["backend"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6]
+module.storage.aws_s3_bucket.attachments: Destruction complete after 0s
+module.loadbalancer.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63]
+module.loadbalancer.aws_lb_target_group.this["frontend"]: Destruction complete after 0s
+module.security.aws_iam_role.task_execution: Destruction complete after 0s
+module.cluster.aws_service_discovery_private_dns_namespace.this: Destruction complete after 0s
+module.loadbalancer.aws_lb_target_group.this["backend"]: Destruction complete after 0s
+module.registry.aws_ecr_repository.this["todo-backend"]: Destruction complete after 0s
+module.loadbalancer.aws_lb.this: Destruction complete after 0s
+module.registry.aws_ecr_repository.this["todo-frontend"]: Destruction complete after 0s
+module.database.aws_efs_mount_target.db["subnet-7deea5d0"]: Destruction complete after 2s
+module.database.aws_efs_mount_target.db["subnet-31de741c"]: Destruction complete after 2s
+module.database.aws_efs_file_system.db: Destroying... [id=fs-2c1ce8a6686f4b629]
+module.security.aws_security_group.efs: Destroying... [id=sg-f96582fc77072a76c]
+module.security.aws_security_group.alb: Destroying... [id=sg-82d77538e7735cc5f]
+module.security.aws_security_group.backend: Destroying... [id=sg-010dc998d2f01b4e6]
+module.security.aws_security_group.db: Destroying... [id=sg-d385cfbbc18f4a18e]
+module.security.aws_security_group.frontend: Destroying... [id=sg-c4df031e003eec1bb]
+module.security.aws_security_group.db: Destruction complete after 0s
+module.security.aws_security_group.alb: Destruction complete after 0s
+module.security.aws_security_group.efs: Destruction complete after 0s
+module.security.aws_security_group.frontend: Destruction complete after 0s
+module.security.aws_security_group.backend: Destruction complete after 0s
+module.database.aws_efs_file_system.db: Destruction complete after 2s
+module.network.aws_nat_gateway.this: Still destroying... [id=nat-e224be52eb70d0958, 00m10s elapsed]
+module.network.aws_nat_gateway.this: Still destroying... [id=nat-e224be52eb70d0958, 00m20s elapsed]
+module.network.aws_nat_gateway.this: Destruction complete after 21s
+module.network.aws_subnet.this["public-a"]: Destroying... [id=subnet-4a24f0bb]
+module.network.aws_subnet.this["public-b"]: Destroying... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["db-a"]: Destroying... [id=subnet-31de741c]
+module.network.aws_eip.nat: Destroying... [id=eipalloc-258f58920325148e4]
+module.network.aws_subnet.this["app-a"]: Destroying... [id=subnet-049d68a5]
+module.network.aws_subnet.this["db-b"]: Destroying... [id=subnet-7deea5d0]
+module.network.aws_subnet.this["app-b"]: Destroying... [id=subnet-4813db51]
+module.network.aws_subnet.this["db-a"]: Destruction complete after 0s
+module.network.aws_subnet.this["public-b"]: Destruction complete after 0s
+module.network.aws_subnet.this["app-a"]: Destruction complete after 0s
+module.network.aws_eip.nat: Destruction complete after 0s
+module.network.aws_subnet.this["public-a"]: Destruction complete after 0s
+module.network.aws_subnet.this["app-b"]: Destruction complete after 0s
+module.network.aws_internet_gateway.this: Destroying... [id=igw-30e2c85f]
+module.network.aws_subnet.this["db-b"]: Destruction complete after 0s
+module.network.aws_internet_gateway.this: Destruction complete after 0s
+module.network.aws_vpc.this: Destroying... [id=vpc-d3477781]
+module.network.aws_vpc.this: Destruction complete after 0s
+
+Destroy complete! Resources: 71 destroyed.

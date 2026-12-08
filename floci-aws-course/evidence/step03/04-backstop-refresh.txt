@@ -1,0 +1,20 @@
+﻿aws_s3_bucket.smoke_test: Refreshing state... [id=step03-terraform-smoke-test]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+terraform : 
+At line:1 char:524
++ ... ug-backstop.log"; terraform plan -no-color -refresh-only 2>&1 | Tee-O ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: listing tags for S3 (Simple Storage) Bucket (step03-terraform-smoke-test): operation error S3 Control: 
+ListTagsForResource, https response error StatusCode: 0, RequestID: , HostID: , request send failed, Get 
+"http://000000000000.localhost:4566/v20180820/tags/arn%3Aaws%3As3%3A%3A%3Astep03-terraform-smoke-test": dial tcp: 
+lookup 000000000000.localhost: no such host
+
+  with aws_s3_bucket.smoke_test,
+  on main.tf line 4, in resource "aws_s3_bucket" "smoke_test":
+   4: resource "aws_s3_bucket" "smoke_test" {
+

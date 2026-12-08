@@ -1,0 +1,15 @@
+﻿user data marker: Success user data ran at Thu Nov 26 22:43:47 UTC 2026
+lab SG default egress rule(s): sgr-2116f5d41908b386f
+--- E1. lab SG has its default all-outbound egress
+Success db:5432 ALLOWED db:22 BLOCKED/closed
+--- E2. lab SG has NO egress rule
+Success db:5432 BLOCKED db:22 BLOCKED/closed
+--- E3. egress tcp 5432 to the VPC CIDR 10.0.0.0/16
+Success db:5432 ALLOWED db:22 BLOCKED/closed
+--- E4. egress tcp 5432 to the db SUBNETS 10.0.21.0/24
+Success db:5432 ALLOWED db:22 BLOCKED/closed
+--- E5. egress tcp 5432 to security group sg-db
+Success db:5432 ALLOWED db:22 BLOCKED/closed
+--- E6. egress tcp 5432 to 0.0.0.0/0
+Success db:5432 ALLOWED db:22 BLOCKED/closed
+sg-db temporary 0.0.0.0/0 rule removed

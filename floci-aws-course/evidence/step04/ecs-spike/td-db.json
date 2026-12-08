@@ -1,0 +1,14 @@
+{
+  "family": "spike-db",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256", "memory": "512",
+  "containerDefinitions": [{
+    "name": "db",
+    "image": "public.ecr.aws/docker/library/postgres:16-alpine",
+    "essential": true,
+    "portMappings": [{"containerPort": 5432, "protocol": "tcp"}],
+    "environment": [{"name": "POSTGRES_PASSWORD", "value": "spike-only"}],
+    "logConfiguration": {"logDriver": "awslogs", "options": {"awslogs-group": "/spike/db", "awslogs-region": "us-east-1", "awslogs-stream-prefix": "spike"}}
+  }]
+}

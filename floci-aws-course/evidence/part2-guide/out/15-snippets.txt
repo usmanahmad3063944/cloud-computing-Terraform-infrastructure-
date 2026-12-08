@@ -1,0 +1,37 @@
+=== apply
+  # module.security.aws_security_group.alb will be created
+  # module.security.aws_security_group.backend will be created
+  # module.security.aws_security_group.db will be created
+  # module.security.aws_security_group.efs will be created
+  # module.security.aws_security_group.frontend will be created
+  # module.security.aws_vpc_security_group_egress_rule.all_out["alb"] will be created
+  # module.security.aws_vpc_security_group_egress_rule.all_out["backend"] will be created
+  # module.security.aws_vpc_security_group_egress_rule.all_out["db"] will be created
+  # module.security.aws_vpc_security_group_egress_rule.all_out["frontend"] will be created
+  # module.security.aws_vpc_security_group_ingress_rule.alb_http will be created
+  # module.security.aws_vpc_security_group_ingress_rule.backend_from_alb will be created
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0] will be created
+  # module.security.aws_vpc_security_group_ingress_rule.efs_from_db will be created
+  # module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"] will be created
+  # module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"] will be created
+  # module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb will be created
+
+Plan: 16 to add, 0 to change, 0 to destroy.
+...
+Apply complete! Resources: 16 added, 0 changed, 0 destroyed.
+=== validation
+Error: Invalid value for variable
+
+  on main.tf line 39, in module "security":
+  39:   floci_alb_source_cidr = "172.30.0.0/24"
+    ├────────────────
+    │ var.floci_alb_source_cidr is "172.30.0.0/24"
+
+Use a single address ending in /32, so only the load balancer is allowed, not
+the whole network.
+=== cli
+----------------------------------------------------------------------
+|                     DescribeSecurityGroupRules                     |
++----------------------------+------+-------+------------------------+
+|  Postgres from the backend |  tcp |  5432 |  sg-010dc998d2f01b4e6  |
++----------------------------+------+-------+------------------------+

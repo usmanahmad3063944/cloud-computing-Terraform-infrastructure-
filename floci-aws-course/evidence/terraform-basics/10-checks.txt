@@ -1,0 +1,6 @@
+﻿terraform.tfstate:273:"value": "not-a-real-key-123",
+StringList	10.0.0.0/16,192.168.1.0/24
+{
+    "MessageRetentionPeriod": "604800",
+    "VisibilityTimeout": "30"
+}

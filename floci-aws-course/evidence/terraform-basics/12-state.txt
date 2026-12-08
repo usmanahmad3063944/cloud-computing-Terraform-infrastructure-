@@ -1,0 +1,12 @@
+﻿module.alerts.data.aws_iam_policy_document.allow_topic
+module.alerts.aws_sns_topic.this
+module.alerts.aws_sns_topic_subscription.queue
+module.alerts.aws_sqs_queue_policy.allow_topic
+module.emails.aws_sqs_queue.dlq
+module.emails.aws_sqs_queue.main
+module.orders.aws_sqs_queue.dlq
+module.orders.aws_sqs_queue.main
+module.workers["resize"].aws_sqs_queue.dlq
+module.workers["resize"].aws_sqs_queue.main
+module.workers["thumbnail"].aws_sqs_queue.dlq
+module.workers["thumbnail"].aws_sqs_queue.main

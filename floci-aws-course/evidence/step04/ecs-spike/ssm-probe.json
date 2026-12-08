@@ -1,0 +1,10 @@
+{
+    "commands":  [
+                     "echo \"my addrs: $(hostname -I)\"",
+                     "cat /etc/resolv.conf | grep nameserver",
+                     "getent hosts ip-172-31-32-17.ec2.internal || echo \"private DNS name: no answer\"",
+                     "curl -s -m 4 -o /dev/null -w \"web by private IP 172.31.32.17 http=%{http_code}\\n\" http://172.31.32.17/ || echo \"private IP: no answer\"",
+                     "curl -s -m 4 -o /dev/null -w \"web by private DNS http=%{http_code}\\n\" http://ip-172-31-32-17.ec2.internal/ || echo \"private DNS: no answer\"",
+                     "getent hosts db.todo.local || echo \"db.todo.local: no answer\""
+                 ]
+}

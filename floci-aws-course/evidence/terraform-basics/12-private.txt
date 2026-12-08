@@ -1,0 +1,15 @@
+﻿terraform : 
+At line:8 char:105
++ ... main.url`n}"; terraform plan -no-color *> "$e\12-private.txt"; "priva ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Unsupported attribute
+
+  on bad.tf line 2, in output "x":
+   2:   value = module.orders.aws_sqs_queue.main.url
+    ├────────────────
+    │ module.orders is object with 3 attributes
+
+This object does not have an attribute named "aws_sqs_queue".

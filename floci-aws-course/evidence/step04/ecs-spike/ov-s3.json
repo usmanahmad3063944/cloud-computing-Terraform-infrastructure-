@@ -1,0 +1,1 @@
+{"containerOverrides":[{"name":"probe","command":["sh","-c","echo image-ok; apk add --no-cache aws-cli >/dev/null 2>&1 && aws s3 ls && echo S3-OK || echo S3-FAIL; sleep 300"]}]}

@@ -1,0 +1,2 @@
+﻿<?xml version="1.0" encoding="UTF-8"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message><Resource>/todo-attachments/test/note.txt</Resource><RequestId>ee6b9d62-7c4b-4bbf-9fb6-887a51169477</RequestId></Error>
+HTTP 403

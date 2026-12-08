@@ -1,0 +1,7 @@
+# Files that must not be sent to Docker when the image is built.
+# The laptop's node_modules holds Windows files. The image installs its own.
+node_modules
+# The laptop's build output. The image builds its own.
+dist
+# Never copy local settings or secrets into an image.
+.env*

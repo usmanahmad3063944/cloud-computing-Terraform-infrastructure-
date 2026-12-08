@@ -1,0 +1,10 @@
+﻿
+2026-11-26 16:22:23,378 INFO  [io.flo.aws.lif.EmulatorLifecycle] IAM:       policy enforcement enabled
+== terraform plan (test key):
+No changes. Your infrastructure matches the configuration.
+and found no differences, so no changes are needed.
+exit=0
+== UI API:
+HTTP 200
+
+

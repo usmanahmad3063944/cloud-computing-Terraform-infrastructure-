@@ -1,0 +1,497 @@
+﻿module.frontend.data.aws_region.current: Reading...
+module.registry.aws_ecr_repository.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.backend.data.aws_region.current: Reading...
+module.frontend.aws_cloudwatch_log_group.frontend: Refreshing state... [id=/todo/frontend]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-d3477781]
+module.registry.aws_ecr_repository.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.security.data.aws_caller_identity.current: Reading...
+module.database.aws_efs_file_system.db: Refreshing state... [id=fs-2c1ce8a6686f4b629]
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.frontend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.backend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.database.data.aws_region.current: Reading...
+module.security.data.aws_region.current: Reading...
+module.database.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.backend.aws_cloudwatch_log_group.backend: Refreshing state... [id=/todo/backend]
+module.cluster.aws_ecs_cluster.this: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:cluster/todo]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.database.aws_cloudwatch_log_group.db: Refreshing state... [id=/todo/db]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.ec2_lab[0].aws_iam_role.lab: Refreshing state... [id=todo-ec2-lab]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.backend.aws_ssm_parameter.jwt_secret: Refreshing state... [id=/todo/backend/jwt-secret]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.registry.aws_ecr_lifecycle_policy.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.database.aws_ssm_parameter.db_password: Refreshing state... [id=/todo/db/password]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core: Refreshing state... [id=todo-ec2-lab/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.ec2_lab[0].aws_iam_instance_profile.lab: Refreshing state... [id=todo-ec2-lab]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.frontend.aws_ecs_task_definition.frontend: Refreshing state... [id=todo-frontend]
+module.database.aws_ecs_task_definition.db: Refreshing state... [id=todo-db]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-30e2c85f]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-4a24f0bb]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-31de741c]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-049d68a5]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-7bfa7d55]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-4813db51]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-7deea5d0]
+module.ec2_lab[0].aws_security_group.lab: Refreshing state... [id=sg-04bee960537be4b47]
+module.loadbalancer.aws_lb_target_group.this["frontend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/c15920b133a7483f]
+module.security.aws_security_group.backend: Refreshing state... [id=sg-010dc998d2f01b4e6]
+module.loadbalancer.aws_lb_target_group.this["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/1cbc9bb4391f40b6]
+module.security.aws_security_group.efs: Refreshing state... [id=sg-f96582fc77072a76c]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-82d77538e7735cc5f]
+module.security.aws_security_group.db: Refreshing state... [id=sg-d385cfbbc18f4a18e]
+module.security.aws_security_group.frontend: Refreshing state... [id=sg-c4df031e003eec1bb]
+module.cluster.aws_service_discovery_private_dns_namespace.this: Refreshing state... [id=ns-k4m3ig5lq81zh2fs7sm6]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-ab1e19ce]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-258f58920325148e4]
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out: Refreshing state... [id=sgr-42afd3facca8fb37f]
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0]: Refreshing state... [id=sgr-94c652f6237ff87bf]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-c3e41947cb4e6a01f]
+module.ec2_lab[0].aws_instance.lab: Refreshing state... [id=i-0d46567a258a04676]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-b53ad46796dd84eb4]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Refreshing state... [id=sgr-7a03ffebfa00aa798]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Refreshing state... [id=sgr-46a8734ebc67c68ed]
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Refreshing state... [id=sgr-421ac6aaec6ea888c]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Refreshing state... [id=sgr-971cd1a924551d144]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Refreshing state... [id=sgr-15adfa6e9c94f8853]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Refreshing state... [id=sgr-076d87d85c54ee0be]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Refreshing state... [id=sgr-b2882fa8c49703be8]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Refreshing state... [id=sgr-ac844e739dd0e6f6a]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Refreshing state... [id=sgr-41e154a929fb26bc6]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Refreshing state... [id=sgr-2fcfa9d30608ef0be]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-8ec399f3]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c1343ab9]
+module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0]: Refreshing state... [id=sgr-7088c996cb78b998f]
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0]: Refreshing state... [id=sgr-db21c9698dbadef22]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-e224be52eb70d0958]
+module.loadbalancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/c5ad5751de364d63]
+module.database.aws_efs_mount_target.db["subnet-7deea5d0"]: Refreshing state... [id=fsmt-0dba3d26957949368]
+module.database.aws_efs_mount_target.db["subnet-31de741c"]: Refreshing state... [id=fsmt-375f4091e0e04876b]
+module.database.aws_service_discovery_service.db: Refreshing state... [id=srv-oaeoqmkzsafl6jlhsrua]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-db61dc02]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-482ce708]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-e1acedf0]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-8de771b3]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d1d500c]
+module.database.aws_ecs_service.db: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.backend.aws_ecs_task_definition.backend: Refreshing state... [id=todo-backend]
+module.loadbalancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f]
+module.loadbalancer.aws_lb_listener_rule.path["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener-rule/app/todo-alb/c5ad5751de364d63/8b5231a255e4445f/9769d3c4f2c74041]
+module.backend.aws_ecs_service.backend: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.frontend.aws_ecs_service.frontend: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.ec2_lab[0].aws_iam_instance_profile.lab will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_iam_instance_profile" "lab" {
+      - arn         = "arn:aws:iam::000000000000:instance-profile/todo-ec2-lab" -> null
+      - create_date = "2026-11-28T21:44:36Z" -> null
+      - id          = "todo-ec2-lab" -> null
+      - name        = "todo-ec2-lab" -> null
+      - path        = "/" -> null
+      - role        = "todo-ec2-lab" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - unique_id   = "AIPASQS64GXWZTUM1QMU" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.ec2_lab[0].aws_iam_role.lab will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_iam_role" "lab" {
+      - arn                   = "arn:aws:iam::000000000000:role/todo-ec2-lab" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-28T21:44:35Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "todo-ec2-lab" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "todo-ec2-lab" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Name" = "todo-ec2-lab"
+        } -> null
+      - tags_all              = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-ec2-lab"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - unique_id             = "AROAN05U09A33ENAMR0T" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_iam_role_policy_attachment" "ssm_core" {
+      - id         = "todo-ec2-lab/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "todo-ec2-lab" -> null
+    }
+
+  # module.ec2_lab[0].aws_instance.lab will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_instance" "lab" {
+      - ami                          = "ami-0abcdef1234567891" -> null
+      - arn                          = "arn:aws:ec2:us-east-1:000000000000:instance/i-0d46567a258a04676" -> null
+      - associate_public_ip_address  = false -> null
+      - availability_zone            = "us-east-1a" -> null
+      - disable_api_stop             = false -> null
+      - disable_api_termination      = false -> null
+      - ebs_optimized                = false -> null
+      - force_destroy                = false -> null
+      - get_password_data            = false -> null
+      - hibernation                  = false -> null
+      - iam_instance_profile         = "todo-ec2-lab" -> null
+      - id                           = "i-0d46567a258a04676" -> null
+      - instance_state               = "running" -> null
+      - instance_type                = "t3.micro" -> null
+      - ipv6_address_count           = 0 -> null
+      - ipv6_addresses               = [] -> null
+      - monitoring                   = false -> null
+      - placement_partition_number   = 0 -> null
+      - primary_network_interface_id = "eni-c32df9a43b2591d05" -> null
+      - private_dns                  = "ip-10-0-11-15.ec2.internal" -> null
+      - private_ip                   = "10.0.11.15" -> null
+      - region                       = "us-east-1" -> null
+      - secondary_private_ips        = [] -> null
+      - security_groups              = [] -> null
+      - source_dest_check            = true -> null
+      - subnet_id                    = "subnet-049d68a5" -> null
+      - tags                         = {
+          - "Lab"  = "chapter-20"
+          - "Name" = "todo-ec2-lab"
+        } -> null
+      - tags_all                     = {
+          - "Lab"       = "chapter-20"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-ec2-lab"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - tenancy                      = "default" -> null
+      - user_data                    = <<-EOT
+            #!/bin/bash
+            mkdir -p /opt/todo-lab
+            echo "Hello from the todo EC2 lab. User data ran at $(date -u)." > /opt/todo-lab/hello.txt
+        EOT -> null
+      - user_data_replace_on_change  = true -> null
+      - vpc_security_group_ids       = [
+          - "sg-04bee960537be4b47",
+        ] -> null
+        # (10 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 1 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-c32df9a43b2591d05" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = false -> null
+          - iops                  = 0 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-d055334afec700389" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.ec2_lab[0].aws_security_group.lab will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_security_group" "lab" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-04bee960537be4b47" -> null
+      - description            = "EC2 lab instance: no inbound, outbound rules set per exercise" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP out (exercise 1)"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS out (SSM agent, package downloads)"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Postgres out to the database (exercise 2)"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-d385cfbbc18f4a18e",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - id                     = "sg-04bee960537be4b47" -> null
+      - ingress                = [] -> null
+      - name                   = "todo-sg-lab" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "todo-sg-lab"
+          - "Tier" = "lab"
+        } -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-sg-lab"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "lab"
+        } -> null
+      - vpc_id                 = "vpc-d3477781" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0] will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_vpc_security_group_egress_rule" "db_out" {
+      - arn                          = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-db21c9698dbadef22" -> null
+      - description                  = "Postgres out to the database (exercise 2)" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-db21c9698dbadef22" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-d385cfbbc18f4a18e" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-04bee960537be4b47" -> null
+      - security_group_rule_id       = "sgr-db21c9698dbadef22" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0] will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_vpc_security_group_egress_rule" "http_out" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-94c652f6237ff87bf" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTP out (exercise 1)" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-94c652f6237ff87bf" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-04bee960537be4b47" -> null
+      - security_group_rule_id = "sgr-94c652f6237ff87bf" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_vpc_security_group_egress_rule" "https_out" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-42afd3facca8fb37f" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTPS out (SSM agent, package downloads)" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-42afd3facca8fb37f" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-04bee960537be4b47" -> null
+      - security_group_rule_id = "sgr-42afd3facca8fb37f" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0] will be destroyed
+  # (because module.ec2_lab[0] is not in configuration)
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_lab" {
+      - arn                          = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-7088c996cb78b998f" -> null
+      - description                  = "Postgres from the EC2 lab instance (exercise 2)" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-7088c996cb78b998f" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-04bee960537be4b47" -> null
+      - region                       = "us-east-1" -> null
+      - security_group_id            = "sg-d385cfbbc18f4a18e" -> null
+      - security_group_rule_id       = "sgr-7088c996cb78b998f" -> null
+      - tags_all                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+Plan: 0 to add, 0 to change, 9 to destroy.
+
+Changes to Outputs:
+  - ec2_lab                   = {
+      - ami_id            = "ami-0abcdef1234567891"
+      - instance_id       = "i-0d46567a258a04676"
+      - private_ip        = "10.0.11.15"
+      - security_group_id = "sg-04bee960537be4b47"
+    } -> null
+module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core: Destroying... [id=todo-ec2-lab/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0]: Destroying... [id=sgr-7088c996cb78b998f]
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out: Destroying... [id=sgr-42afd3facca8fb37f]
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0]: Destroying... [id=sgr-db21c9698dbadef22]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0]: Destroying... [id=sgr-94c652f6237ff87bf]
+module.ec2_lab[0].aws_instance.lab: Destroying... [id=i-0d46567a258a04676]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+module.ec2_lab[0].aws_iam_role_policy_attachment.ssm_core: Destruction complete after 0s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0]: Destruction complete after 1s
+module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0]: Destruction complete after 1s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0]: Destruction complete after 2s
+module.ec2_lab[0].aws_vpc_security_group_egress_rule.https_out: Destruction complete after 2s
+module.ec2_lab[0].aws_instance.lab: Still destroying... [id=i-0d46567a258a04676, 00m10s elapsed]
+module.ec2_lab[0].aws_instance.lab: Destruction complete after 11s
+module.ec2_lab[0].aws_iam_instance_profile.lab: Destroying... [id=todo-ec2-lab]
+module.ec2_lab[0].aws_security_group.lab: Destroying... [id=sg-04bee960537be4b47]
+module.ec2_lab[0].aws_iam_instance_profile.lab: Destruction complete after 0s
+module.ec2_lab[0].aws_iam_role.lab: Destroying... [id=todo-ec2-lab]
+module.ec2_lab[0].aws_security_group.lab: Destruction complete after 0s
+module.ec2_lab[0].aws_iam_role.lab: Destruction complete after 0s
+
+Apply complete! Resources: 0 added, 0 changed, 9 destroyed.
+
+Outputs:
+
+alb_dns_name = "todo-alb-c5ad5751de364d63.elb.floci"
+app_url = "http://localhost:8080"
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_efs_id = "fs-2c1ce8a6686f4b629"
+db_host = "db.todo.local"
+db_nacl_id = "acl-b53ad46796dd84eb4"
+db_password_parameter_arn = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+ecr_repository_urls = {
+  "todo-backend" = "localhost:4566/000000000000/us-east-1/todo-backend"
+  "todo-frontend" = "localhost:4566/000000000000/us-east-1/todo-frontend"
+}
+ecs_cluster_name = "todo"
+nat_gateway_id = "nat-e224be52eb70d0958"
+security_group_ids = {
+  "alb" = "sg-82d77538e7735cc5f"
+  "backend" = "sg-010dc998d2f01b4e6"
+  "db" = "sg-d385cfbbc18f4a18e"
+  "efs" = "sg-f96582fc77072a76c"
+  "frontend" = "sg-c4df031e003eec1bb"
+}
+subnet_ids = {
+  "app-a" = "subnet-049d68a5"
+  "app-b" = "subnet-4813db51"
+  "db-a" = "subnet-31de741c"
+  "db-b" = "subnet-7deea5d0"
+  "public-a" = "subnet-4a24f0bb"
+  "public-b" = "subnet-7bfa7d55"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-d3477781"

@@ -1,0 +1,6 @@
+2026-11-26 10:43:33,850 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container c6f778cfd2cde3445a728c5dca499e681c254846d0ade6771115fd411ee51105 (name=floci-aws-sg-i-be21b8a735e39b2a5, not yet started)
+2026-11-26 10:43:51,492 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container f0e0b8f980000e2d54074a56cd6cda52f43cb904c2f1ca0e80a7f4416e523ec4 (name=floci-aws-ec2-i-be21b8a735e39b2a5, not yet started)
+2026-11-26 10:43:53,233 INFO  [io.flo.aws.ser.ec2.Ec2ContainerManager] EC2 instance i-be21b8a735e39b2a5 running in container f0e0b8f980000e2d54074a56cd6cda52f43cb904c2f1ca0e80a7f4416e523ec4 (SSH host port 2200)
+2026-11-26 10:44:05,762 WARN  [io.flo.aws.ser.ec2.Ec2ContainerManager] Could not start link-local IMDS proxy for EC2 instance i-be21b8a735e39b2a5: curl: (22) The requested URL returned error: 404
+2026-11-26 10:44:05,983 WARN  [io.flo.aws.ser.ec2.Ec2ContainerManager] Could not install openssh-server for EC2 instance i-be21b8a735e39b2a5: (no output)
+2026-11-26 10:45:23,298 INFO  [io.flo.aws.cor.com.doc.UserDataPipeline] UserData shellscript part 1/1 completed for EC2 instance i-be21b8a735e39b2a5: (no output)

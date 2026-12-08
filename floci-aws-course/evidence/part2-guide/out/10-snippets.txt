@@ -1,0 +1,44 @@
+=== bootstrap-apply
+  # aws_s3_bucket.state will be created
+  # aws_s3_bucket_public_access_block.state will be created
+  # aws_s3_bucket_server_side_encryption_configuration.state will be created
+  # aws_s3_bucket_versioning.state will be created
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+...
+  Enter a value: yes
+
+aws_s3_bucket.state: Creating...
+aws_s3_bucket.state: Creation complete after 0s [id=floci-course-tfstate]
+aws_s3_bucket_public_access_block.state: Creating...
+aws_s3_bucket_versioning.state: Creating...
+aws_s3_bucket_server_side_encryption_configuration.state: Creating...
+aws_s3_bucket_public_access_block.state: Creation complete after 0s [id=floci-course-tfstate]
+aws_s3_bucket_server_side_encryption_configuration.state: Creation complete after 0s [id=floci-course-tfstate]
+aws_s3_bucket_versioning.state: Creation complete after 1s [id=floci-course-tfstate]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+state_bucket = "floci-course-tfstate"
+=== bootstrap-check
+{
+    "Status": "Enabled"
+}
+=== local-init
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "6.74.0"...
+- Installing hashicorp/aws v6.74.0...
+- Installed hashicorp/aws v6.74.0 (unauthenticated)
+...
+Terraform has been successfully initialized!
+=== local-plan
+No changes. Your infrastructure matches the configuration.
+=== local-state
+TEXT:Both commands print nothing.

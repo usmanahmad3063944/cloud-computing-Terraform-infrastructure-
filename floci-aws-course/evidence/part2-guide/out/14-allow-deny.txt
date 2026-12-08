@@ -1,0 +1,21 @@
+﻿Completed 23 Bytes/23 Bytes (74 Bytes/s) with 1 file(s) remaining
+upload: C:\Users\ALIENW~1\AppData\Local\Temp\a.txt to s3://todo-attachments/role-test.txt
+2026-11-29 02:20:23         23 role-test.txt
+aws : 
+At line:8 char:101
++ ... ls s3://todo-attachments; aws s3 ls s3://floci-course-tfstate; aws ec ...
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User is not authorized to 
+perform: s3:ListBucket
+aws : 
+At line:8 char:138
++ ... s; aws s3 ls s3://floci-course-tfstate; aws ec2 describe-vpcs } *> "$ ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (UnauthorizedOperation) when calling the DescribeVpcs operation: You are not 
+authorized to perform this operation. User is not authorized to perform: ec2:DescribeVpcs

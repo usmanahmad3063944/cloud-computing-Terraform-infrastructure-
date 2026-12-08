@@ -1,0 +1,44 @@
+=== apply
+  # module.cluster.aws_ecs_cluster.this will be created
+  # module.cluster.aws_service_discovery_private_dns_namespace.this will be created
+  # module.database.aws_cloudwatch_log_group.db will be created
+  # module.database.aws_ecs_service.db will be created
+  # module.database.aws_ecs_task_definition.db will be created
+  # module.database.aws_efs_file_system.db will be created
+  # module.database.aws_efs_mount_target.db["subnet-31de741c"] will be created
+  # module.database.aws_efs_mount_target.db["subnet-7deea5d0"] will be created
+  # module.database.aws_service_discovery_service.db will be created
+  # module.database.aws_ssm_parameter.db_password will be created
+
+Plan: 10 to add, 0 to change, 0 to destroy.
+...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.database.aws_ssm_parameter.db_password: Creation complete after 0s [id=/todo/db/password]
+module.database.aws_efs_file_system.db: Creation complete after 2s [id=fs-2c1ce8a6686f4b629]
+module.database.aws_ecs_task_definition.db: Creation complete after 0s [id=todo-db]
+...
+module.database.aws_ecs_service.db: Still creating... [00m10s elapsed]
+module.database.aws_ecs_service.db: Creation complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+=== service
+ACTIVE	1	1	arn:aws:ecs:us-east-1:000000000000:task-definition/todo-db:1
+=== logs
+2026-11-28T21:29:14.456000+00:00 db/db/826baed48f5148d79f5af730747acc97 2026-11-28 21:29:14.453 UTC [1] LOG:  database system is ready to accept connections
+=== secret
+[
+    {
+        "name": "POSTGRES_PASSWORD",
+        "valueFrom": "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+    }
+]
+
+            "value_wo": null,
+=== dns
+[
+    "172.30.0.130"
+]
+=== restart
+2026-11-28T21:29:57.324000+00:00 db/db/84a2b0a6ac1a40199600aa9da459c311 PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-28T21:29:57.548000+00:00 db/db/84a2b0a6ac1a40199600aa9da459c311 2026-11-28 21:29:57.546 UTC [1] LOG:  database system is ready to accept connections

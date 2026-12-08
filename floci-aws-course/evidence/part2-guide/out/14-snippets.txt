@@ -1,0 +1,49 @@
+=== apply
+  # module.security.aws_iam_role.backend_task will be created
+  # module.security.aws_iam_role.task_execution will be created
+  # module.security.aws_iam_role_policy.backend_task will be created
+  # module.security.aws_iam_role_policy.task_execution_secrets will be created
+  # module.security.aws_iam_role_policy_attachment.task_execution_managed will be created
+...
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+...
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+=== assume
+You are now acting as role todo-backend-task until 2026-11-28T22:20:17.829000+00:00. Undo with: . .\scripts\use-role.ps1 -Reset
+arn:aws:sts::000000000000:assumed-role/todo-backend-task/student-test
+=== allow-deny
+upload: C:\Users\you\AppData\Local\Temp\a.txt to s3://todo-attachments/role-test.txt
+2026-11-29 02:20:23         23 role-test.txt
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User is not authorized to perform: s3:ListBucket
+aws: [ERROR]: An error occurred (UnauthorizedOperation) when calling the DescribeVpcs operation: You are not authorized to perform this operation. User is not authorized to perform: ec2:DescribeVpcs
+=== broken
+upload failed: C:\Users\you\AppData\Local\Temp\a.txt to s3://todo-attachments/role-test.txt An error occurred (AccessDenied) when calling the PutObject operation: User is not authorized to perform: s3:PutObject
+=== drift
+  # module.security.aws_iam_role_policy.backend_task will be created
+  + resource "aws_iam_role_policy" "backend_task" {
+      + name        = "backend-least-privilege"
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "s3:PutObject",
+                          + "s3:GetObject",
+                          + "s3:DeleteObject",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::todo-attachments/*"
+                      + Sid      = "AttachmentObjects"
+                    },
+                  ...
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = "todo-backend-task"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.

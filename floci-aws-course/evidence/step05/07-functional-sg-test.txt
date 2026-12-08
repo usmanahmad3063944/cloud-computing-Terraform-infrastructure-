@@ -1,0 +1,23 @@
+﻿=== probe in step05-backend (ENI 10.0.11.10)
+
+Address:
+Address: 172.18.0.4
+try 1: db.todo.local:5432 ALLOWED
+try 2: db.todo.local:5432 ALLOWED
+try 3: db.todo.local:5432 ALLOWED
+try 4: db.todo.local:5432 ALLOWED
+try 5: db.todo.local:5432 ALLOWED
+try 6: db.todo.local:5432 ALLOWED
+creds-uri=
+=== probe in step05-frontend (ENI 10.0.11.11)
+Address:
+Address: 172.18.0.4
+try 1: db.todo.local:5432 BLOCKED
+try 2: db.todo.local:5432 BLOCKED
+try 3: db.todo.local:5432 BLOCKED
+try 4: db.todo.local:5432 BLOCKED
+try 5: db.todo.local:5432 BLOCKED
+try 6: db.todo.local:5432 BLOCKED
+creds-uri=
+
+

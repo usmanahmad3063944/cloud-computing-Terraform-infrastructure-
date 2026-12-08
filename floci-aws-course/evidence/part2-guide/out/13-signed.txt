@@ -1,0 +1,3 @@
+﻿Completed 14 Bytes/14 Bytes (38 Bytes/s) with 1 file(s) remaining
+upload: C:\Users\ALIENW~1\AppData\Local\Temp\note.txt to s3://todo-attachments/test/note.txt
+private note

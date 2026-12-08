@@ -1,0 +1,148 @@
+# Floci: a local AWS emulator. This file starts it for the course.
+# Run from this folder in PowerShell:  docker compose up -d
+# Docs checked 2026-11-26: https://github.com/floci-io/floci and
+# https://floci.io/floci/configuration/environment-variables/
+
+# Give the Compose project a fixed name so container, network and volume names
+# are the same on every student laptop (otherwise Compose uses the folder name).
+name: floci
+
+# "services" lists the containers this file starts.
+services:
+  # The Floci emulator itself. All AWS API calls (CLI, Terraform, the app) go here.
+  floci:
+    # Pinned image version. Never use "latest" in class: a new release could change behaviour mid-course.
+    image: floci/floci:2.5.0
+    # Fixed container name so `docker logs floci` and other commands are easy to type.
+    container_name: floci
+    # Restart Floci automatically if Docker Desktop restarts, unless we stopped it ourselves.
+    restart: unless-stopped
+    # Join the course network (defined at the bottom) at a FIXED address.
+    # Why: Floci 2.5.0 runs the load balancer INSIDE this container, so traffic from the ALB to the
+    # app tasks comes from this address. The security groups have one rule marked "Floci only" that
+    # allows exactly this address (infra/envs/local/main.tf, floci_alb_source_cidr). A fixed address
+    # keeps that rule correct after every restart. Real AWS needs no such rule.
+    networks:
+      default:
+        # Must match floci_alb_source_cidr in infra/envs/local/main.tf (without the /32).
+        ipv4_address: 172.30.0.10
+    # Publish ports from the container to the laptop.
+    ports:
+      # 4566 is the single AWS API endpoint (like https://<service>.amazonaws.com on real AWS).
+      - "4566:4566"
+      # Application Load Balancer listeners run inside the Floci container, so their port must be
+      # published too. Our ALB listens on port 80; we expose it on http://localhost:8080 because
+      # port 80 on Windows is often taken by other software.
+      - "8080:80"
+    # Folders and sockets shared with the container.
+    volumes:
+      # Docker socket: Floci starts real Docker containers for EC2 instances, RDS, ECR and the UI.
+      # Without it EC2 RunInstances cannot create instances. This Linux path also works from
+      # Windows: Docker Desktop maps it to its own engine, which runs inside a Linux VM.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Persist Floci's state (buckets, VPCs, IAM, ...) so it survives `docker compose restart`.
+      # We use a Docker named volume, not a Windows folder: it lives inside Docker's Linux VM,
+      # so it is faster and avoids Windows file-permission problems.
+      # /app/data is the path the image uses (FLOCI_STORAGE_PERSISTENT_PATH=/app/data in the image).
+      - floci-data:/app/data
+    # Settings passed to Floci as environment variables.
+    environment:
+      # Save state to disk (default is "memory", which loses everything when the container stops).
+      FLOCI_STORAGE_MODE: persistent
+      # Our DNS name on the Compose network, so other containers can reach Floci at http://floci:4566.
+      FLOCI_HOSTNAME: floci
+      # Turn on the real security-group firewall (default false). Needs rootful Docker with Linux
+      # containers, which Docker Desktop's engine provides. Without it, SG rules are only stored.
+      # Change it only after terminating all EC2 instances and ECS tasks, then recreate Floci.
+      FLOCI_NETWORK_SECURITY_GROUP_ENFORCEMENT_ENABLED: "true"
+      # Give ECS tasks temporary AWS credentials from their task role (off by default), the same way
+      # real ECS does through AWS_CONTAINER_CREDENTIALS_RELATIVE_URI.
+      # NOTE (tested in Step 4, Floci 2.5.0): with SG enforcement on, Floci logs that the credential
+      # endpoint "does not reach" tasks yet, so tasks fall back to the dummy keys Floci injects
+      # (S3/SSM calls still work). Kept on so task roles start working when Floci fixes this.
+      FLOCI_SERVICES_ECS_TASK_ROLE_CREDENTIALS_ENABLED: "true"
+      # Task-role credentials need tasks on a named Docker network. We use the Compose network that
+      # Floci itself is on (project "floci" + network "default" = floci_default).
+      FLOCI_SERVICES_ECS_DOCKER_NETWORK: floci_default
+      # ECR repository address style. The default ("hostname") gives
+      # 000000000000.dkr.ecr.us-east-1.localhost:4566/<repo>, which neither Windows nor Docker
+      # Desktop can resolve. "path" gives localhost:4566/000000000000/us-east-1/<repo>, which works
+      # for `docker push` from Windows AND for ECS tasks pulling images (tested in Step 4).
+      FLOCI_SERVICES_ECR_URI_STYLE: path
+      # Make S3 check who is calling (default false). With it off, Floci "cannot tell an anonymous
+      # caller from a signed one", so ANY unsigned request (curl, a browser) can read every bucket,
+      # even with Block Public Access on. With it on, unsigned requests only succeed when a bucket
+      # policy or ACL makes the object public, as on real AWS (tested in Step 7).
+      FLOCI_SERVICES_S3_ENFORCE_AUTH: "true"
+      # Check IAM policies on every request (default false: everything is allowed). Requests signed
+      # with credentials from `aws sts assume-role` are then checked against that role's policies,
+      # so students can see least privilege allow and deny (tested in Step 8). The course's own
+      # "test" keys (Terraform, CLI, UI) act as the account root and stay allowed.
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+      # Turn off Floci's built-in console (http://localhost:4566/_floci/ui). It would start its own,
+      # older UI container (0.7.0) with the same name as ours. We run the pinned UI below instead.
+      FLOCI_SERVICES_UI_ENABLED: "false"
+
+  # Floci UI: a web console (like the AWS Console) to see and manage what Floci holds.
+  # Docs checked 2026-11-26: https://github.com/floci-io/floci-ui
+  floci-ui:
+    # Pinned UI version. 0.8.0 is the latest release (2026-11-24).
+    image: floci/floci-ui:0.8.0
+    # Fixed container name so `docker logs floci-ui` is easy to type.
+    container_name: floci-ui
+    # Restart the UI with Docker Desktop, unless we stopped it ourselves.
+    restart: unless-stopped
+    # Publish the UI on the laptop. The web page and its API share this one port.
+    ports:
+      # Open http://localhost:4500 in the browser.
+      - "4500:4500"
+    # Settings for the UI's API server.
+    environment:
+      # Where the UI finds Floci. Inside a container "localhost" means the container itself,
+      # so we use Floci's Compose service name, which resolves on the shared Compose network.
+      FLOCI_ENDPOINT: http://floci:4566
+      # Same region Floci uses by default.
+      AWS_REGION: us-east-1
+      # Dummy credentials, the same ones the CLI uses. Floci accepts any non-empty values.
+      AWS_ACCESS_KEY_ID: test
+      # Dummy secret key (never put real AWS keys here).
+      AWS_SECRET_ACCESS_KEY: test
+    # Start the UI only after the Floci container has started.
+    depends_on:
+      # The service the UI needs.
+      floci:
+        # Wait until Floci passes its healthcheck, not just until the container exists.
+        condition: service_healthy
+    # Tell Docker how to check the UI is working, so `docker ps` shows "healthy".
+    healthcheck:
+      # Ask the UI's own health path (from the image label io.floci.console.health-path).
+      # wget is available in the image (Alpine). -q quiet, -O- print to stdout instead of a file.
+      test: ["CMD", "wget", "-q", "-O-", "http://localhost:4500/api/health"]
+      # Check every 10 seconds.
+      interval: 10s
+      # Fail a check that takes longer than 3 seconds.
+      timeout: 3s
+      # Mark the container unhealthy after 5 failed checks in a row.
+      retries: 5
+
+# Networks. Compose calls this one "default"; its full Docker name is floci_default (project + name).
+# Floci, the UI, the ECR registry and every ECS task (FLOCI_SERVICES_ECS_DOCKER_NETWORK) join it.
+networks:
+  default:
+    # IP address settings for the network (IPAM = IP Address Management).
+    ipam:
+      config:
+        # The whole network: 172.30.0.0 - 172.30.0.255. Chosen because Docker Desktop and other
+        # Compose projects normally use 172.17-172.22, so it does not clash.
+        - subnet: 172.30.0.0/24
+          # The network's gateway (the first address, Docker's usual choice).
+          gateway: 172.30.0.1
+          # Docker hands out addresses to containers automatically ONLY from this upper half
+          # (172.30.0.128 - .255). The lower half is kept for fixed addresses, so no task can ever
+          # be given Floci's address 172.30.0.10 by accident.
+          ip_range: 172.30.0.128/25
+
+# Named volumes managed by Docker.
+volumes:
+  # Holds Floci's saved state. `docker compose down` keeps it; `docker compose down -v` deletes it.
+  floci-data:

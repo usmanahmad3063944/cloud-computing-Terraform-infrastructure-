@@ -1,0 +1,35 @@
+﻿Testing http://localhost:8080
+Frontend
+  [OK]   / serves the React app
+  [OK]   /login serves the app too (SPA fallback)
+  [OK]   /healthz answers ok
+Backend and database
+  [OK]   /api/health (the API is alive)
+  [OK]   /api/ready (the API reaches Postgres)
+  [OK]   /api/docs (API documentation)
+Accounts
+  [OK]   todos without login are refused (401)
+  [OK]   alice signs up
+  [OK]   bob signs up
+  [OK]   login cookies are HttpOnly and SameSite=strict
+  [OK]   a wrong password is refused (401)
+  [OK]   the session can be refreshed
+Todos
+  [OK]   create
+  [OK]   search finds it
+  [OK]   search for other text finds nothing
+  [OK]   update
+  [OK]   bob cannot read alice's todo (404)
+  [OK]   bob cannot delete alice's todo (404)
+Attachments (S3)
+  [OK]   upload
+  [OK]   download gives back the same bytes
+  [OK]   bob cannot download alice's file (404)
+  [OK]   a script named .png is refused (415)
+  [OK]   a file over 5 MB is refused (413)
+Clean up
+  [OK]   delete the todo and its file
+  [OK]   the file is gone (404)
+  [OK]   log out
+  [OK]   after log out the session is over (401)
+All checks passed

@@ -1,0 +1,5 @@
+floci-aws-ecs-0f3c53b53dc9444c8db990a552ec0211-db 31.39MiB / 512MiB
+floci-aws-sg-0f3c53b53dc9444c8db990a552ec0211 1.863MiB / 15.55GiB
+floci-ui 61.42MiB / 15.55GiB
+floci 81.14MiB / 15.55GiB
+floci-aws-ecr-registry 7.895MiB / 15.55GiB

@@ -1,0 +1,29 @@
+{
+    "memory":  "512",
+    "family":  "step10-from-ecr",
+    "networkMode":  "awsvpc",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "portMappings":  [
+                                                          {
+                                                              "containerPort":  80
+                                                          }
+                                                      ],
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "t",
+                                                                              "awslogs-group":  "/step10/tasks"
+                                                                          }
+                                                          },
+                                     "name":  "web",
+                                     "essential":  true,
+                                     "image":  "localhost:4566/000000000000/us-east-1/todo-frontend:0.0.0-standin"
+                                 }
+                             ],
+    "cpu":  "256"
+}

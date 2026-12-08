@@ -1,0 +1,3 @@
+﻿1. new group                       rule ids: sgr-c6b5de054bcf3cc93   perms: 1
+2. after revoking default          rule ids: sgr-c6b5de054bcf3cc93   perms: 0
+3. after adding own all-out rule   rule ids: sgr-c6b5de054bcf3cc93 sgr-8212df30670651cd9   perms: 1

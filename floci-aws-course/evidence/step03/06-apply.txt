@@ -1,0 +1,10 @@
+﻿aws_s3_bucket.smoke_test: Destroying... [id=step03-terraform-smoke-test]
+aws_s3_bucket.smoke_test: Destruction complete after 0s
+aws_s3_bucket.smoke_test: Creating...
+aws_s3_bucket.smoke_test: Creation complete after 0s [id=step03-terraform-smoke-test]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+smoke_test_bucket = "step03-terraform-smoke-test"

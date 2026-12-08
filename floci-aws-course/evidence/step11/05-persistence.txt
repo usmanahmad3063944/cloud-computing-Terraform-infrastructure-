@@ -1,0 +1,10 @@
+﻿=== B. persistence on EFS
+B1 write a row                                               expected OK   got OK   PASS
+    RESULT OK: CREATE TABLE
+    stopping db task fd2f7fce7abc44f09f0e9741069c2234 (Cloud Map IP 172.18.0.4) - the service must start a replacement
+    new db task 0a63a2236a1e46c7ace515123e3ed44c RUNNING after ~0 s; Cloud Map now: 172.18.0.4
+B2 read the row from the NEW task                            expected OK   got OK   PASS
+    RESULT OK: 1|written before the task was replaced
+--- db log streams (one per task) and whether each ran initdb:
+db/db/fd2f7fce7abc44f09f0e9741069c2234: initdb ran=True, 'Skipping initialization'=False, ready=True
+db/db/0a63a2236a1e46c7ace515123e3ed44c: initdb ran=False, 'Skipping initialization'=True, ready=True

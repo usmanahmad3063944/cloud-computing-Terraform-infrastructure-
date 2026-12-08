@@ -1,0 +1,6 @@
+﻿=== Baseline (Terraform rules as written)
+todo-sg-backend -> db.todo.local:5432            expected ALLOW got ALLOW (4 allowed / 0 blocked) PASS
+todo-sg-frontend -> db.todo.local:5432           expected BLOCK got BLOCK (0 allowed / 4 blocked) PASS
+todo-sg-frontend -> backend.todo.local:8000      expected BLOCK got BLOCK (0 allowed / 4 blocked) PASS
+todo-sg-alb -> backend.todo.local:8000           expected ALLOW got ALLOW (4 allowed / 0 blocked) PASS
+todo-sg-alb -> db.todo.local:5432                expected BLOCK got BLOCK (0 allowed / 4 blocked) PASS

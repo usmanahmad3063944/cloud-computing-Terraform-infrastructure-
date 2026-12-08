@@ -1,0 +1,468 @@
+﻿module.network.aws_vpc.this: Refreshing state... [id=vpc-73d8a65d]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-b7508f2c]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-10b34114]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-3fe55796]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-ff42ea1a]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-0a6ebd14]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-ec1e339b]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-b51f4d9a]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-48c42dbfc842fa374]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-d61bf736]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-c78c0bee]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-94247416]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-6e499d39b46037716]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-6acd867e]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-661f0e55]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-7d737d20]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-275769e4]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-8a984351]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.network.aws_eip.nat will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-48c42dbfc842fa374" -> null
+      - arn                      = "arn:aws:ec2:us-east-1:000000000000:elastic-ip/eipalloc-48c42dbfc842fa374" -> null
+      - association_id           = "eipassoc-c6d695f4f560850e1" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-48c42dbfc842fa374" -> null
+      - network_border_group     = "us-east-1" -> null
+      - network_interface        = "eni-824538133b653a479" -> null
+      - private_dns              = "ip-10-0-1-10.ec2.internal" -> null
+      - private_ip               = "10.0.1.10" -> null
+      - public_dns               = "ec2-203-0-113-1.compute-1.amazonaws.com" -> null
+      - public_ip                = "203.0.113.1" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "us-east-1" -> null
+      - tags                     = {
+          - "Name" = "todo-nat-eip"
+        } -> null
+      - tags_all                 = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-nat-eip"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:us-east-1:000000000000:internet-gateway/igw-b7508f2c" -> null
+      - id       = "igw-b7508f2c" -> null
+      - owner_id = "000000000000" -> null
+      - region   = "us-east-1" -> null
+      - tags     = {
+          - "Name" = "todo-igw"
+        } -> null
+      - tags_all = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-igw"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id   = "vpc-73d8a65d" -> null
+    }
+
+  # module.network.aws_nat_gateway.this will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-48c42dbfc842fa374" -> null
+      - association_id                     = "eipassoc-c6d695f4f560850e1" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-6e499d39b46037716" -> null
+      - network_interface_id               = "eni-824538133b653a479" -> null
+      - private_ip                         = "10.0.1.10" -> null
+      - public_ip                          = "203.0.113.1" -> null
+      - region                             = "us-east-1" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-3fe55796" -> null
+      - tags                               = {
+          - "Name" = "todo-nat"
+        } -> null
+      - tags_all                           = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-nat"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id                             = "vpc-73d8a65d" -> null
+    }
+
+  # module.network.aws_route_table.private will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:us-east-1:000000000000:route-table/rtb-6acd867e" -> null
+      - id               = "rtb-6acd867e" -> null
+      - owner_id         = "000000000000" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-6e499d39b46037716"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "todo-rt-private"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-rt-private"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id           = "vpc-73d8a65d" -> null
+    }
+
+  # module.network.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:us-east-1:000000000000:route-table/rtb-d61bf736" -> null
+      - id               = "rtb-d61bf736" -> null
+      - owner_id         = "000000000000" -> null
+      - propagating_vgws = [] -> null
+      - region           = "us-east-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-b7508f2c"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "todo-rt-public"
+        } -> null
+      - tags_all         = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-rt-public"
+          - "Project"   = "floci-aws-course"
+        } -> null
+      - vpc_id           = "vpc-73d8a65d" -> null
+    }
+
+  # module.network.aws_route_table_association.private["app-a"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-8a984351" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-6acd867e" -> null
+      - subnet_id      = "subnet-ec1e339b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.private["app-b"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-275769e4" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-6acd867e" -> null
+      - subnet_id      = "subnet-ff42ea1a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.private["db-a"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-7d737d20" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-6acd867e" -> null
+      - subnet_id      = "subnet-10b34114" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.private["db-b"] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-661f0e55" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-6acd867e" -> null
+      - subnet_id      = "subnet-b51f4d9a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["public-a"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-94247416" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-d61bf736" -> null
+      - subnet_id      = "subnet-3fe55796" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_route_table_association.public["public-b"] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-c78c0bee" -> null
+      - region         = "us-east-1" -> null
+      - route_table_id = "rtb-d61bf736" -> null
+      - subnet_id      = "subnet-0a6ebd14" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.network.aws_subnet.this["app-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-ec1e339b" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-ec1e339b" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-app-a"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-app-a"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "app"
+        } -> null
+      - vpc_id                                         = "vpc-73d8a65d" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["app-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-ff42ea1a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-ff42ea1a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-app-b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-app-b"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "app"
+        } -> null
+      - vpc_id                                         = "vpc-73d8a65d" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["db-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-10b34114" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-10b34114" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-db-a"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-db-a"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "db"
+        } -> null
+      - vpc_id                                         = "vpc-73d8a65d" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["db-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-b51f4d9a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.22.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-b51f4d9a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-db-b"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-db-b"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "db"
+        } -> null
+      - vpc_id                                         = "vpc-73d8a65d" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["public-a"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-3fe55796" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1a" -> null
+      - availability_zone_id                           = "use1-az1" -> null
+      - cidr_block                                     = "10.0.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-3fe55796" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-public-a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-public-a"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "public"
+        } -> null
+      - vpc_id                                         = "vpc-73d8a65d" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_subnet.this["public-b"] will be destroyed
+  - resource "aws_subnet" "this" {
+      - arn                                            = "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-0a6ebd14" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "us-east-1b" -> null
+      - availability_zone_id                           = "use1-az2" -> null
+      - cidr_block                                     = "10.0.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0a6ebd14" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "000000000000" -> null
+      - region                                         = "us-east-1" -> null
+      - tags                                           = {
+          - "Name" = "todo-public-b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-public-b"
+          - "Project"   = "floci-aws-course"
+          - "Tier"      = "public"
+        } -> null
+      - vpc_id                                         = "vpc-73d8a65d" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.network.aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-73d8a65d" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-0ed0e67cf90228124" -> null
+      - default_route_table_id               = "rtb-ca077d895d996e929" -> null
+      - default_security_group_id            = "sg-80645647720bb4761" -> null
+      - dhcp_options_id                      = "dopt-default" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-73d8a65d" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-ca077d895d996e929" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "000000000000" -> null
+      - region                               = "us-east-1" -> null
+      - tags                                 = {
+          - "Name" = "todo-vpc"
+        } -> null
+      - tags_all                             = {
+          - "ManagedBy" = "terraform"
+          - "Name"      = "todo-vpc"
+          - "Project"   = "floci-aws-course"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 18 to destroy.
+
+Changes to Outputs:
+  - nat_gateway_id = "nat-6e499d39b46037716" -> null
+  - subnet_ids     = {
+      - app-a    = "subnet-ec1e339b"
+      - app-b    = "subnet-ff42ea1a"
+      - db-a     = "subnet-10b34114"
+      - db-b     = "subnet-b51f4d9a"
+      - public-a = "subnet-3fe55796"
+      - public-b = "subnet-0a6ebd14"
+    } -> null
+  - vpc_id         = "vpc-73d8a65d" -> null
+module.network.aws_route_table_association.private["db-a"]: Destroying... [id=rtbassoc-7d737d20]
+module.network.aws_route_table_association.public["public-b"]: Destroying... [id=rtbassoc-c78c0bee]
+module.network.aws_route_table_association.public["public-a"]: Destroying... [id=rtbassoc-94247416]
+module.network.aws_route_table_association.private["db-b"]: Destroying... [id=rtbassoc-661f0e55]
+module.network.aws_route_table_association.private["app-b"]: Destroying... [id=rtbassoc-275769e4]
+module.network.aws_route_table_association.private["app-a"]: Destroying... [id=rtbassoc-8a984351]
+module.network.aws_route_table_association.private["db-a"]: Destruction complete after 0s
+module.network.aws_route_table_association.private["app-b"]: Destruction complete after 0s
+module.network.aws_route_table_association.private["app-a"]: Destruction complete after 0s
+module.network.aws_route_table_association.public["public-b"]: Destruction complete after 0s
+module.network.aws_route_table_association.private["db-b"]: Destruction complete after 0s
+module.network.aws_route_table.private: Destroying... [id=rtb-6acd867e]
+module.network.aws_route_table_association.public["public-a"]: Destruction complete after 0s
+module.network.aws_route_table.public: Destroying... [id=rtb-d61bf736]
+module.network.aws_route_table.private: Destruction complete after 1s
+module.network.aws_nat_gateway.this: Destroying... [id=nat-6e499d39b46037716]
+module.network.aws_route_table.public: Destruction complete after 1s
+module.network.aws_nat_gateway.this: Still destroying... [id=nat-6e499d39b46037716, 00m10s elapsed]
+module.network.aws_nat_gateway.this: Still destroying... [id=nat-6e499d39b46037716, 00m20s elapsed]
+module.network.aws_nat_gateway.this: Destruction complete after 20s
+module.network.aws_eip.nat: Destroying... [id=eipalloc-48c42dbfc842fa374]
+module.network.aws_subnet.this["app-a"]: Destroying... [id=subnet-ec1e339b]
+module.network.aws_subnet.this["db-a"]: Destroying... [id=subnet-10b34114]
+module.network.aws_subnet.this["public-b"]: Destroying... [id=subnet-0a6ebd14]
+module.network.aws_subnet.this["app-b"]: Destroying... [id=subnet-ff42ea1a]
+module.network.aws_subnet.this["db-b"]: Destroying... [id=subnet-b51f4d9a]
+module.network.aws_subnet.this["public-a"]: Destroying... [id=subnet-3fe55796]
+module.network.aws_subnet.this["app-b"]: Destruction complete after 0s
+module.network.aws_eip.nat: Destruction complete after 0s
+module.network.aws_subnet.this["db-b"]: Destruction complete after 0s
+module.network.aws_subnet.this["db-a"]: Destruction complete after 0s
+module.network.aws_subnet.this["public-a"]: Destruction complete after 0s
+module.network.aws_internet_gateway.this: Destroying... [id=igw-b7508f2c]
+module.network.aws_subnet.this["public-b"]: Destruction complete after 0s
+module.network.aws_subnet.this["app-a"]: Destruction complete after 0s
+module.network.aws_internet_gateway.this: Destruction complete after 0s
+module.network.aws_vpc.this: Destroying... [id=vpc-73d8a65d]
+module.network.aws_vpc.this: Destruction complete after 0s
+
+Destroy complete! Resources: 18 destroyed.

@@ -1,0 +1,3 @@
+﻿=== C. execution role without SSM permission
+C1 exec role has NO ssm:GetParameters (AWS: task fails to start) expected FAIL got OK   <<< MISMATCH
+    RESULT OK: 1

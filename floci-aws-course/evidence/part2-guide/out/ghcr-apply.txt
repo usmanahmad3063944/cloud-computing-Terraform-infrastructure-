@@ -1,0 +1,243 @@
+﻿module.cluster.aws_ecs_cluster.this: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:cluster/todo]
+module.database.aws_cloudwatch_log_group.db: Refreshing state... [id=/todo/db]
+module.database.aws_efs_file_system.db: Refreshing state... [id=fs-9a019e34a43446d1b]
+module.registry.aws_ecr_repository.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.backend.data.aws_region.current: Reading...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.registry.aws_ecr_repository.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.security.data.aws_region.current: Reading...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.security.data.aws_caller_identity.current: Reading...
+module.backend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.frontend.data.aws_region.current: Reading...
+module.backend.aws_cloudwatch_log_group.backend: Refreshing state... [id=/todo/backend]
+module.frontend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.database.data.aws_region.current: Reading...
+module.database.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.frontend.aws_cloudwatch_log_group.frontend: Refreshing state... [id=/todo/frontend]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.network.aws_vpc.this: Refreshing state... [id=vpc-b3a49180]
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.database.aws_ssm_parameter.db_password: Refreshing state... [id=/todo/db/password]
+module.backend.aws_ssm_parameter.jwt_secret: Refreshing state... [id=/todo/backend/jwt-secret]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.registry.aws_ecr_lifecycle_policy.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.frontend.aws_ecs_task_definition.frontend: Refreshing state... [id=todo-frontend]
+module.database.aws_ecs_task_definition.db: Refreshing state... [id=todo-db]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-99cd9aef]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-7d116ed3]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-86bb62a8]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-0029fd9c]
+module.cluster.aws_service_discovery_private_dns_namespace.this: Refreshing state... [id=ns-gszn3lpzlrlodroo5y9g]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-4a8830f9]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-cdadeb32]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-421bb412]
+module.loadbalancer.aws_lb_target_group.this["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/3f123d4b492241a5]
+module.loadbalancer.aws_lb_target_group.this["frontend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/efbe675097724028]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-f27e78a34de0adddf]
+module.security.aws_security_group.frontend: Refreshing state... [id=sg-f49919d53dfa2d978]
+module.security.aws_security_group.db: Refreshing state... [id=sg-6f3a0309b5bb8287b]
+module.security.aws_security_group.efs: Refreshing state... [id=sg-84d7e96dae9b912e2]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-1689afea]
+module.security.aws_security_group.backend: Refreshing state... [id=sg-e2dcfc883ca2a73d8]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-9f1e31d41797b8d97]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-1d914e8f21e913fbe]
+module.database.aws_service_discovery_service.db: Refreshing state... [id=srv-fqvrh5ccosfg43ks1fpk]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Refreshing state... [id=sgr-f521070d3d8ffb43d]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-32c57a7ac657f9487]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Refreshing state... [id=sgr-ef45fc6ae3864014b]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Refreshing state... [id=sgr-dbf5750624bce5d23]
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Refreshing state... [id=sgr-84ce26a64de5fb519]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Refreshing state... [id=sgr-80c6439fffa04bc1f]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Refreshing state... [id=sgr-8618fcfb89499022a]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Refreshing state... [id=sgr-f0e067ba5a35cafe4]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Refreshing state... [id=sgr-fe6ec9cb00b93dc82]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Refreshing state... [id=sgr-f6b9d1d643b5cb6b4]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Refreshing state... [id=sgr-9a1215675fe465662]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-b0829ac6]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-c944eef0]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-5add6248e0c595c0e]
+module.database.aws_efs_mount_target.db["db-b"]: Refreshing state... [id=fsmt-0aaae62986e44f33a]
+module.database.aws_efs_mount_target.db["db-a"]: Refreshing state... [id=fsmt-1edb750406704f6cb]
+module.loadbalancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/50afe1aff9314b9f]
+module.database.aws_ecs_service.db: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-80ca54af]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.backend.aws_ecs_task_definition.backend: Refreshing state... [id=todo-backend]
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-333e096e]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-1e945f2f]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-bb12d06c]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-e90b7dc5]
+module.loadbalancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/50afe1aff9314b9f/ea0993c80a2c4d8a]
+module.loadbalancer.aws_lb_listener_rule.path["backend"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener-rule/app/todo-alb/50afe1aff9314b9f/ea0993c80a2c4d8a/ca1090f51b0246ed]
+module.backend.aws_ecs_service.backend: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.frontend.aws_ecs_service.frontend: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # module.backend.aws_ecs_service.backend will be updated in-place
+  ~ resource "aws_ecs_service" "backend" {
+        id                                 = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend"
+        name                               = "todo-backend"
+        tags                               = {
+            "Name" = "todo-backend"
+        }
+      ~ task_definition                    = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-backend:2" -> (known after apply)
+        # (17 unchanged attributes hidden)
+
+        # (4 unchanged blocks hidden)
+    }
+
+  # module.backend.aws_ecs_task_definition.backend must be replaced
+-/+ resource "aws_ecs_task_definition" "backend" {
+      ~ arn                      = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-backend:2" -> (known after apply)
+      ~ arn_without_revision     = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-backend" -> (known after apply)
+      ~ container_definitions    = jsonencode(
+          ~ [
+              ~ {
+                  ~ image            = "localhost:4566/000000000000/us-east-1/todo-backend:1.0.0" -> "localhost:4566/000000000000/us-east-1/todo-backend:1.0.0-ghcr"
+                    name             = "backend"
+                  ~ portMappings     = [
+                      ~ {
+                          - hostPort      = 0
+                            # (2 unchanged attributes hidden)
+                        },
+                    ]
+                    # (4 unchanged attributes hidden)
+                },
+            ] # forces replacement
+        )
+      ~ enable_fault_injection   = false -> (known after apply)
+      ~ id                       = "todo-backend" -> (known after apply)
+      ~ revision                 = 2 -> (known after apply)
+        tags                     = {
+            "Name" = "todo-backend"
+        }
+        # (13 unchanged attributes hidden)
+    }
+
+  # module.frontend.aws_ecs_service.frontend will be updated in-place
+  ~ resource "aws_ecs_service" "frontend" {
+        id                                 = "arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend"
+        name                               = "todo-frontend"
+        tags                               = {
+            "Name" = "todo-frontend"
+        }
+      ~ task_definition                    = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-frontend:2" -> (known after apply)
+        # (17 unchanged attributes hidden)
+
+        # (4 unchanged blocks hidden)
+    }
+
+  # module.frontend.aws_ecs_task_definition.frontend must be replaced
+-/+ resource "aws_ecs_task_definition" "frontend" {
+      ~ arn                      = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-frontend:2" -> (known after apply)
+      ~ arn_without_revision     = "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-frontend" -> (known after apply)
+      ~ container_definitions    = jsonencode(
+          ~ [
+              ~ {
+                  ~ image            = "localhost:4566/000000000000/us-east-1/todo-frontend:1.0.0" -> "localhost:4566/000000000000/us-east-1/todo-frontend:1.0.0-ghcr"
+                    name             = "frontend"
+                  ~ portMappings     = [
+                      ~ {
+                          - hostPort      = 0
+                            # (2 unchanged attributes hidden)
+                        },
+                    ]
+                    # (2 unchanged attributes hidden)
+                },
+            ] # forces replacement
+        )
+      ~ enable_fault_injection   = false -> (known after apply)
+      ~ id                       = "todo-frontend" -> (known after apply)
+      ~ revision                 = 2 -> (known after apply)
+        tags                     = {
+            "Name" = "todo-frontend"
+        }
+        # (13 unchanged attributes hidden)
+    }
+
+Plan: 2 to add, 2 to change, 2 to destroy.
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.frontend.aws_ecs_task_definition.frontend: Destroying... [id=todo-frontend]
+module.backend.aws_ecs_task_definition.backend: Destroying... [id=todo-backend]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.backend.aws_ecs_task_definition.backend: Destruction complete after 0s
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.backend.aws_ecs_task_definition.backend: Creating...
+module.frontend.aws_ecs_task_definition.frontend: Destruction complete after 0s
+module.frontend.aws_ecs_task_definition.frontend: Creating...
+module.backend.aws_ecs_task_definition.backend: Creation complete after 0s [id=todo-backend]
+module.backend.aws_ecs_service.backend: Modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.frontend.aws_ecs_task_definition.frontend: Creation complete after 0s [id=todo-frontend]
+module.frontend.aws_ecs_service.frontend: Modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.frontend.aws_ecs_service.frontend: Modifications complete after 7s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.backend.aws_ecs_service.backend: Still modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend, 00m10s elapsed]
+module.backend.aws_ecs_service.backend: Modifications complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+
+Apply complete! Resources: 2 added, 2 changed, 2 destroyed.
+
+Outputs:
+
+alb_dns_name = "todo-alb-50afe1aff9314b9f.elb.floci"
+app_url = "http://localhost:8080"
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_efs_id = "fs-9a019e34a43446d1b"
+db_host = "db.todo.local"
+db_nacl_id = "acl-1d914e8f21e913fbe"
+db_password_parameter_arn = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+ecr_repository_urls = {
+  "todo-backend" = "localhost:4566/000000000000/us-east-1/todo-backend"
+  "todo-frontend" = "localhost:4566/000000000000/us-east-1/todo-frontend"
+}
+ecs_cluster_name = "todo"
+nat_gateway_id = "nat-5add6248e0c595c0e"
+security_group_ids = {
+  "alb" = "sg-f27e78a34de0adddf"
+  "backend" = "sg-e2dcfc883ca2a73d8"
+  "db" = "sg-6f3a0309b5bb8287b"
+  "efs" = "sg-84d7e96dae9b912e2"
+  "frontend" = "sg-f49919d53dfa2d978"
+}
+subnet_ids = {
+  "app-a" = "subnet-86bb62a8"
+  "app-b" = "subnet-7d116ed3"
+  "db-a" = "subnet-421bb412"
+  "db-b" = "subnet-0029fd9c"
+  "public-a" = "subnet-cdadeb32"
+  "public-b" = "subnet-4a8830f9"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-b3a49180"

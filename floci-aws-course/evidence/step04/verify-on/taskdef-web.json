@@ -1,0 +1,15 @@
+{
+  "family": "verify-web",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "containerDefinitions": [
+    {
+      "name": "web",
+      "image": "public.ecr.aws/nginx/nginx:1.27-alpine",
+      "essential": true,
+      "portMappings": [{"containerPort": 80, "protocol": "tcp"}]
+    }
+  ]
+}

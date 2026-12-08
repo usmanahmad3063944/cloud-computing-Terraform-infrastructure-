@@ -1,0 +1,55 @@
+﻿The push refers to repository [localhost:4566/000000000000/us-east-1/todo-backend]
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+e2de96513ba9: Waiting
+618365c07317: Waiting
+a13df183ba7f: Waiting
+a13b50162360: Waiting
+0513567031b1: Waiting
+3cbf0502908f: Waiting
+511976c6ab3d: Waiting
+911bd3a49d26: Waiting
+ff3fbed5e913: Waiting
+a13b50162360: Mounted from 000000000000/us-east-1/todo-frontend
+e2de96513ba9: Mounted from 000000000000/us-east-1/todo-frontend
+618365c07317: Mounted from 000000000000/us-east-1/todo-frontend
+a13df183ba7f: Mounted from 000000000000/us-east-1/todo-frontend
+0513567031b1: Mounted from 000000000000/us-east-1/todo-frontend
+3cbf0502908f: Mounted from 000000000000/us-east-1/todo-frontend
+511976c6ab3d: Mounted from 000000000000/us-east-1/todo-frontend
+911bd3a49d26: Waiting
+ff3fbed5e913: Waiting
+41a949c7b9ce: Waiting
+3f042e1bd9a0: Waiting
+efbbbb3a0b5c: Waiting
+911bd3a49d26: Mounted from 000000000000/us-east-1/todo-frontend
+ff3fbed5e913: Mounted from 000000000000/us-east-1/todo-frontend
+41a949c7b9ce: Mounted from 000000000000/us-east-1/todo-frontend
+3f042e1bd9a0: Mounted from 000000000000/us-east-1/todo-frontend
+efbbbb3a0b5c: Mounted from 000000000000/us-east-1/todo-frontend
+docker : error from registry: The image tag 1.0.0 already exists in the todo-backend repository and cannot be 
+overwritten because the tag is immutable.
+At line:6 char:70
++ ... ackend'):1.0.0"; docker push "$($repos.'todo-backend'):1.0.0" } *> "$ ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error from regi...g is immutable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

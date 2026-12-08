@@ -1,0 +1,17 @@
+﻿> terraform state list
+(empty)
+> aws ecs list-clusters
+{
+    "clusterArns": []
+}
+> aws ec2 describe-vpcs --filters Name=tag:Name,Values=todo-vpc --query 'Vpcs[].VpcId'
+[]
+> aws ecr describe-repositories --query 'repositories[].repositoryName'
+[]
+> aws s3 ls
+2026-11-29 02:09:25 floci-course-tfstate
+> aws s3 ls s3://floci-course-tfstate/envs/local/
+2026-11-29 02:53:39        929 terraform.tfstate
+> curl.exe -s -o NUL -w '%{http_code}' -m 5 http://localhost:8080/
+000
+

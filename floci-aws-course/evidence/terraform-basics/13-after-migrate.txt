@@ -1,0 +1,9 @@
+﻿> aws s3 ls s3://tf-lab13-state/app/
+2026-11-29 09:07:03       5591 terraform.tfstate
+> terraform state list
+aws_sqs_queue.jobs
+aws_ssm_parameter.secret_in_state
+aws_ssm_parameter.secret_write_only
+> terraform plan
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

@@ -1,0 +1,57 @@
+﻿module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.frontend.aws_ecs_service.frontend: Modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Creating...
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Creating...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["backend"]: Creation complete after 0s [id=sgr-d1a84f43bb825563d]
+module.security.aws_vpc_security_group_ingress_rule.floci_alb_to_tier["frontend"]: Creation complete after 0s [id=sgr-ade55500191a211a0]
+module.database.aws_ecs_service.db: Modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.backend.aws_ecs_service.backend: Modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.frontend.aws_ecs_service.frontend: Still modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend, 00m10s elapsed]
+module.database.aws_ecs_service.db: Still modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db, 00m10s elapsed]
+module.backend.aws_ecs_service.backend: Still modifying... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend, 00m10s elapsed]
+module.frontend.aws_ecs_service.frontend: Modifications complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.database.aws_ecs_service.db: Modifications complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.backend.aws_ecs_service.backend: Modifications complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+
+Apply complete! Resources: 2 added, 3 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns_name = "todo-alb-0a80db10ec674672.elb.floci"
+app_url = "http://localhost:8080"
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_efs_id = "fs-83930e562e6741109"
+db_host = "db.todo.local"
+db_nacl_id = "acl-8b3da7146d5c3d794"
+db_password_parameter_arn = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+ecr_repository_urls = {
+  "todo-backend" = "localhost:4566/000000000000/us-east-1/todo-backend"
+  "todo-frontend" = "localhost:4566/000000000000/us-east-1/todo-frontend"
+}
+ecs_cluster_name = "todo"
+nat_gateway_id = "nat-276299547d3d469be"
+security_group_ids = {
+  "alb" = "sg-17182f3e0d7e6dcbf"
+  "backend" = "sg-7f903c905771f5952"
+  "db" = "sg-4f070021de69a8ab7"
+  "efs" = "sg-f67bdfdc955cd5422"
+  "frontend" = "sg-d4b77cff61d14b662"
+}
+subnet_ids = {
+  "app-a" = "subnet-24b29ac1"
+  "app-b" = "subnet-6df7e4b9"
+  "db-a" = "subnet-6d84addf"
+  "db-b" = "subnet-30d69499"
+  "public-a" = "subnet-048c4c85"
+  "public-b" = "subnet-0e9bce4d"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-5c8065c9"

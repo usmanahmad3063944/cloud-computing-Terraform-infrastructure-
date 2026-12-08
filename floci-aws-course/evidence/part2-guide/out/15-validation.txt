@@ -1,0 +1,19 @@
+﻿terraform : 
+At line:5 char:1
++ terraform plan -no-color *> "$o\15-validation.txt"; "valid $LASTEXITC ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Invalid value for variable
+
+  on main.tf line 39, in module "security":
+  39:   floci_alb_source_cidr = "172.30.0.0/24"
+    ├────────────────
+    │ var.floci_alb_source_cidr is "172.30.0.0/24"
+
+Use a single address ending in /32, so only the load balancer is allowed, not
+the whole network.
+
+This was checked by the validation rule at
+..\..\modules\security\variables.tf:52,3-13.

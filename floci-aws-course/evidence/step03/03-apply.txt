@@ -1,0 +1,17 @@
+﻿aws_s3_bucket.smoke_test: Creating...
+terraform : 
+At line:1 char:539
++ ... ; "=== apply"; terraform apply -no-color "step03.tfplan" 2>&1 | Tee-O ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: listing tags for S3 (Simple Storage) Bucket (step03-terraform-smoke-test): operation error S3 Control: 
+ListTagsForResource, https response error StatusCode: 403, RequestID: 2RP9WP39QYTD4XG8, HostID: 
+geAk8LlLVoj+2RjTQax1/Ha67ghOz2XOvXXK4+UbK7dhCQBXhq7AGmq+9NjmH4aC9Rps9/LFxpZXOi/xJ31M4L6uNo0dB/um, api error 
+AccessDenied: Access Denied
+
+  with aws_s3_bucket.smoke_test,
+  on main.tf line 4, in resource "aws_s3_bucket" "smoke_test":
+   4: resource "aws_s3_bucket" "smoke_test" {
+

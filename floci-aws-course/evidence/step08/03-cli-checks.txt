@@ -1,0 +1,71 @@
+﻿== roles
+todo-backend-task	arn:aws:iam::000000000000:role/todo-backend-task
+todo-ecs-task-execution	arn:aws:iam::000000000000:role/todo-ecs-task-execution
+== trust policy (backend)
+[
+    {
+        "Action": "sts:AssumeRole",
+        "Effect": "Allow",
+        "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+        }
+    }
+]
+== execution role: attached managed
+arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+== managed policy document (from Floci's catalog)
+default version v1
+[
+    [
+        "ecr:GetAuthorizationToken",
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchGetImage",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+    ]
+]
+== execution role inline
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "ssm:GetParameters",
+            "Effect": "Allow",
+            "Resource": "arn:aws:ssm:us-east-1:000000000000:parameter/todo/*",
+            "Sid": "ReadAppSecrets"
+        }
+    ]
+}
+== backend task inline
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "s3:PutObject",
+                "s3:GetObject",
+                "s3:DeleteObject"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::todo-attachments/*",
+            "Sid": "AttachmentObjects"
+        },
+        {
+            "Action": "s3:ListBucket",
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::todo-attachments",
+            "Sid": "AttachmentBucketList"
+        },
+        {
+            "Action": [
+                "ssm:GetParametersByPath",
+                "ssm:GetParameters",
+                "ssm:GetParameter"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ssm:us-east-1:000000000000:parameter/todo/*",
+            "Sid": "ReadAppSettings"
+        }
+    ]
+}

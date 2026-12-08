@@ -1,0 +1,60 @@
+﻿
+########## ch1: change object content -> update in place
+bucket_name = "tf-lab01-notes"
+
+  ~ update in-place
+  # aws_s3_object.hello will be updated in-place
+Plan: 0 to add, 1 to change, 0 to destroy.
+No changes. Your infrastructure matches the configuration.
+and found no differences, so no changes are needed.
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+########## ch2: fifo_queue = "nope"
+Error: Incorrect attribute value type
+  13:   fifo_queue                 = "nope"             # bool
+Inappropriate value for attribute "fifo_queue": a bool is required.
+
+########## ch3: required_version ~> 1.16.0
+Error: Unsupported Terraform Core version
+the constraint may lead to other errors or unexpected behavior.
+ch3: move log group to logs.tf
+
+log_group = "/tf-lab03/app"
+logs_bucket = "tf-lab03-app-logs"
+No changes. Your infrastructure matches the configuration.
+and found no differences, so no changes are needed.
+{
+    "Status": "Enabled"
+}
+
+########## ch4: data source without the bucket
+Error: reading S3 Bucket (tf-lab04-made-by-cli): couldn't find resource
+]
+ch4: remove dark-mode
+  # aws_ssm_parameter.feature["dark-mode"] will be destroyed
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+########## ch5: remove provider = aws.west
+west_queue_url = "http://floci:4566/000000000000/tf-lab05-jobs"
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+########## ch7: environment=test, output by name, send message
+}
+  # aws_sqs_queue.orders must be replaced
+  # aws_sqs_queue.orders_dlq must be replaced
+Plan: 2 to add, 1 to change, 2 to destroy.
+-- output api_token (by name):
+"not-a-real-token-123"
+-- output list line:
+api_token = <sensitive>
+"71f6068d-d875-403c-a519-3895f54b103f"
+{
+    "ApproximateNumberOfMessages": "1"
+}
+
+########## ch8: stale saved plan
+Plan: 3 to add, 0 to change, 0 to destroy.
+topic_arn = "arn:aws:sns:us-east-1:000000000000:tf-lab08-alerts"
+Error: Saved plan is stale
+
+

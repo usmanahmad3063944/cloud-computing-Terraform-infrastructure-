@@ -1,0 +1,8 @@
+﻿aws : 
+At line:8 char:1
++ aws s3api put-bucket-policy --bucket todo-attachments --policy file:/ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (AccessDenied) when calling the PutBucketPolicy operation: Access Denied

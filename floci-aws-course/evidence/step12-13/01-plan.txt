@@ -1,0 +1,596 @@
+﻿module.database.data.aws_region.current: Reading...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.database.aws_cloudwatch_log_group.db: Refreshing state... [id=/todo/db]
+module.frontend.data.aws_region.current: Reading...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.registry.aws_ecr_repository.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.database.aws_efs_file_system.db: Refreshing state... [id=fs-83930e562e6741109]
+module.cluster.aws_ecs_cluster.this: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:cluster/todo]
+module.database.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.frontend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.backend.data.aws_region.current: Reading...
+module.registry.aws_ecr_repository.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.security.data.aws_caller_identity.current: Reading...
+module.security.data.aws_region.current: Reading...
+module.backend.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.security.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-5c8065c9]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.storage.aws_s3_bucket.attachments: Refreshing state... [id=todo-attachments]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.database.aws_ssm_parameter.db_password: Refreshing state... [id=/todo/db/password]
+module.security.data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+module.security.data.aws_iam_policy_document.task_execution_secrets: Reading...
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Reading...
+module.security.data.aws_iam_policy_document.task_execution_secrets: Read complete after 0s [id=1645809746]
+module.security.data.aws_iam_policy_document.ecs_tasks_trust: Read complete after 0s [id=707540579]
+module.security.aws_iam_role.task_execution: Refreshing state... [id=todo-ecs-task-execution]
+module.security.aws_iam_role.backend_task: Refreshing state... [id=todo-backend-task]
+module.registry.aws_ecr_lifecycle_policy.this["todo-frontend"]: Refreshing state... [id=todo-frontend]
+module.registry.aws_ecr_lifecycle_policy.this["todo-backend"]: Refreshing state... [id=todo-backend]
+module.storage.aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_versioning.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_ownership_controls.attachments: Refreshing state... [id=todo-attachments]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=todo-attachments]
+module.security.data.aws_iam_policy_document.backend_task: Reading...
+module.security.data.aws_iam_policy_document.backend_task: Read complete after 0s [id=3082368166]
+module.security.aws_iam_role_policy_attachment.task_execution_managed: Refreshing state... [id=todo-ecs-task-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.security.aws_iam_role_policy.task_execution_secrets: Refreshing state... [id=todo-ecs-task-execution:read-app-secrets]
+module.database.aws_ecs_task_definition.db: Refreshing state... [id=todo-db]
+module.security.aws_iam_role_policy.backend_task: Refreshing state... [id=todo-backend-task:backend-least-privilege]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-7a74d9e4]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-6d84addf]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-6df7e4b9]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-048c4c85]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-0e9bce4d]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-24b29ac1]
+module.security.aws_security_group.backend: Refreshing state... [id=sg-7f903c905771f5952]
+module.security.aws_security_group.db: Refreshing state... [id=sg-4f070021de69a8ab7]
+module.security.aws_security_group.frontend: Refreshing state... [id=sg-d4b77cff61d14b662]
+module.security.aws_security_group.efs: Refreshing state... [id=sg-f67bdfdc955cd5422]
+module.cluster.aws_service_discovery_private_dns_namespace.this: Refreshing state... [id=ns-nb21rg8pi72pvti5twid]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-17182f3e0d7e6dcbf]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-5ace1040]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-30d69499]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-4a2d03b8df377c2d1]
+module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0]: Refreshing state... [id=sgr-be0574828ed5c20e4]
+module.security.aws_vpc_security_group_ingress_rule.efs_from_db: Refreshing state... [id=sgr-b3bdb6e0022d9b787]
+module.security.aws_vpc_security_group_ingress_rule.backend_from_alb: Refreshing state... [id=sgr-e1f013a9269f67114]
+module.security.aws_vpc_security_group_ingress_rule.frontend_from_alb: Refreshing state... [id=sgr-c4b03769f2bbc7c96]
+module.security.aws_vpc_security_group_ingress_rule.alb_http: Refreshing state... [id=sgr-82d8975345746b623]
+module.security.aws_vpc_security_group_egress_rule.all_out["db"]: Refreshing state... [id=sgr-e1b2acddc8bc73227]
+module.security.aws_vpc_security_group_egress_rule.all_out["alb"]: Refreshing state... [id=sgr-6e5dddf8ca8849808]
+module.security.aws_vpc_security_group_egress_rule.all_out["backend"]: Refreshing state... [id=sgr-a7f64d5bed90efbdc]
+module.security.aws_vpc_security_group_egress_rule.all_out["frontend"]: Refreshing state... [id=sgr-0459073e2e7c42cca]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-8450e2ad]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-d15af467]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-276299547d3d469be]
+module.database.aws_efs_mount_target.db["subnet-6d84addf"]: Refreshing state... [id=fsmt-612c81ae51bb4733b]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-8b3da7146d5c3d794]
+module.database.aws_efs_mount_target.db["subnet-30d69499"]: Refreshing state... [id=fsmt-6232ee22a7b24fe48]
+module.database.aws_service_discovery_service.db: Refreshing state... [id=srv-uujrtly0j4dknyzxixed]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-39e96859]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-9edde473]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-8035f4e0]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-ca440e01]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-9ee25537]
+module.database.aws_ecs_service.db: Refreshing state... [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.backend.aws_cloudwatch_log_group.backend will be created
+  + resource "aws_cloudwatch_log_group" "backend" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/todo/backend"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 7
+      + skip_destroy                = false
+      + tags                        = {
+          + "Name" = "/todo/backend"
+        }
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "/todo/backend"
+          + "Project"   = "floci-aws-course"
+        }
+    }
+
+  # module.backend.aws_ecs_service.backend will be created
+  + resource "aws_ecs_service" "backend" {
+      + arn                                = (known after apply)
+      + availability_zone_rebalancing      = (known after apply)
+      + cluster                            = "arn:aws:ecs:us-east-1:000000000000:cluster/todo"
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + health_check_grace_period_seconds  = 60
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "todo-backend"
+      + platform_version                   = (known after apply)
+      + region                             = "us-east-1"
+      + scheduling_strategy                = "REPLICA"
+      + tags                               = {
+          + "Name" = "todo-backend"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-backend"
+          + "Project"   = "floci-aws-course"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = true
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + deployment_configuration (known after apply)
+
+      + load_balancer {
+          + container_name   = "backend"
+          + container_port   = 8000
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = [
+              + "sg-7f903c905771f5952",
+            ]
+          + subnets          = [
+              + "subnet-24b29ac1",
+              + "subnet-6df7e4b9",
+            ]
+        }
+    }
+
+  # module.backend.aws_ecs_task_definition.backend will be created
+  + resource "aws_ecs_task_definition" "backend" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+      + family                   = "todo-backend"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + region                   = "us-east-1"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags                     = {
+          + "Name" = "todo-backend"
+        }
+      + tags_all                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-backend"
+          + "Project"   = "floci-aws-course"
+        }
+      + task_role_arn            = "arn:aws:iam::000000000000:role/todo-backend-task"
+      + track_latest             = false
+    }
+
+  # module.backend.aws_ssm_parameter.jwt_secret will be created
+  + resource "aws_ssm_parameter" "jwt_secret" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + description      = "Signs the login tokens of the todo backend"
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/todo/backend/jwt-secret"
+      + region           = "us-east-1"
+      + tags             = {
+          + "Name" = "/todo/backend/jwt-secret"
+        }
+      + tags_all         = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "/todo/backend/jwt-secret"
+          + "Project"   = "floci-aws-course"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+  # module.frontend.aws_cloudwatch_log_group.frontend will be created
+  + resource "aws_cloudwatch_log_group" "frontend" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/todo/frontend"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-1"
+      + retention_in_days           = 7
+      + skip_destroy                = false
+      + tags                        = {
+          + "Name" = "/todo/frontend"
+        }
+      + tags_all                    = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "/todo/frontend"
+          + "Project"   = "floci-aws-course"
+        }
+    }
+
+  # module.frontend.aws_ecs_service.frontend will be created
+  + resource "aws_ecs_service" "frontend" {
+      + arn                                = (known after apply)
+      + availability_zone_rebalancing      = (known after apply)
+      + cluster                            = "arn:aws:ecs:us-east-1:000000000000:cluster/todo"
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "todo-frontend"
+      + platform_version                   = (known after apply)
+      + region                             = "us-east-1"
+      + scheduling_strategy                = "REPLICA"
+      + tags                               = {
+          + "Name" = "todo-frontend"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-frontend"
+          + "Project"   = "floci-aws-course"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = true
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + deployment_configuration (known after apply)
+
+      + load_balancer {
+          + container_name   = "frontend"
+          + container_port   = 80
+          + target_group_arn = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = [
+              + "sg-d4b77cff61d14b662",
+            ]
+          + subnets          = [
+              + "subnet-24b29ac1",
+              + "subnet-6df7e4b9",
+            ]
+        }
+    }
+
+  # module.frontend.aws_ecs_task_definition.frontend will be created
+  + resource "aws_ecs_task_definition" "frontend" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = jsonencode(
+            [
+              + {
+                  + essential        = true
+                  + image            = "localhost:4566/000000000000/us-east-1/todo-frontend:1.0.0-rc1"
+                  + logConfiguration = {
+                      + logDriver = "awslogs"
+                      + options   = {
+                          + awslogs-group         = "/todo/frontend"
+                          + awslogs-region        = "us-east-1"
+                          + awslogs-stream-prefix = "frontend"
+                        }
+                    }
+                  + name             = "frontend"
+                  + portMappings     = [
+                      + {
+                          + containerPort = 80
+                          + protocol      = "tcp"
+                        },
+                    ]
+                },
+            ]
+        )
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+      + family                   = "todo-frontend"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + region                   = "us-east-1"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags                     = {
+          + "Name" = "todo-frontend"
+        }
+      + tags_all                 = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-frontend"
+          + "Project"   = "floci-aws-course"
+        }
+      + track_latest             = false
+    }
+
+  # module.loadbalancer.aws_lb.this will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = true
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "todo-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "us-east-1"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = [
+          + "sg-17182f3e0d7e6dcbf",
+        ]
+      + subnets                                                      = [
+          + "subnet-048c4c85",
+          + "subnet-0e9bce4d",
+        ]
+      + tags                                                         = {
+          + "Name" = "todo-alb"
+        }
+      + tags_all                                                     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-alb"
+          + "Project"   = "floci-aws-course"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # module.loadbalancer.aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "us-east-1"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags                                                                  = {
+          + "Name" = "todo-http"
+        }
+      + tags_all                                                              = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-http"
+          + "Project"   = "floci-aws-course"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # module.loadbalancer.aws_lb_listener_rule.path["backend"] will be created
+  + resource "aws_lb_listener_rule" "path" {
+      + arn          = (known after apply)
+      + id           = (known after apply)
+      + listener_arn = (known after apply)
+      + priority     = (known after apply)
+      + region       = "us-east-1"
+      + tags         = {
+          + "Name" = "todo-rule-backend"
+        }
+      + tags_all     = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-rule-backend"
+          + "Project"   = "floci-aws-course"
+        }
+
+      + action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + condition {
+          + path_pattern {
+              + regex_values = []
+              + values       = [
+                  + "/api/*",
+                ]
+            }
+        }
+    }
+
+  # module.loadbalancer.aws_lb_target_group.this["backend"] will be created
+  + resource "aws_lb_target_group" "this" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "10"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "todo-tg-backend"
+      + name_prefix                        = (known after apply)
+      + port                               = 8000
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-east-1"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Name" = "todo-tg-backend"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-tg-backend"
+          + "Project"   = "floci-aws-course"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = "vpc-5c8065c9"
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 10
+          + matcher             = "200"
+          + path                = "/api/health"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # module.loadbalancer.aws_lb_target_group.this["frontend"] will be created
+  + resource "aws_lb_target_group" "this" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "10"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "todo-tg-frontend"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-east-1"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Name" = "todo-tg-frontend"
+        }
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Name"      = "todo-tg-frontend"
+          + "Project"   = "floci-aws-course"
+        }
+      + target_type                        = "ip"
+      + vpc_id                             = "vpc-5c8065c9"
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 10
+          + matcher             = "200"
+          + path                = "/healthz"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+Plan: 12 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alb_dns_name              = (known after apply)
+  + app_url                   = "http://localhost:8080"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: step12.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "step12.tfplan"

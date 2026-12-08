@@ -1,0 +1,33 @@
+{
+    "executionRoleArn":  "arn:aws:iam::000000000000:role/todo-ecs-task-execution",
+    "networkMode":  "awsvpc",
+    "cpu":  "256",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "whoami",
+                                     "entryPoint":  [
+                                                        "sh",
+                                                        "-c"
+                                                    ],
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "t",
+                                                                              "awslogs-group":  "/step08/whoami"
+                                                                          }
+                                                          },
+                                     "essential":  true,
+                                     "command":  [
+                                                     "echo \"AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID\"; echo \"CREDS_URI=$AWS_CONTAINER_CREDENTIALS_RELATIVE_URI\"; echo \"ENDPOINT=$AWS_ENDPOINT_URL\"; echo \"identity: $(aws sts get-caller-identity --query Arn --output text 2\u003e\u00261)\"; aws s3 ls s3://floci-course-tfstate \u003e/dev/null 2\u003e\u00261 \u0026\u0026 echo \"state bucket: ALLOWED\" || echo \"state bucket: DENIED\"; aws ec2 describe-vpcs \u003e/dev/null 2\u003e\u00261 \u0026\u0026 echo \"ec2 describe-vpcs: ALLOWED\" || echo \"ec2 describe-vpcs: DENIED\"; sleep 60"
+                                                 ],
+                                     "image":  "public.ecr.aws/aws-cli/aws-cli:2.22.35"
+                                 }
+                             ],
+    "family":  "step08-whoami",
+    "taskRoleArn":  "arn:aws:iam::000000000000:role/todo-backend-task",
+    "memory":  "512"
+}

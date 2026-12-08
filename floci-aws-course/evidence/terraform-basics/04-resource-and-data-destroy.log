@@ -1,0 +1,388 @@
+﻿== 04-resource-and-data  2026-11-27T05:12:43
+data.aws_availability_zones.available: Reading...
+data.aws_s3_bucket.made_by_cli: Reading...
+data.aws_vpc.default: Reading...
+data.aws_ssm_parameter.al2023_ami: Reading...
+data.aws_iam_policy_document.ec2_can_assume: Reading...
+data.aws_caller_identity.current: Reading...
+aws_ssm_parameter.tuned_by_hand: Refreshing state... [id=/tf-lab04/tuned-by-hand]
+aws_sqs_queue.worker[1]: Refreshing state... [id=http://floci:4566/000000000000/tf-lab04-worker-1]
+aws_sqs_queue.worker[0]: Refreshing state... [id=http://floci:4566/000000000000/tf-lab04-worker-0]
+data.aws_region.current: Reading...
+data.aws_iam_policy_document.ec2_can_assume: Read complete after 0s [id=2851119427]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+aws_ssm_parameter.feature["search"]: Refreshing state... [id=/tf-lab04/features/search]
+aws_ssm_parameter.feature["export"]: Refreshing state... [id=/tf-lab04/features/export]
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+data.aws_ssm_parameter.al2023_ami: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+aws_ssm_parameter.feature["dark-mode"]: Refreshing state... [id=/tf-lab04/features/dark-mode]
+aws_iam_role.reader: Refreshing state... [id=tf-lab04-reader]
+data.aws_s3_bucket.made_by_cli: Read complete after 0s [id=tf-lab04-made-by-cli]
+aws_s3_object.report: Refreshing state... [id=tf-lab04-made-by-cli/written-by-terraform.txt]
+aws_ssm_parameter.role_ready: Refreshing state... [id=/tf-lab04/role-ready]
+data.aws_vpc.default: Read complete after 0s [id=vpc-default-us-east-1]
+data.aws_subnets.default: Reading...
+aws_security_group.web: Refreshing state... [id=sg-460dbb18e8b33846d]
+data.aws_subnets.default: Read complete after 0s [id=us-east-1]
+aws_vpc_security_group_ingress_rule.https_from_vpc: Refreshing state... [id=sgr-bd0913a457ea3dbb8]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_iam_role.reader will be destroyed
+  - resource "aws_iam_role" "reader" {
+      - arn                   = "arn:aws:iam::000000000000:role/tf-lab04-reader" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-26T23:54:33Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "tf-lab04-reader" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "tf-lab04-reader" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all              = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - unique_id             = "AROAWBHKMZVEBZGLNEWX" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_s3_object.report will be destroyed
+  - resource "aws_s3_object" "report" {
+      - arn                                   = "arn:aws:s3:::tf-lab04-made-by-cli/written-by-terraform.txt" -> null
+      - bucket                                = "tf-lab04-made-by-cli" -> null
+      - bucket_key_enabled                    = false -> null
+      - content                               = <<-EOT
+            Account: 000000000000
+            Region:  us-east-1
+            Zones:   us-east-1a, us-east-1b, us-east-1c
+            AMI:     ami-0abcdef1234567891
+        EOT -> null
+      - content_type                          = "text/plain" -> null
+      - etag                                  = "595804f3a528378b0fa0ed70ee4ee268" -> null
+      - force_destroy                         = false -> null
+      - id                                    = "tf-lab04-made-by-cli/written-by-terraform.txt" -> null
+      - key                                   = "written-by-terraform.txt" -> null
+      - metadata                              = {} -> null
+      - object_lock_event_hold_duration_days  = 0 -> null
+      - object_lock_event_hold_duration_years = 0 -> null
+      - region                                = "us-east-1" -> null
+      - storage_class                         = "STANDARD" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Course"    = "terraform-basics"
+          - "ManagedBy" = "terraform"
+        } -> null
+        # (16 unchanged attributes hidden)
+    }
+
+  # aws_security_group.web will be destroyed
+  - resource "aws_security_group" "web" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group/sg-460dbb18e8b33846d" -> null
+      - description            = "HTTPS from inside the default VPC" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-460dbb18e8b33846d" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "172.31.0.0/16",
+                ]
+              - description      = "HTTPS from the VPC"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+        ] -> null
+      - name                   = "tf-lab04-web" -> null
+      - owner_id               = "000000000000" -> null
+      - region                 = "us-east-1" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all               = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - vpc_id                 = "vpc-default-us-east-1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_sqs_queue.worker[0] will be destroyed
+  - resource "aws_sqs_queue" "worker" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab04-worker-0" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab04-worker-0" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab04-worker-0" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab04-worker-0" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.worker[1] will be destroyed
+  - resource "aws_sqs_queue" "worker" {
+      - arn                               = "arn:aws:sqs:us-east-1:000000000000:tf-lab04-worker-1" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://floci:4566/000000000000/tf-lab04-worker-1" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "tf-lab04-worker-1" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all                          = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - url                               = "http://floci:4566/000000000000/tf-lab04-worker-1" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.feature["dark-mode"] will be destroyed
+  - resource "aws_ssm_parameter" "feature" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab04/features/dark-mode" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab04/features/dark-mode" -> null
+      - name            = "/tf-lab04/features/dark-mode" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.feature["export"] will be destroyed
+  - resource "aws_ssm_parameter" "feature" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab04/features/export" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab04/features/export" -> null
+      - name            = "/tf-lab04/features/export" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.feature["search"] will be destroyed
+  - resource "aws_ssm_parameter" "feature" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab04/features/search" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab04/features/search" -> null
+      - name            = "/tf-lab04/features/search" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.role_ready will be destroyed
+  - resource "aws_ssm_parameter" "role_ready" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab04/role-ready" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab04/role-ready" -> null
+      - name            = "/tf-lab04/role-ready" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_ssm_parameter.tuned_by_hand will be destroyed
+  - resource "aws_ssm_parameter" "tuned_by_hand" {
+      - arn             = "arn:aws:ssm:us-east-1:000000000000:parameter/tf-lab04/tuned-by-hand" -> null
+      - data_type       = "text" -> null
+      - has_value_wo    = false -> null
+      - id              = "/tf-lab04/tuned-by-hand" -> null
+      - name            = "/tf-lab04/tuned-by-hand" -> null
+      - region          = "us-east-1" -> null
+      - tags            = {
+          - "Lab" = "04-resource-and-data"
+        } -> null
+      - tags_all        = {
+          - "Course"    = "terraform-basics"
+          - "Lab"       = "04-resource-and-data"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - tier            = "Standard" -> null
+      - type            = "String" -> null
+      - value           = (sensitive value) -> null
+      - value_wo        = (write-only attribute) -> null
+      - version         = 1 -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_vpc_security_group_ingress_rule.https_from_vpc will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "https_from_vpc" {
+      - arn                    = "arn:aws:ec2:us-east-1:000000000000:security-group-rule/sgr-bd0913a457ea3dbb8" -> null
+      - cidr_ipv4              = "172.31.0.0/16" -> null
+      - description            = "HTTPS from the VPC" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-bd0913a457ea3dbb8" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-1" -> null
+      - security_group_id      = "sg-460dbb18e8b33846d" -> null
+      - security_group_rule_id = "sgr-bd0913a457ea3dbb8" -> null
+      - tags_all               = {
+          - "Course"    = "terraform-basics"
+          - "ManagedBy" = "terraform"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+Plan: 0 to add, 0 to change, 11 to destroy.
+
+Changes to Outputs:
+  - account_id             = "000000000000" -> null
+  - al2023_ami_id          = "ami-0abcdef1234567891" -> null
+  - availability_zones     = [
+      - "us-east-1a",
+      - "us-east-1b",
+      - "us-east-1c",
+    ] -> null
+  - bucket_made_by_cli_arn = "arn:aws:s3:::tf-lab04-made-by-cli" -> null
+  - default_vpc            = {
+      - cidr_block = "172.31.0.0/16"
+      - id         = "vpc-default-us-east-1"
+      - subnets    = 3
+    } -> null
+  - feature_parameters     = [
+      - "/tf-lab04/features/dark-mode",
+      - "/tf-lab04/features/export",
+      - "/tf-lab04/features/search",
+    ] -> null
+  - region                 = "us-east-1" -> null
+  - security_group_id      = "sg-460dbb18e8b33846d" -> null
+  - worker_queue_urls      = [
+      - "http://floci:4566/000000000000/tf-lab04-worker-0",
+      - "http://floci:4566/000000000000/tf-lab04-worker-1",
+    ] -> null
+aws_ssm_parameter.feature["search"]: Destroying... [id=/tf-lab04/features/search]
+aws_ssm_parameter.feature["export"]: Destroying... [id=/tf-lab04/features/export]
+aws_ssm_parameter.role_ready: Destroying... [id=/tf-lab04/role-ready]
+aws_ssm_parameter.tuned_by_hand: Destroying... [id=/tf-lab04/tuned-by-hand]
+aws_sqs_queue.worker[0]: Destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-0]
+aws_ssm_parameter.feature["dark-mode"]: Destroying... [id=/tf-lab04/features/dark-mode]
+aws_sqs_queue.worker[1]: Destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-1]
+aws_vpc_security_group_ingress_rule.https_from_vpc: Destroying... [id=sgr-bd0913a457ea3dbb8]
+aws_s3_object.report: Destroying... [id=tf-lab04-made-by-cli/written-by-terraform.txt]
+aws_ssm_parameter.feature["export"]: Destruction complete after 0s
+aws_s3_object.report: Destruction complete after 0s
+aws_ssm_parameter.role_ready: Destruction complete after 0s
+aws_ssm_parameter.feature["search"]: Destruction complete after 0s
+aws_ssm_parameter.feature["dark-mode"]: Destruction complete after 0s
+aws_iam_role.reader: Destroying... [id=tf-lab04-reader]
+aws_ssm_parameter.tuned_by_hand: Destruction complete after 0s
+aws_iam_role.reader: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.https_from_vpc: Destruction complete after 0s
+aws_security_group.web: Destroying... [id=sg-460dbb18e8b33846d]
+aws_security_group.web: Destruction complete after 0s
+aws_sqs_queue.worker[1]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-1, 00m10s elapsed]
+aws_sqs_queue.worker[0]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-0, 00m10s elapsed]
+aws_sqs_queue.worker[1]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-1, 00m20s elapsed]
+aws_sqs_queue.worker[0]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-0, 00m20s elapsed]
+aws_sqs_queue.worker[1]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-1, 00m30s elapsed]
+aws_sqs_queue.worker[0]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-0, 00m30s elapsed]
+aws_sqs_queue.worker[0]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-0, 00m40s elapsed]
+aws_sqs_queue.worker[1]: Still destroying... [id=http://floci:4566/000000000000/tf-lab04-worker-1, 00m40s elapsed]
+aws_sqs_queue.worker[0]: Destruction complete after 43s
+aws_sqs_queue.worker[1]: Destruction complete after 43s
+
+Destroy complete! Resources: 11 destroyed.

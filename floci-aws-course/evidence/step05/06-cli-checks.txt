@@ -1,0 +1,63 @@
+﻿== VPC
+vpc-73d8a65d	10.0.0.0/16	available	todo-vpc
+== DNS attrs
+True
+True
+== Subnets
+todo-public-a	10.0.1.0/24	us-east-1a	True	public
+todo-app-a	10.0.11.0/24	us-east-1a	False	app
+todo-app-b	10.0.12.0/24	us-east-1b	False	app
+todo-public-b	10.0.2.0/24	us-east-1b	True	public
+todo-db-a	10.0.21.0/24	us-east-1a	False	db
+todo-db-b	10.0.22.0/24	us-east-1b	False	db
+== IGW
+igw-b7508f2c	available
+== NAT
+nat-6e499d39b46037716	available	subnet-3fe55796	203.0.113.1
+== EIP
+eipalloc-48c42dbfc842fa374	203.0.113.1	vpc
+== Route tables
+[
+    {
+        "name": "todo-rt-public",
+        "routes": [
+            [
+                "10.0.0.0/16",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "igw-b7508f2c"
+            ]
+        ],
+        "subnets": 2
+    },
+    {
+        "name": "todo-rt-private",
+        "routes": [
+            [
+                "10.0.0.0/16",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "nat-6e499d39b46037716"
+            ]
+        ],
+        "subnets": 4
+    },
+    {
+        "name": null,
+        "routes": [
+            [
+                "10.0.0.0/16",
+                "local"
+            ]
+        ],
+        "subnets": 0
+    }
+]
+== Default tags on VPC
+ManagedBy	terraform
+Name	todo-vpc
+Project	floci-aws-course

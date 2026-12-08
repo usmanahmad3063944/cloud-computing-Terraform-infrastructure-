@@ -1,0 +1,6 @@
+﻿shutting-down
+{
+    "Return": true,
+    "GroupId": "sg-bcd52b3dfc6f77092"
+}
+spike cleaned up

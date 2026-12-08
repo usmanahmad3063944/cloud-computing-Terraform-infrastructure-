@@ -1,0 +1,10 @@
+# Terraform working files: downloaded providers and local state. Never commit these.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
+# Keep the provider lock file (.terraform.lock.hcl): it pins the exact provider build for everyone.
+
+# Instructor-only notes, kept local
+docs/instructor-guide/

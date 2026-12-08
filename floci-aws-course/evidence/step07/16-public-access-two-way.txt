@@ -1,0 +1,5 @@
+﻿make_bucket: step07-public-demo
+1. no policy, anonymous GET: 403
+   public-read policy attached (exit 0)
+2. public policy, BPA off, anonymous GET: 200
+3. public policy, BPA on (RestrictPublicBuckets), anonymous GET: 403

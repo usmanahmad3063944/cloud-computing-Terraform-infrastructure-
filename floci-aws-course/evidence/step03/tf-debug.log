@@ -1,0 +1,15 @@
+2026-11-26T06:42:36.911+0500 [INFO]  Terraform version: 1.17.2
+2026-11-26T06:42:36.914+0500 [DEBUG] using github.com/hashicorp/go-tfe v1.112.0
+2026-11-26T06:42:36.914+0500 [DEBUG] using github.com/hashicorp/hcl/v2 v2.24.0
+2026-11-26T06:42:36.914+0500 [DEBUG] using github.com/hashicorp/terraform-svchost v0.2.1
+2026-11-26T06:42:36.914+0500 [DEBUG] using github.com/zclconf/go-cty v1.18.1
+2026-11-26T06:42:36.915+0500 [INFO]  Go runtime version: go1.26.10
+2026-11-26T06:42:36.915+0500 [INFO]  CLI args: []string{"C:\\Users\\ALIENWARE\\scoop\\apps\\terraform\\current\\terraform.exe", "plan", "-no-color", "-out=step03", ".tfplan"}
+2026-11-26T06:42:36.929+0500 [DEBUG] Attempting to open CLI config file: C:\Users\ALIENWARE\AppData\Roaming\terraform.rc
+2026-11-26T06:42:36.941+0500 [DEBUG] File doesn't exist, but doesn't need to. Ignoring.
+2026-11-26T06:42:36.943+0500 [DEBUG] checking for credentials in "C:\\Users\\ALIENWARE\\AppData\\Roaming\\terraform.d\\plugins"
+2026-11-26T06:42:36.944+0500 [DEBUG] checking for credentials in "C:\\Users\\ALIENWARE\\AppData\\Roaming\\terraform.d\\plugins\\windows_amd64"
+2026-11-26T06:42:36.945+0500 [DEBUG] ignoring non-existing provider search directory terraform.d/plugins
+2026-11-26T06:42:36.945+0500 [DEBUG] will search for provider plugins in C:\Users\ALIENWARE\AppData\Roaming\terraform.d\plugins
+2026-11-26T06:42:36.953+0500 [DEBUG] ignoring non-existing provider search directory C:\Users\ALIENWARE\AppData\Roaming\HashiCorp\Terraform\plugins
+2026-11-26T06:42:36.954+0500 [INFO]  CLI command args: []string{"plan", "-no-color", "-out=step03", ".tfplan"}

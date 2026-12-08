@@ -1,0 +1,226 @@
+﻿++ date -u +%FT%TZ
++ echo 'USERDATA_START 2026-11-26T10:54:19Z'
+USERDATA_START 2026-11-26T10:54:19Z
++ id
+uid=0(root) gid=0(root) groups=0(root)
++ uname -a
+Linux 9f7d9266c4ec 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
++ cat /etc/os-release
++ head -2
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
++ grep Cap /proc/self/status
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
++ export DEBIAN_FRONTEND=noninteractive
++ DEBIAN_FRONTEND=noninteractive
++ apt-get update
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:4 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Ign:5 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages
+Ign:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+Get:5 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1563 kB]
+Err:5 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages
+  File has unexpected size (1563110 != 1563114). Mirror sync in progress? [IP: 91.189.91.82 80]
+  Hashes of expected file:
+   - Filesize:1563114 [weak]
+   - SHA256:516e96ddd1615703858a543cf31e4a54212c7e7252c57285c14065709683c8ee
+   - SHA1:1cef053223e19dffdba16f26ee504ba068b32c3a [weak]
+   - MD5Sum:68d30dd004ac9e253d928f6070e62fff [weak]
+  Release file created at: Thu, 26 Nov 2026 07:24:15 +0000
+Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1514 kB]
+Err:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+  
+Fetched 126 kB in 8s (16.6 kB/s)
+Reading package lists...
+E: Failed to fetch http://security.ubuntu.com/ubuntu/dists/noble-security/universe/binary-amd64/Packages.gz  File has unexpected size (1563110 != 1563114). Mirror sync in progress? [IP: 91.189.91.82 80]
+   Hashes of expected file:
+    - Filesize:1563114 [weak]
+    - SHA256:516e96ddd1615703858a543cf31e4a54212c7e7252c57285c14065709683c8ee
+    - SHA1:1cef053223e19dffdba16f26ee504ba068b32c3a [weak]
+    - MD5Sum:68d30dd004ac9e253d928f6070e62fff [weak]
+   Release file created at: Thu, 26 Nov 2026 07:24:15 +0000
+E: Failed to fetch http://security.ubuntu.com/ubuntu/dists/noble-security/main/binary-amd64/Packages.gz  
+E: Some index files failed to download. They have been ignored, or old ones used instead.
++ apt-get install -y --no-install-recommends docker.io curl ca-certificates iproute2
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.5.0-2ubuntu10.16).
+ca-certificates is already the newest version (20260816ubuntu0.24.04.2).
+iproute2 is already the newest version (6.1.0-1ubuntu6.4).
+The following additional packages will be installed:
+  containerd libjansson4 libnftables1 runc
+Suggested packages:
+  aufs-tools btrfs-progs cgroupfs-mount | cgroup-lite debootstrap
+  docker-buildx docker-compose-v2 docker-doc rinse zfs-fuse | zfsutils
+Recommended packages:
+  git pigz ubuntu-fan xz-utils apparmor
+The following NEW packages will be installed:
+  containerd docker.io libjansson4 libnftables1 runc
+0 upgraded, 5 newly installed, 0 to remove and 2 not upgraded.
+Need to get 73.7 MB of archives.
+After this operation, 279 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 libjansson4 amd64 2.14-2build2 [32.8 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnftables1 amd64 1.0.9-1ubuntu0.1 [359 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 runc amd64 1.3.4-0ubuntu1~24.04.1 [9574 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 containerd amd64 2.2.1-0ubuntu1~24.04.4 [28.2 MB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 docker.io amd64 29.1.3-0ubuntu3~24.04.2 [35.6 MB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 73.7 MB in 19s (3846 kB/s)
+Selecting previously unselected package libjansson4:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 12102 files and directories currently installed.)
+Preparing to unpack .../libjansson4_2.14-2build2_amd64.deb ...
+Unpacking libjansson4:amd64 (2.14-2build2) ...
+Selecting previously unselected package libnftables1:amd64.
+Preparing to unpack .../libnftables1_1.0.9-1ubuntu0.1_amd64.deb ...
+Unpacking libnftables1:amd64 (1.0.9-1ubuntu0.1) ...
+Selecting previously unselected package runc.
+Preparing to unpack .../runc_1.3.4-0ubuntu1~24.04.1_amd64.deb ...
+Unpacking runc (1.3.4-0ubuntu1~24.04.1) ...
+Selecting previously unselected package containerd.
+Preparing to unpack .../containerd_2.2.1-0ubuntu1~24.04.4_amd64.deb ...
+Unpacking containerd (2.2.1-0ubuntu1~24.04.4) ...
+Selecting previously unselected package docker.io.
+Preparing to unpack .../docker.io_29.1.3-0ubuntu3~24.04.2_amd64.deb ...
+Unpacking docker.io (29.1.3-0ubuntu3~24.04.2) ...
+Setting up runc (1.3.4-0ubuntu1~24.04.1) ...
+Setting up libjansson4:amd64 (2.14-2build2) ...
+Setting up containerd (2.2.1-0ubuntu1~24.04.4) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/containerd.service → /usr/lib/systemd/system/containerd.service.
+
+Setting up libnftables1:amd64 (1.0.9-1ubuntu0.1) ...
+Setting up docker.io (29.1.3-0ubuntu3~24.04.2) ...
+info: Selecting GID from range 100 to 999 ...
+info: Adding group `docker' (GID 103) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /usr/lib/systemd/system/docker.socket.
+
+invoke-rc.d: unknown initscript, /etc/init.d/docker not found.
+invoke-rc.d: could not determine current runlevel
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
++ nohup setsid dockerd
+++ seq 1 30
++ for i in $(seq 1 30)
++ docker info
++ sleep 1
++ for i in $(seq 1 30)
++ docker info
++ break
++ docker info
++ head -25
+Client:
+ Version:    29.1.3
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  trust: Manage trust on Docker images (Docker Inc.)
+    Version:  29.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-trust
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 0
+ Server Version: 29.1.3
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
++ echo '--- dockerd log tail'
+--- dockerd log tail
++ tail -20 /var/log/dockerd.log
+time="2026-11-26T10:54:54.558513112Z" level=info msg=serving... address=/var/run/docker/containerd/containerd-debug.sock
+time="2026-11-26T10:54:54.558707812Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock.ttrpc
+time="2026-11-26T10:54:54.558819212Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock
+time="2026-11-26T10:54:54.558850412Z" level=info msg="containerd successfully booted in 0.083335s"
+time="2026-11-26T10:54:54.570250607Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-11-26T10:54:54.570578407Z" level=info msg="CDI directory does not exist, skipping: failed to monitor for changes: no such file or directory" dir=/etc/cdi
+time="2026-11-26T10:54:54.570625007Z" level=info msg="CDI directory does not exist, skipping: failed to monitor for changes: no such file or directory" dir=/var/run/cdi
+time="2026-11-26T10:54:54.592461598Z" level=info msg="Creating a containerd client" address=/var/run/docker/containerd/containerd.sock timeout=1m0s
+time="2026-11-26T10:54:54.617518988Z" level=info msg="Loading containers: start."
+time="2026-11-26T10:54:54.617606688Z" level=info msg="Starting daemon with containerd snapshotter integration enabled"
+time="2026-11-26T10:54:54.621314987Z" level=info msg="Restoring containers: start."
+time="2026-11-26T10:54:54.627891284Z" level=info msg="Deleting nftables IPv4 rules" error="exec: \"nft\": executable file not found in $PATH"
+time="2026-11-26T10:54:54.627965184Z" level=info msg="Deleting nftables IPv6 rules" error="exec: \"nft\": executable file not found in $PATH"
+time="2026-11-26T10:54:55.071212708Z" level=info msg="Loading containers: done."
+time="2026-11-26T10:54:55.083788903Z" level=info msg="Docker daemon" commit="29.1.3-0ubuntu3~24.04.2" containerd-snapshotter=true storage-driver=overlayfs version=29.1.3
+time="2026-11-26T10:54:55.084477502Z" level=info msg="Initializing buildkit"
+time="2026-11-26T10:54:55.111797091Z" level=warning msg="git source cannot be enabled: failed to find git binary: exec: \"git\": executable file not found in $PATH"
+time="2026-11-26T10:54:55.122175187Z" level=info msg="Completed buildkit initialization"
+time="2026-11-26T10:54:55.134815682Z" level=info msg="Daemon has completed initialization"
+time="2026-11-26T10:54:55.134950482Z" level=info msg="API listen on /var/run/docker.sock"
++ docker run -d --name web -p 80:80 public.ecr.aws/nginx/nginx:1.27-alpine
+Unable to find image 'public.ecr.aws/nginx/nginx:1.27-alpine' locally
+1.27-alpine: Pulling from nginx/nginx
+39c2ddfd6010: Pulling fs layer
+f18232174bc9: Pulling fs layer
+197eb75867ef: Pulling fs layer
+81bd8ed7ec67: Pulling fs layer
+61ca4f733c80: Pulling fs layer
+d7e507024086: Pulling fs layer
+b464cfdf2a63: Pulling fs layer
+34a64644b756: Pulling fs layer
+b464cfdf2a63: Download complete
+d7e507024086: Download complete
+f18232174bc9: Download complete
+34a64644b756: Download complete
+81bd8ed7ec67: Download complete
+197eb75867ef: Download complete
+f18232174bc9: Pull complete
+61ca4f733c80: Download complete
+b464cfdf2a63: Pull complete
+61ca4f733c80: Pull complete
+d7e507024086: Pull complete
+81bd8ed7ec67: Pull complete
+34a64644b756: Pull complete
+197eb75867ef: Pull complete
+39c2ddfd6010: Download complete
+39c2ddfd6010: Pull complete
+Digest: sha256:8f755514b13901f9dc92627c363552ecfedc2e7e13fa36471e5bf0d4188cf21c
+Status: Downloaded newer image for public.ecr.aws/nginx/nginx:1.27-alpine
+docker: Error response from daemon: failed to mount /tmp/containerd-mount113185823: mount source: "overlay", target: "/tmp/containerd-mount113185823", fstype: overlay, flags: 0, data: "workdir=/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/9/work,upperdir=/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/9/fs,lowerdir=/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/8/fs:/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs:/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/6/fs:/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/5/fs:/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/4/fs:/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/3/fs:/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/2/fs:/var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/1/fs,index=off", err: invalid argument
+
+Run 'docker run --help' for more information
++ sleep 3
++ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
++ curl -s -o /dev/null -w 'local nginx http=%{http_code}\n' http://localhost:80/
+local nginx http=000
+++ date -u +%FT%TZ
++ echo 'USERDATA_DONE 2026-11-26T10:55:09Z'
+USERDATA_DONE 2026-11-26T10:55:09Z

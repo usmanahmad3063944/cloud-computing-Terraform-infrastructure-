@@ -1,0 +1,10 @@
+﻿nat_gateway_id = "nat-6e499d39b46037716"
+subnet_ids = {
+  "app-a" = "subnet-ec1e339b"
+  "app-b" = "subnet-ff42ea1a"
+  "db-a" = "subnet-10b34114"
+  "db-b" = "subnet-b51f4d9a"
+  "public-a" = "subnet-3fe55796"
+  "public-b" = "subnet-0a6ebd14"
+}
+vpc_id = "vpc-73d8a65d"

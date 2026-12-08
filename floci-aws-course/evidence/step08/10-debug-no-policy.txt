@@ -1,0 +1,5 @@
+﻿policies on role now: backend-least-privilege | attached: 
+A. policy present                  put=ALLOWED list=ALLOWED ssm=ALLOWED  (arn:aws:sts::000000000000:assumed-role/todo-backend-task/student-test)
+policies on role now: ''
+B. right after delete              put=ALLOWED list=DENIED(AccessDenied) ssm=DENIED(AccessDeniedException)  (arn:aws:sts::000000000000:assumed-role/todo-backend-task/student-test)
+C. 70 s after delete               put=ALLOWED list=DENIED(AccessDenied) ssm=DENIED(AccessDeniedException)  (arn:aws:sts::000000000000:assumed-role/todo-backend-task/student-test)

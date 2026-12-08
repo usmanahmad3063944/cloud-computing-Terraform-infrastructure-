@@ -1,0 +1,19 @@
+﻿lab SG egress rules now: 1
+=== to the database (sg-db temporarily open to 0.0.0.0/0 on 5432)
+--- N1. egress 5432 to the WRONG subnet 10.0.11.0/24 (app-a, where the instance is)
+Success db:5432 ALLOWED
+--- N2. egress on the WRONG port 5433 to sg-db
+Success db:5432 ALLOWED
+--- N3. egress 5432 to the WRONG security group sg-frontend
+Success db:5432 ALLOWED
+--- P1. egress 5432 to sg-db (control)
+Success db:5432 ALLOWED
+=== to the internet (https://public.ecr.aws)
+--- I1. no egress rule
+Success internet https BLOCKED
+--- I2. egress tcp 80 only
+Success internet https BLOCKED
+--- I3. egress tcp 443 to 0.0.0.0/0
+Success internet https ALLOWED (308)
+=== DNS needs no rule? (getent with no egress)
+Success 172.18.0.4 db.todo.local 99.83.145.10 a961edf72200aa9b1.awsglobalaccelerator.com public.ecr.aws 75.2.101.78 a961edf72200aa9b1.awsglobalaccelerator.com public.ecr.aws 99.83.145.10 a961edf72200aa9b1.awsglobalaccelerator.com public.ecr.aws 75.2.101.78 a961edf72200aa9b1.awsglobalaccelerator.com public.ecr.aws

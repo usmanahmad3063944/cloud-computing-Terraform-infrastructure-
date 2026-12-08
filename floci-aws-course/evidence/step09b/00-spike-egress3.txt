@@ -1,0 +1,9 @@
+﻿egress: no egress rule                             expected BLOCKED  got BLOCKED  PASS
+egress: 5432 to 0.0.0.0/0                          expected ALLOWED  got ALLOWED  PASS
+egress: 5432 to VPC CIDR 10.0.0.0/16               expected ALLOWED  got ALLOWED  PASS
+egress: 5432 to db subnets 10.0.21.0/24 + 10.0.22.0/24 expected ALLOWED  got ALLOWED  PASS
+egress: 5432 to security group sg-db               expected ALLOWED  got ALLOWED  PASS
+egress: 5432 to WRONG subnet 10.0.11.0/24 (app-a)  expected BLOCKED  got BLOCKED  PASS
+egress: WRONG port 5433 to sg-db                   expected BLOCKED  got BLOCKED  PASS
+egress: 5432 to WRONG group sg-frontend            expected BLOCKED  got BLOCKED  PASS
+sg-db temporary rule removed; sg-db ingress now: 5432		sg-7f903c905771f5952

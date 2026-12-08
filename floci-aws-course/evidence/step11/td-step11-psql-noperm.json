@@ -1,0 +1,54 @@
+{
+    "memory":  "512",
+    "executionRoleArn":  "arn:aws:iam::000000000000:role/step11-exec-no-ssm",
+    "family":  "step11-psql-noperm",
+    "networkMode":  "awsvpc",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "probe",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "us-east-1",
+                                                                              "awslogs-stream-prefix":  "p",
+                                                                              "awslogs-group":  "/step11/probe"
+                                                                          }
+                                                          },
+                                     "environment":  [
+                                                         {
+                                                             "value":  "db.todo.local",
+                                                             "name":  "PGHOST"
+                                                         },
+                                                         {
+                                                             "value":  "todo",
+                                                             "name":  "PGUSER"
+                                                         },
+                                                         {
+                                                             "value":  "todo",
+                                                             "name":  "PGDATABASE"
+                                                         },
+                                                         {
+                                                             "value":  "5",
+                                                             "name":  "PGCONNECT_TIMEOUT"
+                                                         }
+                                                     ],
+                                     "essential":  true,
+                                     "command":  [
+                                                     "sh",
+                                                     "-c",
+                                                     "echo \"PROBE $PROBE_LABEL\"; if out=$(psql -X -A -t -v ON_ERROR_STOP=1 -c \"$SQL\" 2\u003e\u00261); then echo \"RESULT OK: $out\"; else echo \"RESULT FAIL: $out\"; fi; sleep 30"
+                                                 ],
+                                     "secrets":  [
+                                                     {
+                                                         "valueFrom":  "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password",
+                                                         "name":  "PGPASSWORD"
+                                                     }
+                                                 ],
+                                     "image":  "public.ecr.aws/docker/library/postgres:17.12-alpine"
+                                 }
+                             ],
+    "cpu":  "256"
+}

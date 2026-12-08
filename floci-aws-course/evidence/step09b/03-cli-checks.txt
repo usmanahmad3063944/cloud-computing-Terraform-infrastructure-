@@ -1,0 +1,46 @@
+﻿--- instance
+{
+    "state": "running",
+    "type": "t3.micro",
+    "ami": "ami-0abcdef1234567891",
+    "subnet": "subnet-24b29ac1",
+    "privateIp": "10.0.11.25",
+    "publicIp": null,
+    "profile": "arn:aws:iam::000000000000:instance-profile/todo-ec2-lab",
+    "sgs": [
+        "todo-sg-lab"
+    ],
+    "imdsTokens": "required"
+}
+--- tags
+Project	floci-aws-course
+ManagedBy	terraform
+Name	todo-ec2-lab
+Lab	step-9b
+--- AMI behind the SSM public parameter
+ami-0abcdef1234567891
+al2023-ami-2023.0.20230315.0-kernel-6.1-x86_64	137112412989	x86_64
+--- user data stored on the instance (decoded)
+#!/bin/bash
+mkdir -p /opt/todo-lab
+echo "Hello from the todo EC2 lab. User data ran at $(date -u)." > /opt/todo-lab/hello.txt
+
+--- todo-sg-lab rules (from describe-security-groups)
+{
+    "inbound": [],
+    "outbound": [
+        {
+            "proto": "tcp",
+            "from": 443,
+            "to": 443,
+            "cidr": "0.0.0.0/0",
+            "sg": null
+        }
+    ]
+}
+--- instance profile -> role -> policy
+todo-ec2-lab
+AmazonSSMManagedInstanceCore
+--- SSM: is the instance a managed instance?
+[]
+Run Command with --cloud-watch-output-config CloudWatchOutputEnabled=true: status Success, but no log stream was created in /todo/ec2-lab (log group removed again).

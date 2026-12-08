@@ -1,0 +1,109 @@
+﻿ephemeral.aws_secretsmanager_random_password.db: Opening...
+ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+ephemeral.aws_secretsmanager_random_password.db: Closing...
+ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.jobs will be created
+  + resource "aws_sqs_queue" "jobs" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "tf-lab13-jobs"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab" = "13-remote-state"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "13-remote-state"
+          + "ManagedBy" = "terraform"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # aws_ssm_parameter.secret_in_state will be created
+  + resource "aws_ssm_parameter" "secret_in_state" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab13/secret-in-state"
+      + region         = "us-east-1"
+      + tags           = {
+          + "Lab" = "13-remote-state"
+        }
+      + tags_all       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "13-remote-state"
+          + "ManagedBy" = "terraform"
+        }
+      + tier           = (known after apply)
+      + type           = "SecureString"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_ssm_parameter.secret_write_only will be created
+  + resource "aws_ssm_parameter" "secret_write_only" {
+      + arn              = (known after apply)
+      + data_type        = (known after apply)
+      + has_value_wo     = (known after apply)
+      + id               = (known after apply)
+      + insecure_value   = (known after apply)
+      + key_id           = (known after apply)
+      + name             = "/tf-lab13/secret-write-only"
+      + region           = "us-east-1"
+      + tags             = {
+          + "Lab" = "13-remote-state"
+        }
+      + tags_all         = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "13-remote-state"
+          + "ManagedBy" = "terraform"
+        }
+      + tier             = (known after apply)
+      + type             = "SecureString"
+      + value            = (sensitive value)
+      + value_wo         = (write-only attribute)
+      + value_wo_version = 1
+      + version          = (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+ephemeral.aws_secretsmanager_random_password.db: Opening...
+aws_ssm_parameter.secret_in_state: Creating...
+aws_sqs_queue.jobs: Creating...
+ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+aws_ssm_parameter.secret_write_only: Creating...
+aws_ssm_parameter.secret_in_state: Creation complete after 0s [id=/tf-lab13/secret-in-state]
+aws_ssm_parameter.secret_write_only: Creation complete after 0s [id=/tf-lab13/secret-write-only]
+ephemeral.aws_secretsmanager_random_password.db: Closing...
+ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+aws_sqs_queue.jobs: Still creating... [00m10s elapsed]
+aws_sqs_queue.jobs: Still creating... [00m20s elapsed]
+aws_sqs_queue.jobs: Creation complete after 26s [id=http://floci:4566/000000000000/tf-lab13-jobs]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.

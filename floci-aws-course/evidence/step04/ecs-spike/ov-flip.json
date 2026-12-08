@@ -1,0 +1,1 @@
+{"containerOverrides":[{"name":"probe","command":["sh","-c","for i in 1 2 3 4 5 6 7 8 9 10 11 12; do if nc -z -w 2 db.todo.local 5432; then echo \"t=$i ALLOWED\"; else echo \"t=$i BLOCKED\"; fi; sleep 3; done; sleep 300"]}]}

@@ -1,0 +1,392 @@
+﻿data.aws_iam_policy_document.reports: Reading...
+data.aws_iam_policy_document.reports: Read complete after 0s [id=2762371697]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_route_table.app will be created
+  + resource "aws_route_table" "app" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-app"
+        }
+      + tags_all         = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-app"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table_association.app["app-a"] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.app["app-b"] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_security_group.web will be created
+  + resource "aws_security_group" "web" {
+      + arn                    = (known after apply)
+      + description            = "Web servers: ports from var.ingress_rules"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "tf-lab11-web"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-web"
+        }
+      + tags_all               = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-web"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_ssm_parameter.policy will be created
+  + resource "aws_ssm_parameter" "policy" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab11/reports-policy"
+      + region         = "us-east-1"
+      + tags           = {
+          + "Lab" = "11-collections"
+        }
+      + tags_all       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_subnet.this["app-a"] will be created
+  + resource "aws_subnet" "this" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.11.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-app-a"
+          + "Tier" = "app"
+        }
+      + tags_all                                       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-app-a"
+          + "Tier"      = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.this["app-b"] will be created
+  + resource "aws_subnet" "this" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.11.12.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-app-b"
+          + "Tier" = "app"
+        }
+      + tags_all                                       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-app-b"
+          + "Tier"      = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.this["db-a"] will be created
+  + resource "aws_subnet" "this" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.11.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-db-a"
+          + "Tier" = "db"
+        }
+      + tags_all                                       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-db-a"
+          + "Tier"      = "db"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.this["public-a"] will be created
+  + resource "aws_subnet" "this" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.11.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-public-a"
+          + "Tier" = "public"
+        }
+      + tags_all                                       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-public-a"
+          + "Tier"      = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_vpc.this will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.11.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = (known after apply)
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Lab"  = "11-collections"
+          + "Name" = "tf-lab11-vpc"
+        }
+      + tags_all                             = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "11-collections"
+          + "ManagedBy" = "terraform"
+          + "Name"      = "tf-lab11-vpc"
+        }
+    }
+
+  # aws_vpc_security_group_ingress_rule.web["443"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.11.0.0/16"
+      + description            = "HTTPS"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Course"    = "terraform-basics"
+          + "ManagedBy" = "terraform"
+        }
+      + to_port                = 443
+    }
+
+  # aws_vpc_security_group_ingress_rule.web["80"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "web" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "10.11.0.0/16"
+      + description            = "HTTP"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Course"    = "terraform-basics"
+          + "ManagedBy" = "terraform"
+        }
+      + to_port                = 80
+    }
+
+Plan: 12 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_subnet_ids      = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + cidrs_by_tier       = {
+      + app    = [
+          + "10.11.11.0/24",
+          + "10.11.12.0/24",
+        ]
+      + db     = [
+          + "10.11.21.0/24",
+        ]
+      + public = [
+          + "10.11.1.0/24",
+        ]
+    }
+  + open_ports          = [
+      + "443",
+      + "80",
+    ]
+  + policy_statements   = [
+      + "ReadBucket0",
+      + "ReadBucket1",
+    ]
+  + subnet_ids          = {
+      + app-a    = (known after apply)
+      + app-b    = (known after apply)
+      + db-a     = (known after apply)
+      + public-a = (known after apply)
+    }
+aws_ssm_parameter.policy: Creating...
+aws_vpc.this: Creating...
+aws_ssm_parameter.policy: Creation complete after 1s [id=/tf-lab11/reports-policy]
+aws_vpc.this: Creation complete after 1s [id=vpc-4fedaae6]
+aws_route_table.app: Creating...
+aws_subnet.this["public-a"]: Creating...
+aws_subnet.this["db-a"]: Creating...
+aws_subnet.this["app-a"]: Creating...
+aws_security_group.web: Creating...
+aws_subnet.this["app-b"]: Creating...
+aws_subnet.this["app-b"]: Creation complete after 0s [id=subnet-8d10e845]
+aws_subnet.this["db-a"]: Creation complete after 0s [id=subnet-415197b4]
+aws_subnet.this["app-a"]: Creation complete after 0s [id=subnet-3de6d17b]
+aws_subnet.this["public-a"]: Creation complete after 0s [id=subnet-e1da0d87]
+aws_route_table.app: Creation complete after 0s [id=rtb-a4f950f1]
+aws_route_table_association.app["app-a"]: Creating...
+aws_route_table_association.app["app-b"]: Creating...
+aws_route_table_association.app["app-a"]: Creation complete after 0s [id=rtbassoc-312ff211]
+aws_route_table_association.app["app-b"]: Creation complete after 0s [id=rtbassoc-ebf33199]
+aws_security_group.web: Creation complete after 1s [id=sg-cccf654e1da7769cc]
+aws_vpc_security_group_ingress_rule.web["80"]: Creating...
+aws_vpc_security_group_ingress_rule.web["443"]: Creating...
+aws_vpc_security_group_ingress_rule.web["443"]: Creation complete after 1s [id=sgr-1402f8badaddd8da0]
+aws_vpc_security_group_ingress_rule.web["80"]: Creation complete after 1s [id=sgr-c18adfc79a6dcc1b3]
+
+Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_subnet_ids = [
+  "subnet-3de6d17b",
+  "subnet-8d10e845",
+]
+cidrs_by_tier = {
+  "app" = [
+    "10.11.11.0/24",
+    "10.11.12.0/24",
+  ]
+  "db" = [
+    "10.11.21.0/24",
+  ]
+  "public" = [
+    "10.11.1.0/24",
+  ]
+}
+open_ports = [
+  "443",
+  "80",
+]
+policy_statements = [
+  "ReadBucket0",
+  "ReadBucket1",
+]
+subnet_ids = {
+  "app-a" = "subnet-3de6d17b"
+  "app-b" = "subnet-8d10e845"
+  "db-a" = "subnet-415197b4"
+  "public-a" = "subnet-e1da0d87"
+}

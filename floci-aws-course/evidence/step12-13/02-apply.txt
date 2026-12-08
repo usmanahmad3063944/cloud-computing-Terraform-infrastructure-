@@ -1,0 +1,76 @@
+﻿module.database.ephemeral.aws_secretsmanager_random_password.db: Opening...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening...
+module.frontend.aws_cloudwatch_log_group.frontend: Creating...
+module.loadbalancer.aws_lb.this: Creating...
+module.backend.aws_cloudwatch_log_group.backend: Creating...
+module.loadbalancer.aws_lb_target_group.this["backend"]: Creating...
+module.loadbalancer.aws_lb_target_group.this["frontend"]: Creating...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Opening complete after 0s
+module.backend.aws_ssm_parameter.jwt_secret: Creating...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Opening complete after 0s
+module.frontend.aws_cloudwatch_log_group.frontend: Creation complete after 0s [id=/todo/frontend]
+module.frontend.aws_ecs_task_definition.frontend: Creating...
+module.backend.aws_cloudwatch_log_group.backend: Creation complete after 0s [id=/todo/backend]
+module.backend.aws_ssm_parameter.jwt_secret: Creation complete after 0s [id=/todo/backend/jwt-secret]
+module.backend.aws_ecs_task_definition.backend: Creating...
+module.frontend.aws_ecs_task_definition.frontend: Creation complete after 0s [id=todo-frontend]
+module.loadbalancer.aws_lb_target_group.this["frontend"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-frontend/0b88155adcff46db]
+module.backend.aws_ecs_task_definition.backend: Creation complete after 0s [id=todo-backend]
+module.loadbalancer.aws_lb_target_group.this["backend"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/todo-tg-backend/e96c5be27b2341b4]
+module.loadbalancer.aws_lb.this: Still creating... [00m10s elapsed]
+module.loadbalancer.aws_lb.this: Still creating... [00m20s elapsed]
+module.loadbalancer.aws_lb.this: Still creating... [00m30s elapsed]
+module.loadbalancer.aws_lb.this: Still creating... [00m40s elapsed]
+module.loadbalancer.aws_lb.this: Still creating... [00m50s elapsed]
+module.loadbalancer.aws_lb.this: Still creating... [01m00s elapsed]
+module.loadbalancer.aws_lb.this: Creation complete after 1m0s [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/todo-alb/0a80db10ec674672]
+module.loadbalancer.aws_lb_listener.http: Creating...
+module.loadbalancer.aws_lb_listener.http: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener/app/todo-alb/0a80db10ec674672/d2f1846546c74654]
+module.loadbalancer.aws_lb_listener_rule.path["backend"]: Creating...
+module.loadbalancer.aws_lb_listener_rule.path["backend"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-1:000000000000:listener-rule/app/todo-alb/0a80db10ec674672/d2f1846546c74654/83e26fc547384949]
+module.frontend.aws_ecs_service.frontend: Creating...
+module.backend.aws_ecs_service.backend: Creating...
+module.frontend.aws_ecs_service.frontend: Still creating... [00m10s elapsed]
+module.backend.aws_ecs_service.backend: Still creating... [00m10s elapsed]
+module.frontend.aws_ecs_service.frontend: Creation complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.backend.aws_ecs_service.backend: Creation complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing...
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing...
+module.database.ephemeral.aws_secretsmanager_random_password.db: Closing complete after 0s
+module.backend.ephemeral.aws_secretsmanager_random_password.jwt: Closing complete after 0s
+
+Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns_name = "todo-alb-0a80db10ec674672.elb.floci"
+app_url = "http://localhost:8080"
+attachments_bucket = "todo-attachments"
+backend_task_role_arn = "arn:aws:iam::000000000000:role/todo-backend-task"
+db_efs_id = "fs-83930e562e6741109"
+db_host = "db.todo.local"
+db_nacl_id = "acl-8b3da7146d5c3d794"
+db_password_parameter_arn = "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+ecr_repository_urls = {
+  "todo-backend" = "localhost:4566/000000000000/us-east-1/todo-backend"
+  "todo-frontend" = "localhost:4566/000000000000/us-east-1/todo-frontend"
+}
+ecs_cluster_name = "todo"
+nat_gateway_id = "nat-276299547d3d469be"
+security_group_ids = {
+  "alb" = "sg-17182f3e0d7e6dcbf"
+  "backend" = "sg-7f903c905771f5952"
+  "db" = "sg-4f070021de69a8ab7"
+  "efs" = "sg-f67bdfdc955cd5422"
+  "frontend" = "sg-d4b77cff61d14b662"
+}
+subnet_ids = {
+  "app-a" = "subnet-24b29ac1"
+  "app-b" = "subnet-6df7e4b9"
+  "db-a" = "subnet-6d84addf"
+  "db-b" = "subnet-30d69499"
+  "public-a" = "subnet-048c4c85"
+  "public-b" = "subnet-0e9bce4d"
+}
+task_execution_role_arn = "arn:aws:iam::000000000000:role/todo-ecs-task-execution"
+vpc_id = "vpc-5c8065c9"

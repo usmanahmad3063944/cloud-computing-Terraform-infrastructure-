@@ -1,0 +1,109 @@
+﻿--- 1. service and task
+{
+    "status": "ACTIVE",
+    "desired": 1,
+    "running": 1,
+    "taskDef": "arn:aws:ecs:us-east-1:000000000000:task-definition/todo-db:1",
+    "registry": "arn:aws:servicediscovery:us-east-1:000000000000:service/srv-uujrtly0j4dknyzxixed",
+    "minHealthy": 0,
+    "maxPercent": 100
+}
+{
+    "last": "RUNNING",
+    "health": "UNKNOWN",
+    "containerHealth": "UNKNOWN",
+    "image": "public.ecr.aws/docker/library/postgres:17.12-alpine",
+    "ip": "10.0.22.10",
+    "subnet": "subnet-30d69499"
+}
+--- 2. Cloud Map: instances registered for db
+[
+    {
+        "id": "fd2f7fce7abc44f09f0e9741069c2234",
+        "ip": "172.18.0.4",
+        "port": null
+    }
+]
+aws : 
+At D:\Learning AWS using floci\floci-aws-course\evidence\step11\cli-checks.ps1:11 char:1
++ aws servicediscovery discover-instances --namespace-name todo.local - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: Could not connect to the endpoint URL: "http://data-localhost:4566/"
+Route 53 zone: /hostedzone/ZMTSE8ANH1KONSE	True
+--- 3. password parameter
+{
+    "name": "/todo/db/password",
+    "type": "SecureString",
+    "keyId": "alias/aws/ssm",
+    "version": 1,
+    "tier": "Standard"
+}
+decrypted length: 32, letters/digits only: True
+value WITHOUT --with-decryption is ciphertext (differs from plaintext): True
+--- 4. where the password is NOT
+task definition holds only a reference:
+[
+    {
+        "name": "POSTGRES_PASSWORD",
+        "valueFrom": "arn:aws:ssm:us-east-1:000000000000:parameter/todo/db/password"
+    }
+]
+task definition JSON contains the plaintext: False
+Terraform state contains the plaintext: False
+state shows for value_wo: "value_wo": null
+--- 5. EFS
+{
+    "id": "fs-83930e562e6741109",
+    "encrypted": true,
+    "state": "available",
+    "mode": "generalPurpose",
+    "throughput": "bursting"
+}
+-------------------------------------------------------------
+|                   DescribeMountTargets                    |
++------------+------------+------------+--------------------+
+|     az     |    ip      |   state    |      subnet        |
++------------+------------+------------+--------------------+
+|  us-east-1a|  10.0.0.10 |  available |  subnet-6d84addf   |
+|  us-east-1a|  10.0.0.10 |  available |  subnet-30d69499   |
++------------+------------+------------+--------------------+
+fsmt-612c81ae51bb4733b SGs: sg-f67bdfdc955cd5422
+fsmt-6232ee22a7b24fe48 SGs: sg-f67bdfdc955cd5422
+--- 6. database log
+
+The files belonging to this database system will be owned by user "postgres".	This user must also own the server 
+process.	The database cluster will be initialized with locale "en_US.utf8".	The default database encoding has 
+accordingly been set to "UTF8".	The default text search configuration will be set to "english".	Data page checksums 
+are disabled.	fixing permissions on existing directory /var/lib/postgresql/data/pgdata ... ok	creating subdirectories 
+... ok	selecting dynamic shared memory implementation ... posix	selecting default "max_connections" ... 100	selecting 
+default "shared_buffers" ... 128MB	selecting default time zone ... UTC	creating configuration files ... ok	running 
+bootstrap script ... ok	sh: locale: not found	2026-11-26 22:26:35.148 UTC [36] WARNING:  no usable system locales were 
+found	performing post-bootstrap initialization ... ok	initdb: warning: enabling "trust" authentication for local 
+connections	initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and 
+--auth-host, the next time you run initdb.	syncing data to disk ... ok	Success. You can now start the database server 
+using:	    pg_ctl -D /var/lib/postgresql/data/pgdata -l logfile start	waiting for server to start....2026-11-26 
+22:26:42.247 UTC [42] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 
+64-bit	2026-11-26 22:26:42.252 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"	2026-11-26 
+22:26:42.271 UTC [45] LOG:  database system was shut down at 2026-11-26 22:26:40 UTC	2026-11-26 22:26:42.340 UTC [42] 
+LOG:  database system is ready to accept connections	 done	server started	CREATE DATABASE	
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*	waiting for server to shut 
+down...2026-11-26 22:26:42.977 UTC [42] LOG:  received fast shutdown request	.2026-11-26 22:26:42.986 UTC [42] LOG:  
+aborting any active transactions	2026-11-26 22:26:43.039 UTC [42] LOG:  background worker "logical replication 
+launcher" (PID 48) exited with exit code 1	2026-11-26 22:26:43.040 UTC [43] LOG:  shutting down	2026-11-26 
+22:26:43.045 UTC [43] LOG:  checkpoint starting: shutdown immediate	2026-11-26 22:26:43.398 UTC [43] LOG:  checkpoint 
+complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.184 s, sync=0.148 s, 
+total=0.359 s; sync files=301, longest=0.019 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C00, 
+redo lsn=0/1942C00	2026-11-26 22:26:43.411 UTC [42] LOG:  database system is shut down	 done	server stopped	PostgreSQL 
+init process complete; ready for start up.	2026-11-26 22:26:43.564 UTC [1] LOG:  starting PostgreSQL 17.12 on 
+x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit	2026-11-26 22:26:43.564 UTC [1] LOG:  listening 
+on IPv4 address "0.0.0.0", port 5432	2026-11-26 22:26:43.565 UTC [1] LOG:  listening on IPv6 address "::", port 5432	
+2026-11-26 22:26:43.573 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"	2026-11-26 22:26:43.648 
+UTC [58] LOG:  database system was shut down at 2026-11-26 22:26:43 UTC	2026-11-26 22:26:43.660 UTC [1] LOG:  database 
+system is ready to accept connections
+
+
+todo.local.	NS
+todo.local.	SOA

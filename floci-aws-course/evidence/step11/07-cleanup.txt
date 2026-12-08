@@ -1,0 +1,5 @@
+﻿=== cleanup (temporary probe resources only; the todo-db service stays)
+Z drop test table                                            expected OK   got OK   PASS
+    RESULT OK: DROP TABLE
+INACTIVE
+left: probe task containers = 0

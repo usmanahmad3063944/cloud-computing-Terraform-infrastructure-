@@ -1,0 +1,35 @@
+﻿=== A. NACL allows 5432 from app subnets; probe in app-a | probe ENI 10.0.11.10 | real AWS would: ALLOW
+
+try 1: db.todo.local:5432 ALLOWED
+try 2: db.todo.local:5432 ALLOWED
+try 3: db.todo.local:5432 ALLOWED
+try 4: db.todo.local:5432 ALLOWED
+=== B. NACL has no rule for public subnets (implicit * deny); probe in public-a | probe ENI 10.0.1.11 | real AWS would: BLOCK
+try 1: db.todo.local:5432 ALLOWED
+try 2: db.todo.local:5432 ALLOWED
+try 3: db.todo.local:5432 ALLOWED
+try 4: db.todo.local:5432 ALLOWED
+--- terraform apply -var nacl_db_deny_test=true
+  ~ update in-place
+  ~ resource "aws_network_acl" "db" {
+      ~ ingress    = [
+              + rule_no         = 50
+              + rule_no         = 51
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+50	deny	10.0.11.0/24	5432
+51	deny	10.0.12.0/24	5432
+100	allow	10.0.11.0/24	5432
+101	allow	10.0.12.0/24	5432
+32767	deny	0.0.0.0/0	None
+=== C. NACL rule 50/51 DENY 5432 from app subnets; probe in app-a | probe ENI 10.0.11.11 | real AWS would: BLOCK
+try 1: db.todo.local:5432 ALLOWED
+try 2: db.todo.local:5432 ALLOWED
+try 3: db.todo.local:5432 ALLOWED
+try 4: db.todo.local:5432 ALLOWED
+--- terraform apply (deny rule removed)
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+100	allow	10.0.11.0/24
+101	allow	10.0.12.0/24
+32767	deny	0.0.0.0/0
+
+

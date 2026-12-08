@@ -1,0 +1,424 @@
+﻿== 04-resource-and-data  2026-11-27T04:19:29
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+data.aws_s3_bucket.made_by_cli: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_iam_policy_document.ec2_can_assume: Reading...
+data.aws_region.current: Reading...
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_iam_policy_document.ec2_can_assume: Read complete after 0s [id=2851119427]
+data.aws_availability_zones.available: Reading...
+data.aws_vpc.default: Reading...
+data.aws_ssm_parameter.al2023_ami: Reading...
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+data.aws_s3_bucket.made_by_cli: Read complete after 0s [id=tf-lab04-made-by-cli]
+data.aws_ssm_parameter.al2023_ami: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_caller_identity.current: Read complete after 0s [id=000000000000]
+data.aws_vpc.default: Read complete after 0s [id=vpc-default-us-east-1]
+data.aws_subnets.default: Reading...
+data.aws_subnets.default: Read complete after 0s [id=us-east-1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_iam_role.reader will be created
+  + resource "aws_iam_role" "reader" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "tf-lab04-reader"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all              = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_s3_object.report will be created
+  + resource "aws_s3_object" "report" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = "tf-lab04-made-by-cli"
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content                               = <<-EOT
+            Account: 000000000000
+            Region:  us-east-1
+            Zones:   us-east-1a, us-east-1b, us-east-1c
+            AMI:     ami-0abcdef1234567891
+        EOT
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "written-by-terraform.txt"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Course"    = "terraform-basics"
+          + "ManagedBy" = "terraform"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # aws_security_group.web will be created
+  + resource "aws_security_group" "web" {
+      + arn                    = (known after apply)
+      + description            = "HTTPS from inside the default VPC"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "tf-lab04-web"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all               = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + vpc_id                 = "vpc-default-us-east-1"
+    }
+
+  # aws_sqs_queue.worker[0] will be created
+  + resource "aws_sqs_queue" "worker" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "tf-lab04-worker-0"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # aws_sqs_queue.worker[1] will be created
+  + resource "aws_sqs_queue" "worker" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "tf-lab04-worker-1"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags                              = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all                          = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # aws_ssm_parameter.feature["dark-mode"] will be created
+  + resource "aws_ssm_parameter" "feature" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab04/features/dark-mode"
+      + region         = "us-east-1"
+      + tags           = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_ssm_parameter.feature["export"] will be created
+  + resource "aws_ssm_parameter" "feature" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab04/features/export"
+      + region         = "us-east-1"
+      + tags           = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_ssm_parameter.feature["search"] will be created
+  + resource "aws_ssm_parameter" "feature" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab04/features/search"
+      + region         = "us-east-1"
+      + tags           = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_ssm_parameter.role_ready will be created
+  + resource "aws_ssm_parameter" "role_ready" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab04/role-ready"
+      + region         = "us-east-1"
+      + tags           = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_ssm_parameter.tuned_by_hand will be created
+  + resource "aws_ssm_parameter" "tuned_by_hand" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/tf-lab04/tuned-by-hand"
+      + region         = "us-east-1"
+      + tags           = {
+          + "Lab" = "04-resource-and-data"
+        }
+      + tags_all       = {
+          + "Course"    = "terraform-basics"
+          + "Lab"       = "04-resource-and-data"
+          + "ManagedBy" = "terraform"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # aws_vpc_security_group_ingress_rule.https_from_vpc will be created
+  + resource "aws_vpc_security_group_ingress_rule" "https_from_vpc" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "172.31.0.0/16"
+      + description            = "HTTPS from the VPC"
+      + from_port              = 443
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "us-east-1"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Course"    = "terraform-basics"
+          + "ManagedBy" = "terraform"
+        }
+      + to_port                = 443
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + account_id             = "000000000000"
+  + al2023_ami_id          = "ami-0abcdef1234567891"
+  + availability_zones     = [
+      + "us-east-1a",
+      + "us-east-1b",
+      + "us-east-1c",
+    ]
+  + bucket_made_by_cli_arn = "arn:aws:s3:::tf-lab04-made-by-cli"
+  + default_vpc            = {
+      + cidr_block = "172.31.0.0/16"
+      + id         = "vpc-default-us-east-1"
+      + subnets    = 3
+    }
+  + feature_parameters     = [
+      + "/tf-lab04/features/dark-mode",
+      + "/tf-lab04/features/export",
+      + "/tf-lab04/features/search",
+    ]
+  + region                 = "us-east-1"
+  + security_group_id      = (known after apply)
+  + worker_queue_urls      = [
+      + (known after apply),
+      + (known after apply),
+    ]
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: lab.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "lab.tfplan"
+aws_iam_role.reader: Creating...
+aws_ssm_parameter.feature["dark-mode"]: Creating...
+aws_ssm_parameter.feature["export"]: Creating...
+aws_ssm_parameter.feature["search"]: Creating...
+aws_sqs_queue.worker[1]: Creating...
+aws_ssm_parameter.tuned_by_hand: Creating...
+aws_sqs_queue.worker[0]: Creating...
+aws_security_group.web: Creating...
+aws_s3_object.report: Creating...
+aws_s3_object.report: Creation complete after 0s [id=tf-lab04-made-by-cli/written-by-terraform.txt]
+aws_iam_role.reader: Creation complete after 0s [id=tf-lab04-reader]
+aws_ssm_parameter.feature["export"]: Creation complete after 0s [id=/tf-lab04/features/export]
+aws_ssm_parameter.role_ready: Creating...
+aws_ssm_parameter.tuned_by_hand: Creation complete after 0s [id=/tf-lab04/tuned-by-hand]
+aws_ssm_parameter.feature["dark-mode"]: Creation complete after 0s [id=/tf-lab04/features/dark-mode]
+aws_ssm_parameter.feature["search"]: Creation complete after 0s [id=/tf-lab04/features/search]
+aws_ssm_parameter.role_ready: Creation complete after 0s [id=/tf-lab04/role-ready]
+aws_security_group.web: Creation complete after 1s [id=sg-c57fd86ece791e2fc]
+aws_vpc_security_group_ingress_rule.https_from_vpc: Creating...
+aws_vpc_security_group_ingress_rule.https_from_vpc: Creation complete after 0s [id=sgr-a2bcc7c76a5877558]
+aws_sqs_queue.worker[0]: Still creating... [00m10s elapsed]
+aws_sqs_queue.worker[1]: Still creating... [00m10s elapsed]
+aws_sqs_queue.worker[1]: Still creating... [00m20s elapsed]
+aws_sqs_queue.worker[0]: Still creating... [00m20s elapsed]
+aws_sqs_queue.worker[1]: Creation complete after 25s [id=http://floci:4566/000000000000/tf-lab04-worker-1]
+aws_sqs_queue.worker[0]: Creation complete after 26s [id=http://floci:4566/000000000000/tf-lab04-worker-0]
+
+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+account_id = "000000000000"
+al2023_ami_id = "ami-0abcdef1234567891"
+availability_zones = tolist([
+  "us-east-1a",
+  "us-east-1b",
+  "us-east-1c",
+])
+bucket_made_by_cli_arn = "arn:aws:s3:::tf-lab04-made-by-cli"
+default_vpc = {
+  "cidr_block" = "172.31.0.0/16"
+  "id" = "vpc-default-us-east-1"
+  "subnets" = 3
+}
+feature_parameters = [
+  "/tf-lab04/features/dark-mode",
+  "/tf-lab04/features/export",
+  "/tf-lab04/features/search",
+]
+region = "us-east-1"
+security_group_id = "sg-c57fd86ece791e2fc"
+worker_queue_urls = [
+  "http://floci:4566/000000000000/tf-lab04-worker-0",
+  "http://floci:4566/000000000000/tf-lab04-worker-1",
+]
+EXIT 0

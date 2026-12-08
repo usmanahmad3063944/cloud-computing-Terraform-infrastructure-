@@ -1,0 +1,16 @@
+SG_DB=sg-c769849d5b8770164
+SG_BE=sg-0ef39f9b455ecef66
+SG_FE=sg-98bffca8ce3f6d1b3
+SUBNET=subnet-default-us-east-1-c
+NS=ns-fu8fk79giq3w8aav0gzq
+SD=arn:aws:servicediscovery:us-east-1:000000000000:service/srv-hl1mewuir7pjvz1jcqnr
+PROBE_backend=arn:aws:ecs:us-east-1:000000000000:task/spike/92b722003e2243d3892e0a49d9718051
+PROBE_frontend=arn:aws:ecs:us-east-1:000000000000:task/spike/203c200584824508ae8735f700e186dc
+PROBE_flip=arn:aws:ecs:us-east-1:000000000000:task/spike/be5c384a029441f081d54bb21d888117
+PROBE_ecr=arn:aws:ecs:us-east-1:000000000000:task/spike/9dd2237cb2464d3ab953c6d6ed237143
+PROBE_ecr2=arn:aws:ecs:us-east-1:000000000000:task/spike/010d4dd542834902b0b73706c58db20e
+SG_WEB=sg-61d8e52e054873cd4
+SG_CLI=sg-cd92d06633bff9be7
+EC2_WEB=i-74d26cafa1155fc8d
+EC2_CLI=i-50c59b2a197cb503c
+EFS=fs-bcc7e51ab7dd41bd8

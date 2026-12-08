@@ -1,0 +1,51 @@
+=== destroy
+Plan: 0 to add, 0 to change, 71 to destroy.
+...
+module.database.aws_ecs_service.db: Destruction complete after 6s
+module.frontend.aws_ecs_service.frontend: Destruction complete after 6s
+module.backend.aws_ecs_service.backend: Destruction complete after 5s
+...
+module.network.aws_internet_gateway.this: Destruction complete after 0s
+module.network.aws_vpc.this: Destruction complete after 0s
+Destroy complete! Resources: 71 destroyed.
+=== checks
+> terraform state list
+(empty)
+> aws ecs list-clusters
+{
+    "clusterArns": []
+}
+> aws ec2 describe-vpcs --filters Name=tag:Name,Values=todo-vpc --query "Vpcs[].VpcId"
+[]
+> aws ecr describe-repositories --query "repositories[].repositoryName"
+[]
+> aws s3 ls
+2026-11-29 02:09:25 floci-course-tfstate
+> aws s3 ls s3://floci-course-tfstate/envs/local/
+2026-11-29 02:53:39        929 terraform.tfstate
+> curl.exe -s -o NUL -w "%{http_code}" -m 5 http://localhost:8080/
+000
+=== rebuild1
+Plan: 71 to add, 0 to change, 0 to destroy.
+...
+module.database.aws_efs_mount_target.db["db-b"]: Creation complete after 3s [id=fsmt-0aaae62986e44f33a]
+module.database.aws_efs_mount_target.db["db-a"]: Creation complete after 3s [id=fsmt-1edb750406704f6cb]
+module.database.aws_ecs_service.db: Creation complete after 13s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-db]
+module.frontend.aws_ecs_service.frontend: Creation complete after 1s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.backend.aws_ecs_service.backend: Creation complete after 1s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+...
+Apply complete! Resources: 71 added, 0 changed, 0 destroyed.
+=== rebuild2
+Plan: 0 to add, 2 to change, 0 to destroy.
+module.frontend.aws_ecs_service.frontend: Modifications complete after 6s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.backend.aws_ecs_service.backend: Modifications complete after 6s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+Apply complete! Resources: 0 added, 2 changed, 0 destroyed.
+=== smoke
+Testing http://localhost:8080
+Frontend
+  [OK]   / serves the React app
+  [OK]   /login serves the app too (SPA fallback)
+  [OK]   /healthz answers ok
+...
+  [OK]   after log out the session is over (401)
+All checks passed

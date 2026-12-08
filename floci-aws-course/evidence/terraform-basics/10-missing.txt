@@ -1,0 +1,15 @@
+﻿terraform : 
+At line:4 char:1
++ terraform plan -no-color -input=false *> "$e\10-missing.txt"; "missin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: No value for required variable
+
+  on variables.tf line 71:
+  71: variable "api_key" {
+
+The root module input variable "api_key" is not set, and has no default
+value. Use a -var or -var-file command line argument to provide a value for
+this variable.

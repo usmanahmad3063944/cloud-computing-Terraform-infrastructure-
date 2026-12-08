@@ -1,0 +1,46 @@
+[project]
+name = "todo-backend"
+version = "1.0.0"
+description = "Todo API for the Floci AWS course (FastAPI + SQLModel + Postgres + S3)"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.55.0",
+    "pydantic[email]==2.14.4",
+    "pydantic-settings==2.16.3",
+    "sqlmodel==0.0.50",
+    "sqlalchemy[asyncio]==2.1.9",
+    "asyncpg==0.32.0",
+    "alembic==1.20.1",
+    "pwdlib[argon2]==0.4.2",
+    "pyjwt==2.15.1",
+    "python-multipart==0.0.34",
+    "boto3==1.44.13",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "ASYNC"]
+ignore = ["B008"] # FastAPI uses function calls (Depends, File) as argument defaults
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"] # asserts and fake passwords are fine in tests
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+anyio_mode = "auto"
+# The tests run a few raw SQL statements with session.execute() on purpose.
+filterwarnings = ["ignore:(?s).*You probably want to use:DeprecationWarning"]

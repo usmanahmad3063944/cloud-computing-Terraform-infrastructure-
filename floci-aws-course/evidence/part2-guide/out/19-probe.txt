@@ -1,0 +1,9 @@
+﻿aws ecs run-task ... wearing todo-sg-frontend in todo-app-a, connecting to 172.30.0.132:8000
+PROBE todo-sg-frontend -> backend (172.30.0.132):8000 BLOCKED
+(log stream: /todo/backend -> backend/backend/65318b00cb8049a28e75eee2c76c5f66)
+aws ecs run-task ... wearing todo-sg-frontend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-frontend -> db (db.todo.local):5432 BLOCKED
+(log stream: /todo/backend -> backend/backend/382d4c52ddad4dfea6ab12810fe746d9)
+aws ecs run-task ... wearing todo-sg-backend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-backend -> db (db.todo.local):5432 ALLOWED
+(log stream: /todo/backend -> backend/backend/98181ddc8a1a445ea35fac70a5e166d8)

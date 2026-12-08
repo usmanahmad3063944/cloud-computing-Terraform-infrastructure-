@@ -1,0 +1,46 @@
+﻿terraform : 
+At line:3 char:1
++ terraform plan -no-color *> "$e\12-no-init.txt"; "noinit $LASTEXITCOD ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Module not installed
+
+  on main.tf line 4:
+   4: module "orders" {
+
+This module is not yet installed. Run "terraform init" to install all modules
+required by this configuration.
+
+Error: Module not installed
+
+  on main.tf line 12:
+  12: module "emails" {
+
+This module is not yet installed. Run "terraform init" to install all modules
+required by this configuration.
+
+Error: Module not installed
+
+  on main.tf line 20:
+  20: module "workers" {
+
+This module is not yet installed. Run "terraform init" to install all modules
+required by this configuration.
+
+Error: Module not installed
+
+  on main.tf line 29:
+  29: module "audit" {
+
+This module is not yet installed. Run "terraform init" to install all modules
+required by this configuration.
+
+Error: Module not installed
+
+  on main.tf line 38:
+  38: module "alerts" {
+
+This module is not yet installed. Run "terraform init" to install all modules
+required by this configuration.

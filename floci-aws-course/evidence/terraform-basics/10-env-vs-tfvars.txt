@@ -1,0 +1,9 @@
+﻿aws_ssm_parameter.alert_email: Refreshing state... [id=/tf-lab10-dev/alert-email]
+aws_ssm_parameter.api_key: Refreshing state... [id=/tf-lab10-dev/api-key]
+aws_ssm_parameter.allowed_cidrs: Refreshing state... [id=/tf-lab10-dev/allowed-cidrs]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/tf-lab10-dev-orders]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

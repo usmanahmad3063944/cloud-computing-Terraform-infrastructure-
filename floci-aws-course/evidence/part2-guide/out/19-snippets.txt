@@ -1,0 +1,83 @@
+=== apply
+  # module.backend.aws_cloudwatch_log_group.backend will be created
+  # module.backend.aws_ecs_service.backend will be created
+  # module.backend.aws_ecs_task_definition.backend will be created
+  # module.backend.aws_ssm_parameter.jwt_secret will be created
+  # module.frontend.aws_cloudwatch_log_group.frontend will be created
+  # module.frontend.aws_ecs_service.frontend will be created
+  # module.frontend.aws_ecs_task_definition.frontend will be created
+
+Plan: 7 to add, 0 to change, 0 to destroy.
+...
+module.frontend.aws_ecs_service.frontend: Creation complete after 7s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-frontend]
+module.backend.aws_ecs_service.backend: Creation complete after 14s [id=arn:aws:ecs:us-east-1:000000000000:service/todo/todo-backend]
+...
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+=== health
+172.30.0.131	80	healthy
+172.30.0.132	8000	healthy
+=== smoke
+﻿Testing http://localhost:8080
+Frontend
+  [OK]   / serves the React app
+  [OK]   /login serves the app too (SPA fallback)
+  [OK]   /healthz answers ok
+Backend and database
+  [OK]   /api/health (the API is alive)
+  [OK]   /api/ready (the API reaches Postgres)
+  [OK]   /api/docs (API documentation)
+Accounts
+  [OK]   todos without login are refused (401)
+  [OK]   alice signs up
+  [OK]   bob signs up
+  [OK]   login cookies are HttpOnly and SameSite=strict
+  [OK]   a wrong password is refused (401)
+  [OK]   the session can be refreshed
+Todos
+  [OK]   create
+  [OK]   search finds it
+  [OK]   search for other text finds nothing
+  [OK]   update
+  [OK]   bob cannot read alice's todo (404)
+  [OK]   bob cannot delete alice's todo (404)
+Attachments (S3)
+  [OK]   upload
+  [OK]   download gives back the same bytes
+  [OK]   bob cannot download alice's file (404)
+  [OK]   a script named .png is refused (415)
+  [OK]   a file over 5 MB is refused (413)
+Clean up
+  [OK]   delete the todo and its file
+  [OK]   the file is gone (404)
+  [OK]   log out
+  [OK]   after log out the session is over (401)
+All checks passed
+=== probe
+﻿aws ecs run-task ... wearing todo-sg-frontend in todo-app-a, connecting to 172.30.0.132:8000
+PROBE todo-sg-frontend -> backend (172.30.0.132):8000 BLOCKED
+(log stream: /todo/backend -> backend/backend/65318b00cb8049a28e75eee2c76c5f66)
+aws ecs run-task ... wearing todo-sg-frontend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-frontend -> db (db.todo.local):5432 BLOCKED
+(log stream: /todo/backend -> backend/backend/382d4c52ddad4dfea6ab12810fe746d9)
+aws ecs run-task ... wearing todo-sg-backend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-backend -> db (db.todo.local):5432 ALLOWED
+(log stream: /todo/backend -> backend/backend/98181ddc8a1a445ea35fac70a5e166d8)
+=== toggle-off
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0] will be destroyed
+Plan: 0 to add, 0 to change, 1 to destroy.
+...
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+
+aws ecs run-task ... wearing todo-sg-backend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-backend -> db (db.todo.local):5432 BLOCKED
+(log stream: /todo/backend -> backend/backend/2432e16e64fd48aa84da18e6553900de)
+=== ready
+{"status":"ready"}
+=== toggle-on
+  # module.security.aws_vpc_security_group_ingress_rule.db_from_backend[0] will be created
+...
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+aws ecs run-task ... wearing todo-sg-backend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-backend -> db (db.todo.local):5432 ALLOWED
+(log stream: /todo/backend -> backend/backend/3a3f35fc4bc548568eeddd465f57c8d7)

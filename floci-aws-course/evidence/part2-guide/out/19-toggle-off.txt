@@ -1,0 +1,3 @@
+﻿aws ecs run-task ... wearing todo-sg-backend in todo-app-a, connecting to db.todo.local:5432
+PROBE todo-sg-backend -> db (db.todo.local):5432 BLOCKED
+(log stream: /todo/backend -> backend/backend/2432e16e64fd48aa84da18e6553900de)

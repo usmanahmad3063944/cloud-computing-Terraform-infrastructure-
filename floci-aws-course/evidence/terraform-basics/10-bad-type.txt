@@ -1,0 +1,20 @@
+﻿aws_ssm_parameter.api_key: Refreshing state... [id=/tf-lab10-dev/api-key]
+aws_ssm_parameter.alert_email: Refreshing state... [id=/tf-lab10-dev/alert-email]
+aws_ssm_parameter.allowed_cidrs: Refreshing state... [id=/tf-lab10-dev/allowed-cidrs]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+terraform : 
+At line:11 char:1
++ terraform plan -no-color "-var=retention_days=abc" *> "$e\10-bad-type ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: Invalid value for input variable
+
+  on variables.tf line 15:
+  15: variable "retention_days" {
+
+Unsuitable value for var.retention_days set using -var="retention_days=...":
+a number is required.

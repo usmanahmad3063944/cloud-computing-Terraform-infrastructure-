@@ -1,0 +1,24 @@
+module.network.aws_vpc.this: Refreshing state... [id=vpc-5c8065c9]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-7a74d9e4]
+module.network.aws_subnet.this["app-a"]: Refreshing state... [id=subnet-24b29ac1]
+module.network.aws_subnet.this["db-a"]: Refreshing state... [id=subnet-6d84addf]
+module.network.aws_subnet.this["public-a"]: Refreshing state... [id=subnet-048c4c85]
+module.network.aws_subnet.this["db-b"]: Refreshing state... [id=subnet-30d69499]
+module.network.aws_subnet.this["public-b"]: Refreshing state... [id=subnet-0e9bce4d]
+module.network.aws_subnet.this["app-b"]: Refreshing state... [id=subnet-6df7e4b9]
+module.network.aws_network_acl.db: Refreshing state... [id=acl-8b3da7146d5c3d794]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-4a2d03b8df377c2d1]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-5ace1040]
+module.network.aws_route_table_association.public["public-b"]: Refreshing state... [id=rtbassoc-d15af467]
+module.network.aws_route_table_association.public["public-a"]: Refreshing state... [id=rtbassoc-8450e2ad]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-276299547d3d469be]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-39e96859]
+module.network.aws_route_table_association.private["app-b"]: Refreshing state... [id=rtbassoc-9edde473]
+module.network.aws_route_table_association.private["db-b"]: Refreshing state... [id=rtbassoc-ca440e01]
+module.network.aws_route_table_association.private["app-a"]: Refreshing state... [id=rtbassoc-8035f4e0]
+module.network.aws_route_table_association.private["db-a"]: Refreshing state... [id=rtbassoc-9ee25537]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

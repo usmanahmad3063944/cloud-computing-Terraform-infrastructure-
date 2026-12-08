@@ -1,0 +1,54 @@
+﻿================ 0. baseline: only HTTPS out
+  tf: Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+  Status: Success
+  Hello from the todo EC2 lab. User data ran at Thu Nov 26 23:00:25 UTC 2026.
+  HTTPS out (443) to the internet:   ALLOWED
+  HTTP  out (80)  to the internet:   BLOCKED
+  Postgres to db.todo.local:5432:    BLOCKED
+  
+================ 1. exercise 1: add egress HTTP 80
+  tf: # module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0] will be created
+  tf: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+  Status: Success
+  Hello from the todo EC2 lab. User data ran at Thu Nov 26 23:00:25 UTC 2026.
+  HTTPS out (443) to the internet:   ALLOWED
+  HTTP  out (80)  to the internet:   ALLOWED
+  Postgres to db.todo.local:5432:    BLOCKED
+  
+================ 2a. exercise 2: add egress 5432 to sg-db (sg-db unchanged)
+  tf: # module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0] will be created
+  tf: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+  Status: Success
+  Hello from the todo EC2 lab. User data ran at Thu Nov 26 23:00:25 UTC 2026.
+  HTTPS out (443) to the internet:   ALLOWED
+  HTTP  out (80)  to the internet:   ALLOWED
+  Postgres to db.todo.local:5432:    BLOCKED
+  
+================ 2b. exercise 2: sg-db also allows 5432 from sg-lab (AWS: ALLOWED)
+  tf: # module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0] will be created
+  tf: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+  Status: Success
+  Hello from the todo EC2 lab. User data ran at Thu Nov 26 23:00:25 UTC 2026.
+  HTTPS out (443) to the internet:   ALLOWED
+  HTTP  out (80)  to the internet:   ALLOWED
+  Postgres to db.todo.local:5432:    BLOCKED
+  
+================ 2c. control: sg-db allows sg-lab, but the lab egress 5432 removed again
+  tf: # module.ec2_lab[0].aws_vpc_security_group_egress_rule.db_out[0] will be destroyed
+  tf: # module.ec2_lab[0].aws_vpc_security_group_egress_rule.http_out[0] will be destroyed
+  tf: Apply complete! Resources: 0 added, 0 changed, 2 destroyed.
+  Status: Success
+  Hello from the todo EC2 lab. User data ran at Thu Nov 26 23:00:25 UTC 2026.
+  HTTPS out (443) to the internet:   ALLOWED
+  HTTP  out (80)  to the internet:   BLOCKED
+  Postgres to db.todo.local:5432:    BLOCKED
+  
+================ 3. back to defaults
+  tf: # module.ec2_lab[0].aws_vpc_security_group_ingress_rule.db_from_lab[0] will be destroyed
+  tf: Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+  Status: Success
+  Hello from the todo EC2 lab. User data ran at Thu Nov 26 23:00:25 UTC 2026.
+  HTTPS out (443) to the internet:   ALLOWED
+  HTTP  out (80)  to the internet:   BLOCKED
+  Postgres to db.todo.local:5432:    BLOCKED
+  

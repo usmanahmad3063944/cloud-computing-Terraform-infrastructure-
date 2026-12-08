@@ -1,0 +1,17 @@
+﻿todo-sg-db	sg-4f070021de69a8ab7
+todo-sg-alb	sg-17182f3e0d7e6dcbf
+todo-sg-backend	sg-7f903c905771f5952
+todo-sg-frontend	sg-d4b77cff61d14b662
+--- rules (group, direction, proto, ports, source):
+todo-sg-backend    OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-db         IN   tcp   5432-5432  from/to todo-sg-backend
+todo-sg-backend    OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-frontend   OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-db         OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-alb        OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-alb        IN   tcp     80-80    from/to 0.0.0.0/0
+todo-sg-db         OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-alb        OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-frontend   IN   tcp     80-80    from/to todo-sg-alb
+todo-sg-frontend   OUT  -1    None-None  from/to 0.0.0.0/0
+todo-sg-backend    IN   tcp   8000-8000  from/to todo-sg-alb

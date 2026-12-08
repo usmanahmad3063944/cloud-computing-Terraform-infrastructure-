@@ -1,0 +1,44 @@
+﻿--- 1. repositories (CLI)
+-----------------------------------------------------------------------------------------------------
+|                                       DescribeRepositories                                        |
++---------------+-------------+------------+--------------------------------------------------------+
+|     name      | scanOnPush  |   tags     |                          uri                           |
++---------------+-------------+------------+--------------------------------------------------------+
+|  todo-backend |  True       |  IMMUTABLE |  localhost:4566/000000000000/us-east-1/todo-backend    |
+|  todo-frontend|  True       |  IMMUTABLE |  localhost:4566/000000000000/us-east-1/todo-frontend   |
++---------------+-------------+------------+--------------------------------------------------------+
+{"rules":[{"action":{"type":"expire"},"description":"Keep only the 10 newest images","rulePriority":1,"selection":{"countNumber":10,"countType":"imageCountMoreThan","tagStatus":"any"}}]}
+--- 2. docker login
+Login Succeeded
+--- 2b. login with a WRONG password (Floci's registry does not check credentials)
+Login Succeeded
+--- 3. pull, tag, push
+public.ecr.aws/nginx/nginx:1.27-alpine
+localhost:4566/000000000000/us-east-1/todo-frontend:0.0.0-standin
+
+ Info -> Not all multiplatform-content is present and only the available single-platform image was pushed
+         [31msha256:8f755514b13901f9dc92627c363552ecfedc2e7e13fa36471e5bf0d4188cf21c[0m -> [32msha256:91fc9c3924b93f76adc9cd36a0bb93e53885ff8e97df10233caa45bb432789a5[0m
+todo-frontend local digest: localhost:4566/000000000000/us-east-1/todo-frontend@sha256:8f755514b13901f9dc92627c363552ecfedc2e7e13fa36471e5bf0d4188cf21c
+public.ecr.aws/docker/library/python:3.12-alpine
+localhost:4566/000000000000/us-east-1/todo-backend:0.0.0-standin
+
+ Info -> Not all multiplatform-content is present and only the available single-platform image was pushed
+         [31msha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89[0m -> [32msha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20[0m
+todo-backend local digest: localhost:4566/000000000000/us-east-1/todo-backend@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+--- 4. describe-images
+---------------------------------------------------------------------------------------
+|                                   DescribeImages                                    |
++--------+----------------------------------------------------------------------------+
+|  digest|  sha256:91fc9c3924b93f76adc9cd36a0bb93e53885ff8e97df10233caa45bb432789a5   |
+|  pushed|  2026-11-27T03:00:57+05:00                                                 |
+|  sizeMB|  20971416                                                                  |
+|  tags  |  0.0.0-standin                                                             |
++--------+----------------------------------------------------------------------------+
+---------------------------------------------------------------------------------------
+|                                   DescribeImages                                    |
++--------+----------------------------------------------------------------------------+
+|  digest|  sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20   |
+|  pushed|  2026-11-27T03:00:59+05:00                                                 |
+|  sizeMB|  18050719                                                                  |
+|  tags  |  0.0.0-standin                                                             |
++--------+----------------------------------------------------------------------------+

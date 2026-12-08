@@ -1,0 +1,10 @@
+# Files that must not be sent to Docker when the image is built.
+# The laptop's virtual environment holds Windows files. The image builds its own.
+.venv
+# Caches and tests are not needed to run the API.
+**/__pycache__
+.pytest_cache
+.ruff_cache
+tests
+# Never copy local settings or secrets into an image.
+.env*
